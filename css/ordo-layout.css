@@ -1,0 +1,2692 @@
+
+/* =========================================
+   ORDO 2.0 — APPLICATION LAYOUT
+========================================= */
+
+.app-shell {
+    min-height: 100vh;
+    width: 100%;
+    background: var(--ordo-bg);
+}
+
+/* Área principal */
+
+.main-content {
+    min-width: 0;
+    min-height: 100vh;
+    margin-left: var(--ordo-sidebar-width);
+    padding: 42px 48px;
+}
+
+/* Cabeçalho */
+
+.page-header {
+    width: 100%;
+    max-width: var(--ordo-content-width);
+    margin: 0 auto;
+}
+
+/* Conteúdo das páginas */
+
+.dashboard {
+    width: 100%;
+    max-width: var(--ordo-content-width);
+    margin: 32px auto 0;
+}
+
+/* Navegação mobile */
+
+.mobile-navigation {
+    display: none;
+}
+
+/* =========================================
+   RESPONSIVE LAYOUT
+========================================= */
+
+@media (max-width: 900px) {
+    .main-content {
+        padding: 32px 28px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    .app-shell {
+        padding-bottom: 85px;
+    }
+
+    .ordo-sidebar {
+        display: none;
+    }
+
+    .main-content {
+        min-height: auto;
+        margin-left: 0;
+        padding: 25px 20px;
+    }
+
+    .page-header,
+    .dashboard {
+        max-width: 100%;
+    }
+
+    .dashboard {
+        margin-top: 25px;
+    }
+
+    .mobile-navigation {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1500;
+        display: flex;
+        justify-content: space-around;
+        align-items: center;
+        min-height: 72px;
+        padding: 8px 12px;
+        background: var(--ordo-surface);
+        border-top: 1px solid var(--ordo-border);
+    }
+
+    .page.active {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Ícones da navegação mobile */
+.mobile-navigation a svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    flex-shrink: 0;
+}
+
+.mobile-navigation a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.mobile-navigation a small {
+    font-family: var(--ordo-font);
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.mobile-navigation .ordo-nav-link.active {
+    color: var(--ordo-primary);
+}
+
+.mobile-navigation a svg {
+    color: var(--ordo-primary);
+}
+
+
+
+/* =====================================
+   ORDO — DASHBOARD
+===================================== */
+
+.dashboard-page {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 22px;
+}
+
+.dashboard-heading {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+}
+
+.dashboard-eyebrow,
+.dashboard-card-label {
+    display: block;
+    color: var(--ordo-text-secondary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-bottom: 9px;
+}
+
+.dashboard-heading h2 {
+    color: var(--ordo-text);
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 6px;
+}
+
+.dashboard-heading p {
+    color: var(--ordo-text-secondary);
+    margin: 0;
+    font-size: 13px;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dashboard-insights-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.dashboard-card {
+    min-width: 0;
+    padding: 21px;
+}
+
+.dashboard-card h3 {
+    color: var(--ordo-text);
+    font-size: 14px;
+    font-weight: 700;
+    margin: 0 0 12px;
+}
+
+.dashboard-card > p:not([id]) {
+    color: var(--ordo-text-secondary);
+    font-size: 12px;
+}
+
+.dashboard-card > p[id] {
+    color: var(--ordo-text);
+    font-size: 29px;
+    font-weight: 800;
+    margin: 8px 0;
+}
+
+.dashboard-card small {
+    color: var(--ordo-text-secondary);
+    font-size: 11px;
+}
+
+.dashboard-average {
+    background: var(--ordo-surface-alt);
+}
+
+.dashboard-average > p[id] {
+    color: var(--ordo-primary);
+    font-size: 36px;
+}
+
+.dashboard-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.dashboard-section-heading h3 {
+    margin-bottom: 0;
+}
+
+.dashboard-section-heading > span {
+    color: var(--ordo-text-secondary);
+    font-size: 11px;
+}
+
+.dashboard-notifications-card {
+    grid-column: 1 / -1;
+}
+
+.dashboard-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+.dashboard-tools h3 {
+    margin-bottom: 6px;
+}
+
+.dashboard-tools .backup-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.dashboard-tools #backup-status {
+    width: 100%;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1000px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .dashboard-grid,
+    .dashboard-insights-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dashboard-heading h2 {
+        font-size: 21px;
+    }
+
+    .dashboard-card {
+        padding: 18px;
+    }
+
+    .dashboard-tools {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .dashboard-tools .backup-actions {
+        width: 100%;
+    }
+}
+
+/* Corrigir o comportamento do atributo hidden */
+
+.quick-add-menu[hidden],
+.quick-add-overlay[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================
+   ORDO — CALENDÁRIO 2.0
+===================================== */
+
+
+.calendar-page {
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(270px, 3fr);
+    align-content: start;
+    align-items: start;
+    gap: 20px;
+}
+
+.calendar-heading {
+    grid-column: 1 / -1;
+}
+
+.calendar-main-card {
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.calendar-agenda-card {
+    grid-column: 2;
+    grid-row: 2;
+    min-width: 0;
+    height: fit-content;
+}
+
+
+.calendar-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.calendar-heading h2 {
+    color: var(--ordo-text);
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 6px;
+}
+
+.calendar-heading p {
+    color: var(--ordo-text-secondary);
+    font-size: 13px;
+    margin: 0;
+}
+
+.calendar-heading > button,
+#calendar-add-event {
+    padding: 11px 16px;
+    border: 1px solid var(--ordo-primary);
+    border-radius: 9px;
+    background: var(--ordo-primary);
+    color: #FAF6EF;
+    font-family: var(--ordo-font);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.calendar-heading > button:hover,
+#calendar-add-event:hover {
+    background: var(--ordo-primary-hover);
+    transform: translateY(-1px);
+}
+
+
+/* CARTÃO PRINCIPAL */
+
+.calendar-main-card {
+    padding: 24px;
+    min-width: 0;
+}
+
+.calendar-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.calendar-month-navigation {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.calendar-month-navigation h3 {
+    min-width: 165px;
+    margin: 0;
+    color: var(--ordo-text);
+    font-size: 19px;
+    font-weight: 800;
+    text-align: center;
+    text-transform: capitalize;
+}
+
+.calendar-month-navigation button {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--ordo-border);
+    border-radius: 9px;
+    background: var(--ordo-surface-alt);
+    color: var(--ordo-text);
+    font-size: 24px;
+    line-height: 1;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.calendar-month-navigation button:hover {
+    background: var(--ordo-border);
+}
+
+
+/* DIAS DA SEMANA */
+
+.calendar-weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+    margin-bottom: 8px;
+}
+
+.calendar-weekdays span {
+    padding: 10px 2px;
+    color: var(--ordo-text-secondary);
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+}
+
+
+/* GRELHA DO CALENDÁRIO */
+
+.calendar-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 5px;
+}
+
+.calendar-day {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: space-between;
+    min-width: 0;
+    min-height: 82px;
+    padding: 10px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: var(--ordo-surface);
+    color: var(--ordo-text);
+    font-family: var(--ordo-font);
+    text-align: left;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease;
+}
+
+.calendar-day:hover {
+    background: var(--ordo-surface-alt);
+    border-color: var(--ordo-border);
+}
+
+.calendar-day-number {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.calendar-day.outside-month {
+    background: transparent;
+    color: var(--ordo-text-secondary);
+    opacity: 0.4;
+}
+
+.calendar-day.is-today {
+    border-color: var(--ordo-accent);
+}
+
+.calendar-day.is-today .calendar-day-number {
+    color: var(--ordo-primary);
+    font-weight: 800;
+}
+
+.calendar-day.is-selected {
+    background: var(--ordo-surface-alt);
+    border-color: var(--ordo-primary);
+}
+
+.calendar-day.is-selected .calendar-day-number {
+    color: var(--ordo-primary);
+    font-weight: 800;
+}
+
+.calendar-day.is-today.is-selected {
+    background: var(--ordo-surface-alt);
+    border: 2px solid var(--ordo-primary);
+}
+
+
+/* INDICADORES */
+
+.calendar-day-indicators {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 8px;
+    flex-wrap: wrap;
+}
+
+.calendar-dot,
+.legend-dot,
+.calendar-agenda-dot {
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+}
+
+.event-test {
+    background: #B87964;
+}
+
+.event-work {
+    background: #A9825D;
+}
+
+.event-presentation {
+    background: #8A91B5;
+}
+
+.event-other {
+    background: #829B87;
+}
+
+.task-indicator {
+    background: #C69B4B;
+}
+
+
+/* LEGENDA */
+
+.calendar-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid var(--ordo-border);
+}
+
+.calendar-legend span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ordo-text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.legend-dot {
+    width: 8px;
+    height: 8px;
+}
+
+
+/* AGENDA DIÁRIA */
+
+.calendar-agenda-card {
+    padding: 22px;
+}
+
+.calendar-agenda-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.calendar-agenda-heading h3 {
+    margin: 0;
+    color: var(--ordo-text);
+    font-size: 17px;
+    font-weight: 800;
+    text-transform: capitalize;
+}
+
+.calendar-agenda-heading > span {
+    color: var(--ordo-text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.calendar-agenda-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--ordo-border);
+}
+
+.calendar-agenda-item:last-child {
+    border-bottom: none;
+}
+
+.calendar-agenda-dot {
+    width: 9px;
+    height: 9px;
+}
+
+.calendar-agenda-information {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.calendar-agenda-information strong {
+    color: var(--ordo-text);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.calendar-agenda-information small {
+    color: var(--ordo-text-secondary);
+    font-size: 11px;
+}
+
+.calendar-agenda-item .delete-button {
+    flex: 0 0 auto;
+    padding: 7px 10px;
+    font-size: 10px;
+}
+
+
+/* FORMULÁRIO DE EVENTOS */
+
+.calendar-event-form {
+    padding: 22px;
+}
+
+.calendar-event-form h3 {
+    color: var(--ordo-text);
+    font-size: 15px;
+    margin: 0 0 16px;
+}
+
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 700px) {
+
+    .calendar-heading {
+        align-items: flex-start;
+    }
+
+    .calendar-heading h2 {
+        font-size: 21px;
+    }
+
+    .calendar-main-card {
+        padding: 13px;
+    }
+
+    .calendar-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .calendar-month-navigation {
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .calendar-month-navigation h3 {
+        font-size: 17px;
+    }
+
+    #calendar-add-event {
+        width: 100%;
+    }
+
+    .calendar-weekdays {
+        gap: 2px;
+    }
+
+    .calendar-weekdays span {
+        font-size: 10px;
+    }
+
+    .calendar-days {
+        gap: 3px;
+    }
+
+    .calendar-day {
+        min-height: 59px;
+        padding: 6px 4px;
+        border-radius: 7px;
+    }
+
+    .calendar-day-number {
+        font-size: 11px;
+    }
+
+    .calendar-day-indicators {
+        gap: 3px;
+    }
+
+    .calendar-dot {
+        width: 5px;
+        height: 5px;
+    }
+
+    .calendar-legend {
+        gap: 10px;
+    }
+
+    .calendar-legend span {
+        font-size: 10px;
+    }
+
+    .calendar-agenda-card,
+    .calendar-event-form {
+        padding: 17px;
+    }
+
+    .calendar-agenda-item {
+        gap: 9px;
+    }
+
+    .calendar-page {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .calendar-heading,
+    .calendar-main-card,
+    .calendar-agenda-card {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .calendar-day {
+        min-height: 51px;
+        padding: 5px 3px;
+    }
+
+    .calendar-month-navigation {
+        gap: 7px;
+    }
+
+    .calendar-month-navigation h3 {
+        min-width: 0;
+        font-size: 15px;
+    }
+
+}
+
+
+/* =====================================
+   ORDO — CONTROLO DE VISIBILIDADE
+===================================== */
+
+/* Esconder todas as páginas inativas */
+.main-content .page:not(.active) {
+    display: none !important;
+}
+
+
+/* =====================================
+   ORDO — NAVEGAÇÃO MOBILE E CORES
+===================================== */
+
+.mobile-navigation .ordo-nav-link,
+.mobile-navigation .ordo-nav-link:visited {
+    color: var(--ordo-text-secondary) !important;
+}
+
+.mobile-navigation .ordo-nav-link small {
+    color: inherit !important;
+}
+
+.mobile-navigation .ordo-nav-link.active,
+.mobile-navigation .ordo-nav-link.active:visited {
+    color: var(--ordo-primary) !important;
+}
+
+.mobile-navigation .ordo-nav-link svg {
+    color: inherit;
+    stroke: currentColor;
+    fill: none;
+}
+
+.mobile-navigation .ordo-nav-link svg path,
+.mobile-navigation .ordo-nav-link svg rect,
+.mobile-navigation .ordo-nav-link svg circle {
+    stroke: currentColor;
+}
+
+
+/* =====================================
+   ORDO — SISTEMA DE ONBOARDING
+===================================== */
+
+.ordo-onboarding-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(25, 20, 16, 0.55);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+}
+
+.ordo-onboarding-overlay[hidden] {
+    display: none !important;
+}
+
+/* JANELA PRINCIPAL */
+
+.ordo-onboarding-modal {
+    width: 100%;
+    max-width: 480px;
+    padding: 38px;
+    background: var(--ordo-surface);
+    color: var(--ordo-text);
+    border: 1px solid var(--ordo-border);
+    border-radius: 22px;
+    box-shadow: var(--ordo-shadow-lg);
+    animation: onboardingAppear 0.25s ease;
+}
+
+@keyframes onboardingAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* IDENTIFICAÇÃO DA ETAPA */
+
+.ordo-onboarding-label {
+    margin-bottom: 22px;
+    color: var(--ordo-primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+/* TÍTULO E DESCRIÇÃO */
+
+.ordo-onboarding-modal h2 {
+    margin: 0 0 14px;
+    color: var(--ordo-text);
+    font-size: 29px;
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+}
+
+.ordo-onboarding-modal p {
+    margin: 0;
+    color: var(--ordo-text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* PROGRESSO */
+
+.ordo-onboarding-progress {
+    display: flex;
+    gap: 8px;
+    margin-top: 30px;
+}
+
+.ordo-onboarding-progress span {
+    flex: 1;
+    height: 4px;
+    border-radius: 10px;
+    background: var(--ordo-border);
+    transition: background 0.2s ease;
+}
+
+.ordo-onboarding-progress span.active {
+    background: var(--ordo-primary);
+}
+
+/* BOTÕES */
+
+.ordo-onboarding-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 34px;
+}
+
+.ordo-onboarding-actions button,
+.ordo-onboarding-replay-card button {
+    min-height: 42px;
+    padding: 0 17px;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.ordo-onboarding-primary,
+.ordo-onboarding-replay-card button {
+    background: var(--ordo-primary);
+    color: white;
+    border: 1px solid var(--ordo-primary);
+}
+
+.ordo-onboarding-primary:hover,
+.ordo-onboarding-replay-card button:hover {
+    background: var(--ordo-primary-hover);
+    border-color: var(--ordo-primary-hover);
+}
+
+.ordo-onboarding-secondary {
+    background: var(--ordo-surface-alt);
+    color: var(--ordo-text);
+    border: 1px solid var(--ordo-border);
+}
+
+.ordo-onboarding-secondary:hover {
+    border-color: var(--ordo-primary);
+}
+
+.ordo-onboarding-skip {
+    padding: 0 5px !important;
+    background: transparent;
+    color: var(--ordo-text-secondary);
+    border: none;
+}
+
+.ordo-onboarding-skip:hover {
+    color: var(--ordo-text);
+}
+
+/* CARTÃO PARA REPETIR O TUTORIAL */
+
+.ordo-onboarding-replay-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-top: 20px;
+    padding: 24px;
+    background: var(--ordo-surface);
+    border: 1px solid var(--ordo-border);
+    border-radius: 16px;
+}
+
+.ordo-onboarding-replay-card h3 {
+    margin: 0;
+    color: var(--ordo-text);
+    font-size: 16px;
+}
+
+.ordo-onboarding-replay-card p {
+    margin: 0;
+    color: var(--ordo-text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+    .ordo-onboarding-modal {
+        padding: 26px 22px;
+        border-radius: 18px;
+    }
+
+    .ordo-onboarding-modal h2 {
+        font-size: 25px;
+    }
+
+    .ordo-onboarding-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .ordo-onboarding-actions > div {
+        justify-content: flex-end;
+    }
+
+    .ordo-onboarding-actions button {
+        min-height: 44px;
+    }
+
+    .ordo-onboarding-skip {
+        align-self: flex-start;
+    }
+}
+
+
+/* =====================================
+   ORDO — SISTEMA DE ONBOARDING
+===================================== */
+
+.ordo-onboarding-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+
+    background: rgba(25, 20, 16, 0.55);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+}
+
+.ordo-onboarding-overlay[hidden] {
+    display: none !important;
+}
+
+/* JANELA PRINCIPAL */
+
+.ordo-onboarding-modal {
+    width: 100%;
+    max-width: 480px;
+
+    padding: 38px;
+
+    background: var(--ordo-surface);
+    color: var(--ordo-text);
+
+    border: 1px solid var(--ordo-border);
+    border-radius: 22px;
+
+    box-shadow: var(--ordo-shadow-lg);
+
+    animation: onboardingAppear 0.25s ease;
+}
+
+@keyframes onboardingAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* IDENTIFICAÇÃO DA ETAPA */
+
+.ordo-onboarding-label {
+    margin-bottom: 22px;
+
+    color: var(--ordo-primary);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+/* TÍTULO E DESCRIÇÃO */
+
+.ordo-onboarding-modal h2 {
+    margin: 0 0 14px;
+
+    color: var(--ordo-text);
+
+    font-size: 29px;
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+}
+
+.ordo-onboarding-modal p {
+    margin: 0;
+
+    color: var(--ordo-text-secondary);
+
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* PROGRESSO */
+
+.ordo-onboarding-progress {
+    display: flex;
+    gap: 8px;
+
+    margin-top: 30px;
+}
+
+.ordo-onboarding-progress span {
+    flex: 1;
+    height: 4px;
+
+    border-radius: 10px;
+
+    background: var(--ordo-border);
+    transition: background 0.2s ease;
+}
+
+.ordo-onboarding-progress span.active {
+    background: var(--ordo-primary);
+}
+
+/* BOTÕES */
+
+.ordo-onboarding-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-top: 34px;
+}
+
+.ordo-onboarding-actions button,
+.ordo-onboarding-replay-card button {
+    min-height: 42px;
+    padding: 0 17px;
+
+    border-radius: 10px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 650;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.ordo-onboarding-primary,
+.ordo-onboarding-replay-card button {
+    background: var(--ordo-primary);
+    color: white;
+    border: 1px solid var(--ordo-primary);
+}
+
+.ordo-onboarding-primary:hover,
+.ordo-onboarding-replay-card button:hover {
+    background: var(--ordo-primary-hover);
+    border-color: var(--ordo-primary-hover);
+}
+
+.ordo-onboarding-secondary {
+    background: var(--ordo-surface-alt);
+    color: var(--ordo-text);
+    border: 1px solid var(--ordo-border);
+}
+
+.ordo-onboarding-secondary:hover {
+    border-color: var(--ordo-primary);
+}
+
+.ordo-onboarding-skip {
+    padding: 0 5px !important;
+
+    background: transparent;
+    color: var(--ordo-text-secondary);
+
+    border: none;
+}
+
+.ordo-onboarding-skip:hover {
+    color: var(--ordo-text);
+}
+
+/* CARTÃO PARA REPETIR O TUTORIAL */
+
+.ordo-onboarding-replay-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+
+    margin-top: 20px;
+    padding: 24px;
+
+    background: var(--ordo-surface);
+    border: 1px solid var(--ordo-border);
+    border-radius: 16px;
+}
+
+.ordo-onboarding-replay-card h3 {
+    margin: 0;
+
+    color: var(--ordo-text);
+    font-size: 16px;
+}
+
+.ordo-onboarding-replay-card p {
+    margin: 0;
+
+    color: var(--ordo-text-secondary);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 600px) {
+
+    .ordo-onboarding-modal {
+        padding: 26px 22px;
+        border-radius: 18px;
+    }
+
+    .ordo-onboarding-modal h2 {
+        font-size: 25px;
+    }
+
+    .ordo-onboarding-actions {
+        align-items: stretch;
+        flex-direction: column-reverse;
+    }
+
+    .ordo-onboarding-actions > div {
+        justify-content: flex-end;
+    }
+
+    .ordo-onboarding-actions button {
+        min-height: 44px;
+    }
+
+    .ordo-onboarding-skip {
+        align-self: flex-start;
+    }
+
+}
+
+/* =====================================
+   ORDO — BOTÃO REPETIR TUTORIAL
+===================================== */
+
+.onboarding-settings-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.onboarding-settings-card > div {
+    flex: 1;
+    min-width: 0;
+}
+
+#replay-onboarding {
+    flex-shrink: 0;
+    padding: 11px 18px;
+    border: 1px solid var(--ordo-border-strong);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ordo-primary);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+#replay-onboarding:hover {
+    background: var(--ordo-surface-alt);
+    border-color: var(--ordo-primary);
+}
+
+@media (max-width: 600px) {
+    .onboarding-settings-card {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    #replay-onboarding {
+        width: 100%;
+    }
+}
+
+/* =====================================
+   ORDO — PRÓXIMOS EVENTOS
+===================================== */
+
+.calendar-upcoming-card {
+    grid-column: 2;
+    grid-row: 3;
+    align-self: start;
+    min-width: 0;
+    padding: 22px;
+}
+
+.calendar-upcoming-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--ordo-border);
+}
+
+.calendar-upcoming-item:last-child {
+    border-bottom: none;
+}
+
+.calendar-upcoming-date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 43px;
+    height: 45px;
+    border-radius: 9px;
+    background: var(--ordo-surface-alt);
+}
+
+.calendar-upcoming-date strong {
+    color: var(--ordo-primary);
+    font-size: 17px;
+}
+
+.calendar-upcoming-date small {
+    color: var(--ordo-text-secondary);
+    font-size: 9px;
+    text-transform: uppercase;
+}
+
+.calendar-upcoming-information {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.calendar-upcoming-information strong {
+    color: var(--ordo-text);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.calendar-upcoming-information small {
+    color: var(--ordo-text-secondary);
+    font-size: 10px;
+}
+
+.calendar-upcoming-card > div > p {
+    color: var(--ordo-text-secondary);
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .calendar-upcoming-card {
+        grid-column: 1;
+        grid-row: auto;
+        padding: 17px;
+    }
+}
+
+/* =====================================
+   ORDO — COLUNA LATERAL DO CALENDÁRIO
+===================================== */
+
+.calendar-side-column {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    align-self: start;
+    min-width: 0;
+}
+
+.calendar-side-column .calendar-agenda-card,
+.calendar-side-column .calendar-upcoming-card {
+    grid-column: auto;
+    grid-row: auto;
+    width: 100%;
+}
+
+@media (max-width: 700px) {
+    .calendar-side-column {
+        grid-column: 1;
+        grid-row: auto;
+    }
+}
+
+/* =====================================
+   ORDO — COLUNA LATERAL DO CALENDÁRIO
+===================================== */
+
+.calendar-side-column {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.calendar-agenda-card,
+.calendar-upcoming-card {
+    grid-column: auto;
+    grid-row: auto;
+}
+
+.calendar-event-form {
+    grid-column: 1 / -1;
+}
+
+@media (max-width: 700px) {
+    .calendar-side-column {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .calendar-event-form {
+        grid-column: 1;
+    }
+}
+
+
+/* =====================================
+   ORDO — HORÁRIO SEMANAL
+===================================== */
+
+.schedule-main-card {
+    grid-column: 1 / -1;
+    min-width: 0;
+    padding: 24px;
+}
+
+.schedule-heading {
+    margin-bottom: 22px;
+}
+
+.schedule-heading h2 {
+    color: var(--ordo-text);
+    margin: 7px 0;
+    font-size: 21px;
+}
+
+.schedule-heading p {
+    color: var(--ordo-text-secondary);
+    font-size: 12px;
+    margin: 0;
+}
+
+/* GRELHA SEMANAL */
+
+.schedule-week-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 12px;
+    align-items: stretch;
+}
+
+.schedule-day-column {
+    min-width: 0;
+    background: var(--ordo-surface-alt);
+    border: 1px solid var(--ordo-border);
+    border-radius: 13px;
+    padding: 12px 9px;
+}
+
+/* CABEÇALHO DOS DIAS */
+
+.schedule-day-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-bottom: 12px;
+    margin-bottom: 12px;
+    border-bottom: 1px solid var(--ordo-border);
+}
+
+.schedule-day-heading span {
+    color: var(--ordo-text);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: capitalize;
+}
+
+.schedule-day-heading small {
+    color: var(--ordo-text-secondary);
+    font-size: 10px;
+}
+
+/* LISTA DE AULAS */
+
+.schedule-day-lessons {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.schedule-empty {
+    color: var(--ordo-text-secondary);
+    font-size: 10px;
+    text-align: center;
+    padding: 15px 3px;
+}
+
+/* CARTÃO DE CADA AULA */
+
+.schedule-lesson-card {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 11px 9px;
+    background: var(--ordo-surface);
+    border: 1px solid var(--ordo-border);
+    border-left: 3px solid var(--ordo-primary);
+    border-radius: 9px;
+    min-width: 0;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.schedule-lesson-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--ordo-shadow-sm);
+}
+
+.schedule-lesson-time {
+    color: var(--ordo-primary);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.schedule-lesson-subject {
+    color: var(--ordo-text);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.schedule-lesson-room {
+    color: var(--ordo-text-secondary);
+    font-size: 10px;
+}
+
+/* AÇÕES */
+
+.schedule-lesson-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.schedule-lesson-actions button {
+    border: 1px solid var(--ordo-border);
+    background: transparent;
+    color: var(--ordo-text-secondary);
+    border-radius: 6px;
+    padding: 5px 7px;
+    font-size: 9px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.schedule-lesson-actions .schedule-edit-button:hover {
+    background: var(--ordo-primary);
+    border-color: var(--ordo-primary);
+    color: white;
+}
+
+.schedule-lesson-actions .schedule-delete-button:hover {
+    background: var(--ordo-danger);
+    border-color: var(--ordo-danger);
+    color: white;
+}
+
+/* BOTÃO CANCELAR EDIÇÃO */
+
+#cancel-edit-lesson[hidden] {
+    display: none !important;
+}
+
+#cancel-edit-lesson {
+    margin-top: 8px;
+    border: 1px solid var(--ordo-border);
+    background: transparent;
+    color: var(--ordo-text-secondary);
+    border-radius: 8px;
+    padding: 9px 14px;
+    cursor: pointer;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1100px) {
+    .schedule-week-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .schedule-main-card {
+        padding: 16px;
+    }
+
+    .schedule-week-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+    }
+
+    .schedule-day-column {
+        padding: 10px 8px;
+    }
+}
+
+@media (max-width: 380px) {
+    .schedule-week-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =====================================
+   ORDO — PAINEL INTELIGENTE
+===================================== */
+
+.schedule-insights-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.schedule-insight-card {
+    padding: 21px;
+    min-width: 0;
+}
+
+.schedule-insight-card h3 {
+    color: var(--ordo-text);
+    font-size: 15px;
+    margin: 9px 0 15px;
+}
+
+.schedule-insight-card > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.schedule-insight-card > div strong {
+    color: var(--ordo-text);
+    font-size: 15px;
+}
+
+.schedule-insight-card small {
+    color: var(--ordo-text-secondary);
+    font-size: 11px;
+}
+
+.schedule-insight-number {
+    display: block;
+    color: var(--ordo-primary);
+    font-size: 29px;
+    margin-bottom: 7px;
+    font-weight: 700;
+}
+
+/* ESTATÍSTICAS */
+
+.schedule-statistics-card {
+    padding: 23px;
+    margin-bottom: 18px;
+}
+
+.schedule-statistics-card .schedule-heading {
+    margin-bottom: 22px;
+}
+
+.schedule-subject-stat {
+    margin-bottom: 17px;
+}
+
+.schedule-subject-stat-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 7px;
+}
+
+.schedule-subject-stat-heading strong {
+    color: var(--ordo-text);
+    font-size: 12px;
+}
+
+.schedule-subject-stat-heading small {
+    color: var(--ordo-text-secondary);
+    font-size: 11px;
+}
+
+.schedule-stat-track {
+    width: 100%;
+    height: 7px;
+    background: var(--ordo-surface-alt);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.schedule-stat-fill {
+    height: 100%;
+    background: var(--ordo-primary);
+    border-radius: inherit;
+    transition: width 0.3s ease;
+}
+
+/* DIAS MAIS E MENOS OCUPADOS */
+
+.schedule-busiest-days {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 25px;
+    padding-top: 18px;
+    border-top: 1px solid var(--ordo-border);
+}
+
+.schedule-busiest-days > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.schedule-busiest-days small {
+    color: var(--ordo-text-secondary);
+    font-size: 11px;
+}
+
+.schedule-busiest-days strong {
+    color: var(--ordo-primary);
+    font-size: 15px;
+}
+
+/* DESTAQUE DO DIA ATUAL */
+
+.schedule-day-column.schedule-today {
+    border: 1px solid var(--ordo-primary);
+    background: var(--ordo-surface);
+    box-shadow: var(--ordo-shadow-sm);
+}
+
+.schedule-today .schedule-day-heading span {
+    color: var(--ordo-primary);
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 1000px) {
+    .schedule-insights-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .schedule-insights-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .schedule-insight-card {
+        padding: 17px;
+    }
+
+    .schedule-busiest-days {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* =====================================
+   ORDO — MÓDULO ACADÉMICO
+===================================== */
+
+.academic-page {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* CABEÇALHO */
+
+.academic-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 4px;
+}
+
+.academic-heading h2 {
+    color: var(--ordo-text);
+    font-size: 28px;
+    font-weight: 700;
+    margin: 8px 0;
+    letter-spacing: -0.8px;
+}
+
+.academic-heading p,
+.academic-section-heading p {
+    color: var(--ordo-text-secondary);
+    font-size: 13px;
+    margin: 5px 0 0;
+}
+
+.academic-heading .dashboard-eyebrow {
+    color: var(--ordo-primary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+/* INDICADORES */
+
+.academic-overview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.academic-overview-card {
+    padding: 22px;
+    min-width: 0;
+}
+
+.academic-overview-card h3 {
+    color: var(--ordo-text);
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin: 13px 0 5px;
+}
+
+.academic-overview-card small {
+    color: var(--ordo-text-secondary);
+    font-size: 11px;
+}
+
+.academic-overview-card .dashboard-card-label {
+    color: var(--ordo-text-secondary);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+}
+
+/* TÍTULOS DAS SECÇÕES */
+
+.academic-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.academic-section-heading h3 {
+    color: var(--ordo-text);
+    font-size: 17px;
+    font-weight: 700;
+    margin: 7px 0 0;
+}
+
+.academic-section-heading .dashboard-card-label {
+    color: var(--ordo-primary);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* OBJETIVO ACADÉMICO */
+
+.academic-target-card {
+    padding: 24px;
+}
+
+.academic-target-card button {
+    background: var(--ordo-primary);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 15px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.academic-target-card button:hover {
+    background: var(--ordo-primary-hover);
+}
+
+#academic-target-content {
+    padding: 17px;
+    background: var(--ordo-surface-alt);
+    border-radius: 12px;
+}
+
+#academic-target-value {
+    display: block;
+    color: var(--ordo-text);
+    font-size: 16px;
+    font-weight: 700;
+}
+
+#academic-target-description {
+    color: var(--ordo-text-secondary);
+    font-size: 11px;
+    margin: 7px 0 0;
+}
+
+/* ANÁLISE POR DISCIPLINA */
+
+.academic-subjects-card,
+.academic-evolution-card,
+.academic-add-card,
+.academic-grades-card {
+    padding: 24px;
+}
+
+#academic-subject-statistics,
+#academic-evolution-chart {
+    min-width: 0;
+}
+
+#academic-subject-statistics > p,
+#academic-evolution-chart > p {
+    color: var(--ordo-text-secondary);
+    font-size: 12px;
+}
+
+/* FORMULÁRIO */
+
+.academic-add-card .grade-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.academic-add-card .grade-form input,
+.academic-add-card .grade-form select,
+.academic-filter select {
+    width: 100%;
+    min-width: 0;
+    background: var(--ordo-bg);
+    color: var(--ordo-text);
+    border: 1px solid var(--ordo-border);
+    border-radius: 9px;
+    padding: 12px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+}
+
+.academic-add-card .grade-form input:focus,
+.academic-add-card .grade-form select:focus,
+.academic-filter select:focus {
+    border-color: var(--ordo-primary);
+}
+
+.academic-add-card .grade-form button {
+    grid-column: 1 / -1;
+    background: var(--ordo-primary);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 13px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.academic-add-card .grade-form button:hover {
+    background: var(--ordo-primary-hover);
+}
+
+/* FILTRO */
+
+.academic-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.academic-filter label {
+    color: var(--ordo-text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.academic-filter select {
+    max-width: 260px;
+}
+
+/* LISTA DE AVALIAÇÕES */
+
+#grade-list {
+    min-width: 0;
+}
+
+#grade-list > p {
+    color: var(--ordo-text-secondary);
+    font-size: 12px;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+
+    .academic-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .academic-page {
+        gap: 15px;
+    }
+
+    .academic-heading h2 {
+        font-size: 24px;
+    }
+
+    .academic-overview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .academic-overview-card {
+        padding: 16px;
+    }
+
+    .academic-overview-card h3 {
+        font-size: 25px;
+    }
+
+    .academic-target-card,
+    .academic-subjects-card,
+    .academic-evolution-card,
+    .academic-add-card,
+    .academic-grades-card {
+        padding: 17px;
+    }
+
+    .academic-section-heading {
+        align-items: flex-start;
+    }
+
+    .academic-add-card .grade-form {
+        grid-template-columns: 1fr;
+    }
+
+    .academic-add-card .grade-form button {
+        grid-column: 1;
+    }
+
+    .academic-filter {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .academic-filter select {
+        max-width: none;
+    }
+
+    .academic-target-card .academic-section-heading {
+        flex-direction: column;
+    }
+
+}
+
+
+/* =====================================
+   ORDO — ESTATÍSTICAS POR DISCIPLINA
+===================================== */
+
+.academic-subject-row {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--ordo-border);
+}
+
+.academic-subject-row:last-child {
+    border-bottom: none;
+}
+
+.academic-subject-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 11px;
+}
+
+.academic-subject-information {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.academic-subject-information strong {
+    color: var(--ordo-text);
+    font-size: 13px;
+}
+
+.academic-subject-information small {
+    color: var(--ordo-text-secondary);
+    font-size: 10px;
+}
+
+.academic-subject-average {
+    color: var(--ordo-primary);
+    font-size: 17px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.academic-subject-progress {
+    width: 100%;
+    height: 6px;
+    background: var(--ordo-surface-alt);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.academic-subject-progress-fill {
+    height: 100%;
+    background: var(--ordo-primary);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+
+/* =====================================
+   ORDO — EVOLUÇÃO ACADÉMICA
+===================================== */
+
+.academic-period-row {
+    padding: 16px 0;
+    border-bottom: 1px solid var(--ordo-border);
+}
+
+.academic-period-row:last-child {
+    border-bottom: none;
+}
+
+.academic-period-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+
+.academic-period-heading strong:first-child {
+    color: var(--ordo-text);
+    font-size: 12px;
+}
+
+.academic-period-heading strong:last-child {
+    color: var(--ordo-primary);
+    font-size: 16px;
+}
+
+.academic-period-progress {
+    width: 100%;
+    height: 7px;
+    background: var(--ordo-surface-alt);
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.academic-period-progress-fill {
+    height: 100%;
+    background: var(--ordo-primary);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.academic-period-count {
+    display: block;
+    margin-top: 7px;
+    color: var(--ordo-text-secondary);
+    font-size: 10px;
+}
+
+/* =====================================
+   ORDO — OBJETIVO ACADÉMICO
+===================================== */
+
+.academic-target-editor {
+    margin-top: 20px;
+    padding-top: 18px;
+    border-top: 1px solid var(--ordo-border);
+}
+
+.academic-target-editor[hidden] {
+    display: none !important;
+}
+
+.academic-target-editor label {
+    display: block;
+    margin-bottom: 9px;
+    color: var(--ordo-text-secondary);
+    font-size: 12px;
+}
+
+.academic-target-editor input {
+    width: 100%;
+    max-width: 220px;
+    padding: 11px 13px;
+    border: 1px solid var(--ordo-border);
+    border-radius: 9px;
+    background: var(--ordo-surface);
+    color: var(--ordo-text);
+    font: inherit;
+}
+
+.academic-target-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 13px;
+}
+
+.academic-target-actions button {
+    padding: 10px 15px;
+    border: 1px solid var(--ordo-border);
+    border-radius: 9px;
+    background: var(--ordo-surface-alt);
+    color: var(--ordo-text);
+    cursor: pointer;
+}
+
+.academic-target-actions #save-academic-target {
+    background: var(--ordo-primary);
+    color: white;
+    border-color: var(--ordo-primary);
+}
+
+#academic-target-message {
+    margin-top: 10px;
+    color: var(--ordo-text-secondary);
+    font-size: 12px;
+}
+
+
+/* =====================================
+   ORDO — HISTÓRICO ACADÉMICO
+===================================== */
+
+.academic-history-card {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.academic-history-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.academic-year-card {
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid var(--ordo-border);
+    border-radius: 13px;
+    background: var(--ordo-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.academic-year-card h3 {
+    margin: 0;
+    color: var(--ordo-text);
+    font-size: 15px;
+}
+
+.academic-year-card > strong {
+    color: var(--ordo-primary);
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.academic-year-card > small {
+    color: var(--ordo-text-secondary);
+    font-size: 11px;
+}
+
+.academic-year-progress {
+    width: 100%;
+    height: 6px;
+    margin-top: 5px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: var(--ordo-surface-alt);
+}
+
+.academic-year-progress > div {
+    width: 0;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--ordo-primary);
+    transition: width 0.3s ease;
+}
+
+.academic-history-total {
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--ordo-surface-alt);
+}
+
+.academic-history-total h3 {
+    margin: 8px 0;
+    color: var(--ordo-primary);
+    font-size: 32px;
+}
+
+.academic-history-total p {
+    margin: 0;
+    color: var(--ordo-text-secondary);
+    font-size: 12px;
+}
+
+@media (max-width: 700px) {
+    .academic-history-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .academic-year-card {
+        padding: 17px;
+    }
+}
+
+
+/* =====================================
+   ORDO — HISTÓRICO INTERATIVO
+===================================== */
+
+.academic-year-card {
+    cursor: pointer;
+    transition:
+        border-color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.academic-year-card:hover {
+    border-color: var(--ordo-primary);
+    transform: translateY(-2px);
+}
+
+.academic-year-card:focus-visible {
+    outline: 2px solid var(--ordo-primary);
+    outline-offset: 3px;
+}
+
+.academic-year-card.selected {
+    border-color: var(--ordo-primary);
+    box-shadow: 0 0 0 1px var(--ordo-primary);
+    background: var(--ordo-surface-alt);
+}
+
+.academic-history-total button {
+    margin-top: 15px;
+    padding: 10px 15px;
+    border: 1px solid var(--ordo-border);
+    border-radius: 9px;
+    background: var(--ordo-surface);
+    color: var(--ordo-text);
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    transition: background 0.2s ease;
+}
+
+.academic-history-total button:hover {
+    background: var(--ordo-surface);
+    border-color: var(--ordo-primary);
+}
+
+
+/* =====================================
+   ORDO — CLASSIFICAÇÕES FINAIS
+===================================== */
+
+.academic-final-grades-card {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.academic-final-result {
+    padding: 22px;
+    border-radius: 12px;
+    background: var(--ordo-surface-alt);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.academic-final-result > strong {
+    color: var(--ordo-primary);
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.academic-final-result > small {
+    color: var(--ordo-text-secondary);
+    font-size: 12px;
+}
+
+.academic-final-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.academic-final-form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.academic-final-form label {
+    color: var(--ordo-text-secondary);
+    font-size: 12px;
+}
+
+.academic-final-form input,
+.academic-final-form select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid var(--ordo-border);
+    border-radius: 9px;
+    background: var(--ordo-surface);
+    color: var(--ordo-text);
+    font: inherit;
+}
+
+.academic-final-form button {
+    grid-column: 1 / -1;
+    justify-self: start;
+    padding: 11px 17px;
+    border: 1px solid var(--ordo-primary);
+    border-radius: 9px;
+    background: var(--ordo-primary);
+    color: white;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .academic-final-form {
+        grid-template-columns: 1fr;
+    }
+
+    .academic-final-form button {
+        grid-column: 1;
+        width: 100%;
+    }
+}
+
+
+/* =====================================
+   ORDO — CLASSIFICAÇÕES ANUAIS
+===================================== */
+
+.course-final-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.course-annual-grades {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.course-annual-grades > label,
+.course-final-form label {
+    color: var(--ordo-text-secondary);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.course-annual-grade-fields {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.course-annual-grade-fields > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.course-annual-grade-fields input {
+    width: 100%;
+    min-width: 0;
+}
+
+.course-exam-toggle {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.course-exam-toggle input {
+    accent-color: var(--ordo-primary);
+}
+
+#course-exam-container {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+#course-exam-container[hidden],
+.course-annual-grade-fields > div[hidden] {
+    display: none !important;
+}
+
+#course-final-calculation-message {
+    color: var(--ordo-text-secondary);
+    font-size: 12px;
+}
+
+@media (max-width: 500px) {
+    .course-annual-grade-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   ORDO — PRÉ-VISUALIZAÇÃO CIF / CFD
+===================================== */
+
+.course-final-preview {
+    margin-top: 18px;
+    padding: 18px;
+    background: var(--ordo-surface-alt);
+    border: 1px solid var(--ordo-border);
+    border-radius: 13px;
+}
+
+.course-preview-results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 14px;
+}
+
+.course-preview-results > div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.course-preview-results small {
+    color: var(--ordo-text-secondary);
+    font-size: 11px;
+}
+
+.course-preview-results strong {
+    color: var(--ordo-primary);
+    font-size: 25px;
+    font-weight: 700;
+}
+
+#course-preview-detail {
+    margin: 14px 0 0;
+    color: var(--ordo-text-secondary);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+@media (max-width: 500px) {
+    .course-preview-results {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   ORDO — COMPOSIÇÃO DA CFC
+===================================== */
+
+.course-final-breakdown {
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--ordo-border);
+}
+
+.course-final-breakdown .academic-section-heading {
+    margin-bottom: 16px;
+}
+
+.course-breakdown-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 16px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--ordo-border);
+}
+
+.course-breakdown-information {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.course-breakdown-information strong {
+    color: var(--ordo-text);
+    font-size: 13px;
+}
+
+.course-breakdown-information small,
+.course-breakdown-weight {
+    color: var(--ordo-text-secondary);
+    font-size: 11px;
+}
+
+.course-breakdown-contribution {
+    color: var(--ordo-primary);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+#course-final-breakdown-description {
+    margin-top: 14px;
+    color: var(--ordo-text-secondary);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+@media (max-width: 500px) {
+    .course-breakdown-row {
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 8px;
+    }
+
+    .course-breakdown-contribution {
+        grid-column: 2;
+    }
+}

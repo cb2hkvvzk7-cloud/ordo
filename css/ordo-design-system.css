@@ -1,0 +1,591 @@
+
+/* =========================================
+   ORDO 2.0 — DESIGN SYSTEM
+   Warm Minimalism
+========================================= */
+
+/* 1. Design tokens */
+:root {
+    --ordo-bg: #EEE5D8;
+    --ordo-surface: #FAF6EF;
+    --ordo-surface-alt: #E8DDCE;
+
+    --ordo-primary: #705137;
+    --ordo-primary-hover: #5D422D;
+    --ordo-accent: #A9825D;
+
+    --ordo-text: #302820;
+    --ordo-text-secondary: #81705F;
+
+    --ordo-border: #DCCFBE;
+    --ordo-border-strong: #CBB9A3;
+
+    --ordo-success: #66866B;
+    --ordo-warning: #B98545;
+    --ordo-danger: #A95F54;
+    --ordo-info: #718DA2;
+
+    --ordo-font: "Manrope", "Inter", sans-serif;
+
+    --ordo-text-xs: 0.75rem;
+    --ordo-text-sm: 0.875rem;
+    --ordo-text-base: 1rem;
+    --ordo-text-lg: 1.125rem;
+    --ordo-text-xl: 1.375rem;
+    --ordo-text-2xl: 1.75rem;
+    --ordo-text-3xl: 2.25rem;
+
+    --ordo-space-1: 4px;
+    --ordo-space-2: 8px;
+    --ordo-space-3: 12px;
+    --ordo-space-4: 16px;
+    --ordo-space-5: 20px;
+    --ordo-space-6: 24px;
+    --ordo-space-8: 32px;
+    --ordo-space-10: 40px;
+    --ordo-space-12: 48px;
+
+    --ordo-radius-sm: 8px;
+    --ordo-radius-md: 12px;
+    --ordo-radius-lg: 18px;
+    --ordo-radius-xl: 24px;
+    --ordo-radius-full: 999px;
+
+    --ordo-shadow-sm: 0 2px 8px rgba(65, 45, 27, 0.05);
+    --ordo-shadow-md: 0 8px 24px rgba(65, 45, 27, 0.08);
+    --ordo-shadow-lg: 0 16px 40px rgba(65, 45, 27, 0.11);
+
+    --ordo-transition: 180ms ease;
+    --ordo-transition-slow: 280ms ease;
+
+    --ordo-sidebar-width: 250px;
+    --ordo-content-width: 1440px;
+}
+
+[data-theme="dark"] {
+    --ordo-bg: #1D1916;
+    --ordo-surface: #29221D;
+    --ordo-surface-alt: #352A22;
+
+    --ordo-primary: #C6A17D;
+    --ordo-primary-hover: #D8B590;
+    --ordo-accent: #B99068;
+
+    --ordo-text: #F1E5D6;
+    --ordo-text-secondary: #B7A590;
+
+    --ordo-border: #493A2E;
+    --ordo-border-strong: #604B39;
+
+    --ordo-success: #91B394;
+    --ordo-warning: #D7AC6D;
+    --ordo-danger: #D68A7F;
+    --ordo-info: #91ADC1;
+
+    --ordo-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.18);
+    --ordo-shadow-md: 0 8px 24px rgba(0, 0, 0, 0.25);
+    --ordo-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.32);
+}
+
+/* 2. Reusable cards */
+.ordo-card {
+    background: var(--ordo-surface);
+    border: 1px solid var(--ordo-border);
+    border-radius: var(--ordo-radius-lg);
+    padding: var(--ordo-space-6);
+    box-shadow: var(--ordo-shadow-sm);
+    transition:
+        border-color var(--ordo-transition),
+        box-shadow var(--ordo-transition),
+        transform var(--ordo-transition);
+}
+
+.ordo-card:hover {
+    border-color: var(--ordo-border-strong);
+    box-shadow: var(--ordo-shadow-md);
+}
+
+.ordo-card-title {
+    color: var(--ordo-text);
+    font-size: var(--ordo-text-lg);
+    font-weight: 700;
+    margin-bottom: var(--ordo-space-2);
+}
+
+.ordo-card-description {
+    color: var(--ordo-text-secondary);
+    font-size: var(--ordo-text-sm);
+    line-height: 1.6;
+}
+
+/* 3. Buttons */
+.ordo-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--ordo-space-2);
+    min-height: 42px;
+    padding: 10px 18px;
+    border: 1px solid transparent;
+    border-radius: var(--ordo-radius-md);
+    font-family: var(--ordo-font);
+    font-size: var(--ordo-text-sm);
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background var(--ordo-transition),
+        color var(--ordo-transition),
+        border-color var(--ordo-transition),
+        transform var(--ordo-transition);
+}
+
+.ordo-btn:active {
+    transform: scale(0.98);
+}
+
+.ordo-btn-primary {
+    background: var(--ordo-primary);
+    color: #FFFCF7;
+}
+
+.ordo-btn-primary:hover {
+    background: var(--ordo-primary-hover);
+}
+
+.ordo-btn-secondary {
+    background: var(--ordo-surface-alt);
+    color: var(--ordo-text);
+    border-color: var(--ordo-border);
+}
+
+.ordo-btn-secondary:hover {
+    background: var(--ordo-border);
+}
+
+.ordo-btn-ghost {
+    background: transparent;
+    color: var(--ordo-primary);
+}
+
+.ordo-btn-ghost:hover {
+    background: var(--ordo-surface-alt);
+}
+
+/* 4. Form controls */
+.ordo-input,
+.ordo-select,
+.ordo-textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 14px;
+    background: var(--ordo-surface);
+    color: var(--ordo-text);
+    border: 1px solid var(--ordo-border);
+    border-radius: var(--ordo-radius-md);
+    font-family: var(--ordo-font);
+    font-size: var(--ordo-text-sm);
+    outline: none;
+    transition:
+        border-color var(--ordo-transition),
+        box-shadow var(--ordo-transition);
+}
+
+.ordo-input::placeholder,
+.ordo-textarea::placeholder {
+    color: var(--ordo-text-secondary);
+    opacity: 0.75;
+}
+
+.ordo-input:focus,
+.ordo-select:focus,
+.ordo-textarea:focus {
+    border-color: var(--ordo-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--ordo-accent) 18%, transparent);
+}
+
+/* 5. Badges, dividers and floating actions */
+.ordo-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: var(--ordo-radius-full);
+    background: var(--ordo-surface-alt);
+    color: var(--ordo-primary);
+    font-size: var(--ordo-text-xs);
+    font-weight: 700;
+}
+
+.ordo-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--ordo-border);
+    border: 0;
+}
+
+.ordo-floating-button {
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 50%;
+    background: var(--ordo-primary);
+    color: #FFFCF7;
+    font-size: 28px;
+    cursor: pointer;
+    box-shadow: var(--ordo-shadow-lg);
+    transition:
+        transform var(--ordo-transition),
+        background var(--ordo-transition);
+}
+
+.ordo-floating-button:hover {
+    background: var(--ordo-primary-hover);
+    transform: translateY(-3px);
+}
+
+/* 6. Sidebar */
+.ordo-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: var(--ordo-sidebar-width);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 18px;
+    background: var(--ordo-surface);
+    border-right: 1px solid var(--ordo-border);
+    z-index: 1000;
+    box-sizing: border-box;
+    font-family: var(--ordo-font);
+}
+
+.ordo-sidebar *,
+.ordo-sidebar *::before,
+.ordo-sidebar *::after {
+    box-sizing: border-box;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 8px 32px;
+}
+
+.brand-symbol {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ordo-primary);
+    color: var(--ordo-surface);
+    border-radius: 13px;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.brand-symbol span {
+    display: block;
+    line-height: 1;
+}
+
+.brand-information h2 {
+    margin: 0;
+    color: var(--ordo-text);
+    font-family: var(--ordo-font);
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.1;
+}
+
+.brand-information p {
+    margin: 4px 0 0;
+    color: var(--ordo-text-secondary);
+    font-family: var(--ordo-font);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.sidebar-navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar-label {
+    padding: 0 12px;
+    color: var(--ordo-text-secondary);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.ordo-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.ordo-sidebar .ordo-nav-link,
+.ordo-sidebar .ordo-nav-link:visited {
+    min-height: 46px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 13px;
+    background: transparent;
+    color: var(--ordo-text-secondary);
+    text-decoration: none;
+    border-radius: var(--ordo-radius-md);
+    font-family: var(--ordo-font);
+    font-size: 13px;
+    font-weight: 600;
+    box-shadow: none;
+    transition:
+        background var(--ordo-transition),
+        color var(--ordo-transition);
+}
+
+.ordo-sidebar .ordo-nav-link:hover {
+    background: var(--ordo-surface-alt);
+    color: var(--ordo-text);
+}
+
+.ordo-sidebar .ordo-nav-link.active,
+.ordo-sidebar .ordo-nav-link.active:hover {
+    background: var(--ordo-surface-alt);
+    color: var(--ordo-primary);
+    font-weight: 800;
+    box-shadow: none;
+}
+
+.nav-icon {
+    width: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 19px;
+}
+
+.sidebar-bottom {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.sidebar-profile-link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 9px;
+    color: var(--ordo-text);
+    text-decoration: none;
+    border: 1px solid var(--ordo-border);
+    border-radius: var(--ordo-radius-md);
+    transition:
+        background var(--ordo-transition),
+        border-color var(--ordo-transition);
+}
+
+.sidebar-profile-link:hover {
+    background: var(--ordo-surface-alt);
+    border-color: var(--ordo-border-strong);
+}
+
+.sidebar-avatar {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ordo-primary);
+    color: var(--ordo-surface);
+    border-radius: 50%;
+    font-size: 14px;
+    font-weight: 800;
+}
+
+.sidebar-profile-information {
+    min-width: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.sidebar-profile-information strong {
+    overflow: hidden;
+    color: var(--ordo-text);
+    font-size: 12px;
+    font-weight: 800;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sidebar-profile-information small {
+    color: var(--ordo-text-secondary);
+    font-size: 10px;
+}
+
+.profile-settings-icon {
+    color: var(--ordo-text-secondary);
+    font-size: 17px;
+}
+
+.sidebar-logout {
+    width: 100%;
+    min-height: 40px;
+    background: transparent;
+    color: var(--ordo-text-secondary);
+    border: 1px solid var(--ordo-border);
+    border-radius: var(--ordo-radius-md);
+    font-family: var(--ordo-font);
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition:
+        background var(--ordo-transition),
+        color var(--ordo-transition);
+}
+
+.sidebar-logout:hover {
+    background: var(--ordo-surface-alt);
+    color: var(--ordo-danger);
+}
+
+/* 7. Accessibility and reduced motion */
+.ordo-btn:focus-visible,
+.ordo-floating-button:focus-visible,
+.ordo-input:focus-visible,
+.ordo-select:focus-visible,
+.ordo-textarea:focus-visible,
+.ordo-sidebar a:focus-visible,
+.ordo-sidebar button:focus-visible {
+    outline: 3px solid var(--ordo-accent);
+    outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+
+/* =====================================
+   ORDO — PERSONALIZAÇÃO
+===================================== */
+
+.appearance-card {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+.appearance-heading h2 {
+    margin: 0 0 6px;
+}
+
+.appearance-heading p {
+    color: var(--ordo-text-secondary);
+    margin: 0;
+}
+
+.appearance-group {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.appearance-group > label {
+    font-weight: 600;
+    color: var(--ordo-text);
+}
+
+.appearance-theme-options {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.appearance-theme-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border: 1px solid var(--ordo-border);
+    border-radius: 12px;
+    background: var(--ordo-surface);
+    color: var(--ordo-text);
+    cursor: pointer;
+}
+
+.appearance-theme-option.active,
+.appearance-palette.active {
+    border: 2px solid var(--ordo-primary);
+}
+
+.theme-preview {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    border: 1px solid var(--ordo-border);
+}
+
+.light-preview {
+    background: linear-gradient(135deg, #FAF6EF 50%, #705137 50%);
+}
+
+.dark-preview {
+    background: linear-gradient(135deg, #29221D 50%, #C6A17D 50%);
+}
+
+.appearance-palette-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.appearance-palette {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 12px;
+    border: 1px solid var(--ordo-border);
+    border-radius: 12px;
+    background: var(--ordo-surface);
+    color: var(--ordo-text);
+    cursor: pointer;
+}
+
+.appearance-palette > span {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--palette-color);
+}
+
+.appearance-palette small {
+    font-size: 12px;
+    color: var(--ordo-text);
+}
+
+.appearance-message {
+    margin: 0;
+    font-size: 13px;
+    color: var(--ordo-text-secondary);
+}
