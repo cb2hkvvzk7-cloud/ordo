@@ -1,0 +1,404 @@
+/* =========================================
+   ORDO AI — interface inicial
+   Estilos isolados para não interferir
+   nas restantes páginas da aplicação.
+========================================= */
+
+.ordo-ai-page {
+    --ai-ink: var(--text-primary, #edf4ef);
+    --ai-muted: var(--text-secondary, #9aa99f);
+    --ai-accent: var(--accent, #d99a68);
+    --ai-panel: var(--card-bg, rgba(255,255,255,.035));
+    color: var(--ai-ink);
+}
+
+.ordo-ai-page > * + * { margin-top: 28px; }
+
+.ordo-ai-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 270px;
+    padding: clamp(26px, 5vw, 52px);
+    border: 1px solid rgba(217,154,104,.16);
+    border-radius: 24px;
+    background:
+        radial-gradient(circle at 82% 45%, rgba(176,112,68,.18), transparent 30%),
+        linear-gradient(120deg, rgba(48,35,27,.98), rgba(38,29,24,.96) 58%, rgba(61,42,30,.96));
+}
+
+.ordo-ai-hero-copy { position: relative; z-index: 2; max-width: 650px; }
+.ordo-ai-eyebrow, .ordo-ai-card-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #e0b58f;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .13em;
+}
+.ordo-ai-spark { font-size: 17px; }
+.ordo-ai-hero h2 {
+    margin: 18px 0 12px;
+    font-size: clamp(29px, 4vw, 43px);
+    line-height: 1.13;
+    letter-spacing: -.045em;
+}
+.ordo-ai-hero h2 span { color: #d99a68; }
+.ordo-ai-hero-copy > p {
+    max-width: 570px;
+    margin: 0;
+    color: #d2c1ae;
+    font-size: 14px;
+    line-height: 1.8;
+}
+.ordo-ai-hero-note {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 24px;
+    color: #dfcdb9;
+    font-size: 11px;
+}
+.ordo-ai-live-dot {
+    width: 7px; height: 7px; flex: 0 0 7px;
+    border-radius: 50%; background: #d99a68;
+    box-shadow: 0 0 0 4px rgba(217,154,104,.12);
+}
+.ordo-ai-orbit {
+    position: absolute;
+    top: 50%; right: 9%;
+    width: 220px; height: 220px;
+    transform: translateY(-50%);
+    display: grid; place-items: center;
+    opacity: .9;
+}
+.ordo-ai-orbit-ring {
+    position: absolute; inset: 12px;
+    border: 1px solid rgba(217,154,104,.2);
+    border-radius: 50%;
+}
+.ordo-ai-ring-two { inset: 35px; border-style: dashed; transform: rotate(28deg); }
+.ordo-ai-orbit-core {
+    width: 78px; height: 78px;
+    display: grid; place-items: center;
+    position: relative;
+    border: 1px solid rgba(224,181,143,.55);
+    border-radius: 25px;
+    background: linear-gradient(145deg, #80553a, #3c2b22);
+    color: #fff1e2;
+    font-size: 38px; font-weight: 800;
+    box-shadow: 0 0 55px rgba(196,122,69,.22), inset 0 1px rgba(255,255,255,.15);
+}
+.ordo-ai-orbit-core span { position: absolute; top: 5px; right: 7px; color: #f0c49f; font-size: 13px; }
+.ordo-ai-orbit-node { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #e2a875; box-shadow: 0 0 15px #e2a875; }
+.node-one { top: 25px; left: 62px; }
+.node-two { right: 12px; top: 105px; width: 6px; height: 6px; }
+.node-three { bottom: 23px; left: 76px; width: 6px; height: 6px; }
+
+.ordo-ai-section-heading {
+    display: flex; align-items: end; justify-content: space-between; gap: 16px;
+}
+.ordo-ai-section-heading h3 { margin: 7px 0 4px; font-size: 22px; letter-spacing: -.03em; }
+.ordo-ai-section-heading p { margin: 0; color: var(--ai-muted); font-size: 13px; }
+.ordo-ai-coming-soon, .ordo-ai-chat-status {
+    padding: 7px 10px;
+    border: 1px solid rgba(217,154,104,.2);
+    border-radius: 30px;
+    color: #e0b58f;
+    background: rgba(217,154,104,.07);
+    font-size: 9px; font-weight: 800; letter-spacing: .1em;
+    white-space: nowrap;
+}
+.ordo-ai-action-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+.ordo-ai-action-card {
+    min-width: 0;
+    padding: 21px;
+    border: 1px solid var(--border-color, rgba(255,255,255,.08));
+    transition: border-color .2s ease, transform .2s ease;
+}
+.ordo-ai-action-card:hover { border-color: rgba(217,154,104,.35); transform: translateY(-2px); }
+.ordo-ai-action-icon {
+    width: 39px; height: 39px;
+    display: grid; place-items: center;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    font-size: 19px;
+    background: rgba(217,154,104,.1);
+    color: #e0a16c;
+}
+.icon-focus { color: #b9a8ff; background: rgba(185,168,255,.1); }
+.icon-grades { color: #f3c77e; background: rgba(243,199,126,.1); }
+.icon-study { color: #86c9f4; background: rgba(134,201,244,.1); }
+.ordo-ai-action-card .ordo-ai-card-kicker { font-size: 9px; }
+.ordo-ai-action-card h4 { margin: 10px 0 8px; font-size: 15px; line-height: 1.4; }
+.ordo-ai-action-card p { min-height: 64px; margin: 0; color: var(--ai-muted); font-size: 12px; line-height: 1.7; }
+.ordo-ai-card-footer {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-top: 19px; padding-top: 13px;
+    border-top: 1px solid var(--border-color, rgba(255,255,255,.07));
+    color: var(--ai-muted); font-size: 10px;
+}
+.ordo-ai-card-footer b { color: #e0a16c; font-size: 15px; }
+
+.ordo-ai-workspace-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(260px, .85fr);
+    gap: 16px;
+    align-items: stretch;
+}
+.ordo-ai-chat-card, .ordo-ai-principles-card { padding: clamp(18px, 3vw, 26px); }
+.ordo-ai-chat-heading { display: flex; align-items: center; gap: 13px; }
+.ordo-ai-chat-avatar {
+    position: relative; flex: 0 0 45px;
+    width: 45px; height: 45px;
+    display: grid; place-items: center;
+    border-radius: 15px;
+    background: linear-gradient(145deg, #81583d, #3c2b22);
+    color: #fff1e2; font-size: 22px; font-weight: 800;
+}
+.ordo-ai-chat-avatar span { position: absolute; top: 2px; right: 4px; font-size: 10px; color: #f0c49f; }
+.ordo-ai-chat-heading h3 { margin: 4px 0 3px; font-size: 17px; }
+.ordo-ai-chat-heading p { margin: 0; color: var(--ai-muted); font-size: 11px; }
+.ordo-ai-chat-status { margin-left: auto; font-size: 8px; }
+.ordo-ai-chat-preview {
+    display: flex; flex-direction: column; gap: 17px;
+    min-height: 205px; margin: 24px 0 16px; padding: 20px;
+    border: 1px solid var(--border-color, rgba(255,255,255,.07));
+    border-radius: 15px;
+    background: rgba(0,0,0,.1);
+}
+.ordo-ai-message { display: flex; gap: 10px; max-width: 88%; }
+.ordo-ai-message-assistant { align-self: flex-start; }
+.ordo-ai-message-user { align-self: flex-end; }
+.ordo-ai-message-avatar {
+    flex: 0 0 25px; width: 25px; height: 25px;
+    display: grid; place-items: center;
+    border-radius: 8px; background: rgba(217,154,104,.14);
+    color: #e4b58e; font-size: 12px; font-weight: 800;
+}
+.ordo-ai-message > div {
+    padding: 10px 13px;
+    border: 1px solid var(--border-color, rgba(255,255,255,.07));
+    border-radius: 4px 13px 13px 13px;
+    background: var(--ai-panel);
+}
+.ordo-ai-message-user > div { border-radius: 13px 4px 13px 13px; background: rgba(217,154,104,.08); }
+.ordo-ai-message small { color: #e0b58f; font-size: 8px; font-weight: 800; letter-spacing: .1em; }
+.ordo-ai-message p { margin: 5px 0 0; color: var(--ai-muted); font-size: 11px; line-height: 1.65; }
+.ordo-ai-composer { display: flex; gap: 9px; }
+.ordo-ai-composer input {
+    flex: 1; min-width: 0; padding: 13px 14px;
+    border: 1px solid var(--border-color, rgba(255,255,255,.1));
+    border-radius: 12px; background: rgba(255,255,255,.025);
+    color: var(--ai-muted); font: inherit; font-size: 11px;
+}
+.ordo-ai-composer button {
+    width: 43px; border: 0; border-radius: 12px;
+    background: rgba(217,154,104,.14); color: #e0a16c;
+    font-size: 22px;
+}
+.ordo-ai-disabled-note { margin: 9px 0 0; color: var(--ai-muted); font-size: 10px; text-align: center; }
+
+.ordo-ai-principles-card > h3 { margin: 9px 0 8px; font-size: 19px; }
+.ordo-ai-principles-card > p { margin: 0 0 20px; color: var(--ai-muted); font-size: 11px; line-height: 1.7; }
+.ordo-ai-principle { display: flex; gap: 12px; padding: 13px 0; border-top: 1px solid var(--border-color, rgba(255,255,255,.07)); }
+.ordo-ai-principle > span { color: #d99a68; font-size: 11px; font-weight: 800; }
+.ordo-ai-principle strong, .ordo-ai-principle small { display: block; }
+.ordo-ai-principle strong { margin-bottom: 4px; font-size: 11px; }
+.ordo-ai-principle small { color: var(--ai-muted); font-size: 10px; line-height: 1.55; }
+.ordo-ai-privacy-note {
+    display: flex; gap: 10px; margin-top: 14px; padding: 12px;
+    border: 1px solid rgba(217,154,104,.14); border-radius: 12px;
+    background: rgba(217,154,104,.045);
+}
+.ordo-ai-privacy-note > span { color: #e0a16c; font-size: 19px; }
+.ordo-ai-privacy-note p { margin: 0; color: var(--ai-muted); font-size: 10px; line-height: 1.6; }
+.ordo-ai-privacy-note strong { display: block; margin-bottom: 3px; color: var(--ai-ink); }
+
+.ordo-ai-nav-link .nav-icon { color: #e0a16c; }
+
+@media (max-width: 1100px) {
+    .ordo-ai-action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .ordo-ai-orbit { right: 4%; opacity: .55; }
+    .ordo-ai-hero-copy { max-width: 68%; }
+}
+@media (max-width: 760px) {
+    .ordo-ai-page > * + * { margin-top: 21px; }
+    .ordo-ai-hero { min-height: 0; padding: 26px 22px; border-radius: 18px; }
+    .ordo-ai-hero-copy { max-width: 100%; }
+    .ordo-ai-hero h2 { font-size: clamp(27px, 8vw, 36px); }
+    .ordo-ai-hero-copy > p { max-width: 100%; font-size: 12px; }
+    .ordo-ai-orbit { right: -85px; opacity: .16; }
+    .ordo-ai-section-heading { align-items: flex-start; }
+    .ordo-ai-section-heading h3 { font-size: 19px; }
+    .ordo-ai-coming-soon { margin-top: 4px; font-size: 8px; }
+    .ordo-ai-action-grid { gap: 10px; }
+    .ordo-ai-action-card { padding: 15px; }
+    .ordo-ai-action-icon { margin-bottom: 14px; }
+    .ordo-ai-action-card h4 { font-size: 13px; }
+    .ordo-ai-action-card p { min-height: 82px; font-size: 11px; }
+    .ordo-ai-workspace-grid { grid-template-columns: 1fr; }
+    .ordo-ai-chat-heading { flex-wrap: wrap; }
+    .ordo-ai-chat-status { margin-left: auto; }
+    .ordo-ai-chat-preview { padding: 13px; }
+    .ordo-ai-message { max-width: 100%; }
+}
+@media (max-width: 390px) {
+    .ordo-ai-action-grid { grid-template-columns: 1fr; }
+    .ordo-ai-action-card p { min-height: 0; }
+}
+
+
+/* Ajustes pedidos após a primeira integração */
+.ordo-ai-orbit {
+    display: none !important;
+}
+
+/* Quick Add: preservar o posicionamento original definido no style.css.
+   O menu e o modal ficam acima das páginas, sem alterar a posição do botão. */
+.quick-add-container { z-index: 10050; }
+.quick-add-button, .quick-add-menu { z-index: 10051; pointer-events: auto; }
+.quick-add-overlay { z-index: 10060; }
+.quick-add-menu[hidden], .quick-add-overlay[hidden] { display: none !important; }
+
+
+/* =========================================
+   ORDO AI — INTERAÇÕES E RESULTADOS
+========================================= */
+
+/* Cartões interativos */
+
+.ordo-ai-action-card[data-ordo-ai-action] {
+    cursor: pointer;
+    outline: none;
+}
+
+.ordo-ai-action-card[data-ordo-ai-action]:focus-visible {
+    outline: 2px solid var(--ai-accent);
+    outline-offset: 4px;
+}
+
+.ordo-ai-action-card:active {
+    transform: translateY(0);
+}
+
+/* Área de resultados */
+
+.ordo-ai-results {
+    padding: clamp(20px, 3vw, 30px);
+    border: 1px solid var(--border-color, rgba(255,255,255,.08));
+    border-radius: 20px;
+    background: var(--ai-panel);
+    animation: ordoAIReveal .25s ease;
+}
+
+.ordo-ai-results[hidden] {
+    display: none !important;
+}
+
+.ordo-ai-results-heading {
+    margin-bottom: 22px;
+}
+
+.ordo-ai-results-heading h3 {
+    margin: 8px 0;
+    font-size: 21px;
+    letter-spacing: -.03em;
+}
+
+.ordo-ai-results-heading p {
+    margin: 0;
+    color: var(--ai-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.ordo-ai-results-content {
+    display: grid;
+    gap: 12px;
+}
+
+.ordo-ai-result-item {
+    padding: 16px;
+    border: 1px solid var(--border-color, rgba(255,255,255,.08));
+    border-radius: 13px;
+    background: rgba(255,255,255,.025);
+}
+
+.ordo-ai-result-item h4 {
+    margin: 0 0 7px;
+    font-size: 14px;
+}
+
+.ordo-ai-result-item p {
+    margin: 0;
+    color: var(--ai-muted);
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+.ordo-ai-result-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.ordo-ai-result-tag {
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: rgba(217,154,104,.09);
+    color: var(--ai-accent);
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.ordo-ai-empty-state {
+    padding: 22px;
+    border: 1px dashed var(--border-color, rgba(255,255,255,.12));
+    border-radius: 13px;
+    color: var(--ai-muted);
+    font-size: 12px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+@keyframes ordoAIReveal {
+    from {
+        opacity: 0;
+        transform: translateY(7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 760px) {
+    .ordo-ai-results {
+        padding: 18px;
+    }
+
+    .ordo-ai-results-heading h3 {
+        font-size: 18px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ordo-ai-results {
+        animation: none;
+    }
+
+    .ordo-ai-action-card {
+        transition: none;
+    }
+}

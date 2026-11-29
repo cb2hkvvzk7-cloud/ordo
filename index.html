@@ -1,237 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
 
-    <!DOCTYPE html>
-    <html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ORDO — Organize. Focus. Evolve.</title>
 
-        <title>ORDO — Organize. Focus. Evolve.</title>
+    <!-- Tipografia -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-        <!-- Tipografia -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Estilos -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/ordo-design-system.css">
+    <link rel="stylesheet" href="css/ordo-layout.css">
+    <link rel="stylesheet" href="css/ordo-ai.css">
+</head>
 
-        <!-- Estilos -->
-        <link rel="stylesheet" href="css/style.css">
-        <link rel="stylesheet" href="css/ordo-design-system.css">
-        <link rel="stylesheet" href="css/ordo-layout.css">
-    </head>
+<body>
 
-    <body>
+    <!-- =========================================
+         AUTENTICAÇÃO
+    ========================================== -->
 
-        <!-- =========================================
-            AUTENTICAÇÃO
-        ========================================== -->
+    <section id="auth-screen">
+        <div class="auth-card">
+            <h1>ORDO</h1>
+            <p>O teu espaço académico começa aqui.</p>
 
-        <section id="auth-screen">
+            <div class="auth-form">
+                <input type="text" id="auth-name" placeholder="Nome completo" autocomplete="name">
+                <input type="email" id="auth-email" placeholder="Email" autocomplete="email">
+                <input type="password" id="auth-password" placeholder="Palavra-passe" autocomplete="current-password">
 
-            <div class="auth-card">
+                <button id="auth-submit" type="button">Entrar</button>
+                <button id="auth-toggle" type="button">Criar uma conta</button>
 
-                <h1>ORDO</h1>
-                <p>O teu espaço académico começa aqui.</p>
+                <p class="auth-help-text">
+                    Ainda não tens conta? Escolhe “Criar uma conta”, indica o teu nome,
+                    email e uma palavra-passe e segue as instruções apresentadas. Se já tens conta,
+                    basta iniciares sessão com os teus dados.
+                </p>
 
-                <div class="auth-form">
+                <p id="auth-message" role="status" aria-live="polite"></p>
+            </div>
+        </div>
+    </section>
 
-                    <input
-                        type="text"
-                        id="auth-name"
-                        placeholder="Nome completo"
-                        autocomplete="name"
-                    >
+    <!-- =========================================
+         APLICAÇÃO ORDO
+    ========================================== -->
 
-                    <input
-                        type="email"
-                        id="auth-email"
-                        placeholder="Email"
-                        autocomplete="email"
-                    >
+    <div class="app-shell">
 
-                    <input
-                        type="password"
-                        id="auth-password"
-                        placeholder="Palavra-passe"
-                        autocomplete="current-password"
-                    >
+        <!-- SIDEBAR DESKTOP -->
+        <aside class="sidebar ordo-sidebar">
 
-                    <button id="auth-submit" type="button">
-                        Entrar
-                    </button>
-
-                    <button id="auth-toggle" type="button">
-                        Criar uma conta
-                    </button>
-
-                    <p id="auth-message"></p>
-
+            <div class="sidebar-brand">
+                <div class="brand-symbol"><span>O</span></div>
+                <div class="brand-information">
+                    <h2>ordo.</h2>
+                    <p>Organize. Focus. Evolve.</p>
                 </div>
-
             </div>
 
-        </section>
+            <div class="sidebar-navigation">
+                <span class="sidebar-label">WORKSPACE</span>
 
-
-        <!-- =========================================
-            APLICAÇÃO ORDO
-        ========================================== -->
-
-        <div class="app-shell">
-
-            <!-- SIDEBAR DESKTOP -->
-
-            <aside class="sidebar ordo-sidebar">
-
-                <!-- BRAND -->
-
-                <div class="sidebar-brand">
-
-                    <div class="brand-symbol">
-                        <span>O</span>
-                    </div>
-
-                    <div class="brand-information">
-                        <h2>ordo.</h2>
-                        <p>Organize. Focus. Evolve.</p>
-                    </div>
-
-                </div>
-
-
-                <!-- NAVEGAÇÃO -->
-
-                <div class="sidebar-navigation">
-
-                    <span class="sidebar-label">WORKSPACE</span>
-
-                    <nav class="menu ordo-menu">
-
-                        <a href="#dashboard" class="ordo-nav-link active">
-                            <span class="nav-icon">⌂</span>
-                            <span>Dashboard</span>
-                        </a>
-
-                        <a href="#calendario" class="ordo-nav-link">
-                            <span class="nav-icon">▦</span>
-                            <span>Calendário</span>
-                        </a>
-
-                        <a href="#tarefas" class="ordo-nav-link">
-                            <span class="nav-icon">✓</span>
-                            <span>Tarefas</span>
-                        </a>
-
-                        <a href="#objetivos" class="ordo-nav-link">
-                            <span class="nav-icon">◎</span>
-                            <span>Objetivos</span>
-                        </a>
-
-                        <a href="#notas" class="ordo-nav-link">
-                            <span class="nav-icon">▤</span>
-                            <span>Académico</span>
-                        </a>
-
-                        <a href="#estudo" class="ordo-nav-link">
-                            <span class="nav-icon">◷</span>
-                            <span>Estudo</span>
-                        </a>
-
-                        <a href="#horario" class="ordo-nav-link">
-                            <span class="nav-icon">▦</span>
-                            <span>Horário</span>
-                        </a>
-
-                    </nav>
-
-                </div>
-
-
-                <!-- PERFIL E SESSÃO -->
-
-                <div class="sidebar-bottom">
-
-                    <a href="#perfil" class="sidebar-profile-link">
-
-                        <div class="sidebar-avatar" id="sidebar-avatar">
-                            <span id="sidebar-avatar-initial">M</span>
-                            <img id="sidebar-avatar-image" alt="" hidden>
-                        </div>
-
-                        <div class="sidebar-profile-information">
-                            <strong id="sidebar-user-name">O teu perfil</strong>
-                            <small>Definições e conta</small>
-                        </div>
-
-                        <span class="profile-settings-icon">⚙</span>
-
+                <nav class="menu ordo-menu">
+                    <a href="#dashboard" class="ordo-nav-link active">
+                        <span class="nav-icon">⌂</span><span>Dashboard</span>
                     </a>
+                    <a href="#calendario" class="ordo-nav-link">
+                        <span class="nav-icon">▦</span><span>Calendário</span>
+                    </a>
+                    <a href="#tarefas" class="ordo-nav-link">
+                        <span class="nav-icon">✓</span><span>Tarefas</span>
+                    </a>
+                    <a href="#objetivos" class="ordo-nav-link">
+                        <span class="nav-icon">◎</span><span>Objetivos</span>
+                    </a>
+                    <a href="#notas" class="ordo-nav-link">
+                        <span class="nav-icon">▤</span><span>Académico</span>
+                    </a>
+                    <a href="#estudo" class="ordo-nav-link">
+                        <span class="nav-icon">◷</span><span>Estudo</span>
+                    </a>
+                    <a href="#horario" class="ordo-nav-link">
+                        <span class="nav-icon">▦</span><span>Horário</span>
+                    </a>
+                    <a href="#ordo-ai" class="ordo-nav-link ordo-ai-nav-link">
+                        <span class="nav-icon">✳</span><span>ORDO AI</span>
+                    </a>
+                </nav>
+            </div>
 
-                    <button
-                        id="logout-button"
-                        class="sidebar-logout"
-                        type="button"
-                    >
-                        Terminar sessão
-                    </button>
+            <div class="sidebar-bottom">
+                <a href="#perfil" class="sidebar-profile-link">
+                    <div class="sidebar-avatar" id="sidebar-avatar">
+                        <span id="sidebar-avatar-initial">M</span>
+                        <img id="sidebar-avatar-image" alt="" hidden>
+                    </div>
+                    <div class="sidebar-profile-information">
+                        <strong id="sidebar-user-name">O teu perfil</strong>
+                        <small>Definições e conta</small>
+                    </div>
+                    <span class="profile-settings-icon">⚙</span>
+                </a>
 
+                <button id="logout-button" class="sidebar-logout" type="button">
+                    Terminar sessão
+                </button>
+            </div>
+        </aside>
+
+        <!-- CONTEÚDO PRINCIPAL -->
+        <div class="main-content">
+
+            <header class="page-header">
+                <div class="welcome">
+                    <h1>ORDO</h1>
+                    <p>Bem-vindo ao teu espaço académico!</p>
+                    <p id="today-date"></p>
                 </div>
 
-            </aside>
+                <div class="global-search">
+                    <input type="search" id="global-search-input" placeholder="Pesquisar no ORDO..." autocomplete="off">
+                    <div id="global-search-results"></div>
+                </div>
+            </header>
 
+            <main class="dashboard">
 
-            <!-- =====================================
-                CONTEÚDO PRINCIPAL
-            ====================================== -->
-
-            <div class="main-content">
-
-
-                <!-- CABEÇALHO -->
-
-                <header class="page-header">
-
-                    <div class="welcome">
-
-                        <h1>ORDO</h1>
-
-                        <p>Bem-vindo ao teu espaço académico!</p>
-
-                        <p id="today-date"></p>
-
-                    </div>
-
-
-                    <!-- PESQUISA GLOBAL -->
-
-                    <div class="global-search">
-
-                        <input
-                            type="search"
-                            id="global-search-input"
-                            placeholder="Pesquisar no ORDO..."
-                            autocomplete="off"
-                        >
-
-                        <div id="global-search-results"></div>
-
-                    </div>
-
-                </header>
-
-
-                <!-- =================================
-                    PÁGINAS DA APLICAÇÃO
-                ================================== -->
-
-                <main class="dashboard">
-
-
-                
                 <!-- DASHBOARD ORDO -->
-
                 <section class="page active dashboard-page" id="dashboard">
-
-                    <!-- CABEÇALHO DO DASHBOARD -->
 
                     <div class="dashboard-heading">
                         <div>
@@ -241,11 +145,7 @@
                         </div>
                     </div>
 
-
-                    <!-- INDICADORES PRINCIPAIS -->
-
                     <div class="dashboard-grid">
-
                         <div class="card dashboard-card dashboard-average">
                             <span class="dashboard-card-label">DESEMPENHO ACADÉMICO</span>
                             <h3>Média atual</h3>
@@ -294,1532 +194,769 @@
                             <p id="dashboard-today-lessons">0</p>
                             <small id="dashboard-today-subjects">Sem aulas registadas</small>
                         </div>
-
                     </div>
 
-
-                    <!-- ACOMPANHAMENTO -->
-
                     <div class="dashboard-insights-grid">
-
                         <div class="card dashboard-card dashboard-notifications-card">
-
                             <div class="dashboard-section-heading">
                                 <div>
                                     <span class="dashboard-card-label">ATIVIDADE</span>
                                     <h3>Notificações</h3>
                                 </div>
-
                                 <span id="dashboard-notification-count">0 avisos</span>
                             </div>
-
-                            <div id="dashboard-notifications">
-                                <p>Não tens avisos.</p>
-                            </div>
-
+                            <div id="dashboard-notifications"><p>Não tens avisos.</p></div>
                         </div>
 
-
                         <div class="card dashboard-card">
-
                             <span class="dashboard-card-label">RESULTADOS</span>
                             <h3>Desempenho por disciplina</h3>
-
-                            <div id="grade-chart">
-                                <p>Ainda não existem classificações.</p>
-                            </div>
-
+                            <div id="grade-chart"><p>Ainda não existem classificações.</p></div>
                         </div>
-
 
                         <div class="card dashboard-card">
-
                             <span class="dashboard-card-label">PRODUTIVIDADE</span>
                             <h3>Distribuição do estudo</h3>
-
-                            <div id="study-chart">
-                                <p>Ainda não existem sessões de estudo.</p>
-                            </div>
-
+                            <div id="study-chart"><p>Ainda não existem sessões de estudo.</p></div>
                         </div>
-
                     </div>
 
-
-                    <!-- FERRAMENTAS -->
-
                     <div class="card dashboard-card dashboard-tools">
-
                         <div>
                             <span class="dashboard-card-label">DADOS E SEGURANÇA</span>
                             <h3>Cópias de segurança</h3>
                             <p>Guarda os teus dados ou recupera uma cópia anterior.</p>
                         </div>
-
                         <div class="backup-actions">
-
-                            <button id="export-backup" type="button">
-                                Exportar dados
-                            </button>
-
-                            <button id="import-backup-trigger" type="button">
-                                Importar cópia
-                            </button>
-
-                            <input
-                                type="file"
-                                id="import-backup-file"
-                                accept=".json,application/json"
-                                hidden
-                            >
-
+                            <button id="export-backup" type="button">Exportar dados</button>
+                            <button id="import-backup-trigger" type="button">Importar cópia</button>
+                            <input type="file" id="import-backup-file" accept=".json,application/json" hidden>
                         </div>
-
                         <p id="backup-status"></p>
-
                     </div>
-
                 </section>
 
-
-
-
-                    
-                    <!-- =====================================
-                        ORDO — DESEMPENHO ACADÉMICO
-                    ===================================== -->
-
-                    <section class="page academic-page" id="notas">
-
-                        <!-- CABEÇALHO -->
-
-                        <div class="academic-heading">
-                            <div>
-                                <span class="dashboard-eyebrow">DESEMPENHO ACADÉMICO</span>
-                                <h2>O teu progresso.</h2>
-                                <p>Acompanha os teus resultados e evolução académica.</p>
-                            </div>
-                        </div>
-
-                        
-                        <!-- HISTÓRICO ACADÉMICO -->
-
-                        <div class="card academic-history-card">
-
-                            <div class="academic-section-heading">
-                                <div>
-                                    <span class="dashboard-card-label">PERCURSO ESCOLAR</span>
-                                    <h3>Histórico académico</h3>
-                                    <p>Consulta o teu desempenho ao longo do secundário.</p>
-                                </div>
-                            </div>
-
-                            <div class="academic-history-grid">
-
-                                <!-- 10.º ANO -->
-                                <div class="academic-year-card" data-school-year="10">
-                                    <span class="dashboard-card-label">PRIMEIRO ANO</span>
-                                    <h3>10.º ano</h3>
-
-                                    <strong id="academic-average-10">--</strong>
-
-                                    <small id="academic-count-10">
-                                        0 avaliações registadas
-                                    </small>
-
-                                    <div class="academic-year-progress">
-                                        <div id="academic-progress-10"></div>
-                                    </div>
-                                </div>
-
-                                <!-- 11.º ANO -->
-                                <div class="academic-year-card" data-school-year="11">
-                                    <span class="dashboard-card-label">SEGUNDO ANO</span>
-                                    <h3>11.º ano</h3>
-
-                                    <strong id="academic-average-11">--</strong>
-
-                                    <small id="academic-count-11">
-                                        0 avaliações registadas
-                                    </small>
-
-                                    <div class="academic-year-progress">
-                                        <div id="academic-progress-11"></div>
-                                    </div>
-                                </div>
-
-                                <!-- 12.º ANO -->
-                                <div class="academic-year-card" data-school-year="12">
-                                    <span class="dashboard-card-label">TERCEIRO ANO</span>
-                                    <h3>12.º ano</h3>
-
-                                    <strong id="academic-average-12">--</strong>
-
-                                    <small id="academic-count-12">
-                                        0 avaliações registadas
-                                    </small>
-
-                                    <div class="academic-year-progress">
-                                        <div id="academic-progress-12"></div>
-                                    </div>
-                                </div>
-
-                            </div>
-
-                            
-                            
-                        </div>
-
-                        <!-- CLASSIFICAÇÕES FINAIS DO CURSO -->
-
-                        <div class="card academic-final-grades-card">
-
-                            <div class="academic-section-heading">
-                                <div>
-                                    <span class="dashboard-card-label">MÉDIA DE CONCLUSÃO</span>
-                                    <h3>Classificações finais do curso</h3>
-                                    <p>Calcula as classificações finais das tuas disciplinas.</p>
-                                </div>
-                            </div>
-
-                            <div class="grade-form course-final-form">
-
-                                <input
-                                    type="text"
-                                    id="course-final-subject"
-                                    placeholder="Nome da disciplina"
-                                >
-
-                                <select id="course-final-duration">
-                                    <option value="trienal">Trienal</option>
-                                    <option value="bienal">Bienal</option>
-                                    <option value="anual">Anual</option>
-                                </select>
-
-                                <select id="course-final-year">
-                                    <option value="10">10.º ano</option>
-                                    <option value="11">11.º ano</option>
-                                    <option value="12" selected>12.º ano</option>
-                                </select>
-
-                                <div class="course-annual-grades">
-                                    <label>Classificações anuais</label>
-
-                                    <div class="course-annual-grade-fields">
-
-                                        <div id="course-grade-10-container">
-                                            <label for="course-grade-10">10.º ano</label>
-                                            <input type="number" id="course-grade-10" min="0" max="20" step="1" placeholder="Nota">
-                                        </div>
-
-                                        <div id="course-grade-11-container">
-                                            <label for="course-grade-11">11.º ano</label>
-                                            <input type="number" id="course-grade-11" min="0" max="20" step="1" placeholder="Nota">
-                                        </div>
-
-                                        <div id="course-grade-12-container">
-                                            <label for="course-grade-12">12.º ano</label>
-                                            <input type="number" id="course-grade-12" min="0" max="20" step="1" placeholder="Nota">
-                                        </div>
-
-                                    </div>
-                                </div>
-
-                                <label class="course-exam-toggle">
-                                    <input type="checkbox" id="course-has-exam">
-                                    A disciplina tem exame nacional
-                                </label>
-
-                                <div id="course-exam-container" hidden>
-                                    <label for="course-exam-grade">Classificação do exame</label>
-                                    <input type="number" id="course-exam-grade" min="0" max="20" step="0.1" placeholder="Nota do exame">
-                                </div>
-
-                                <button type="button" id="add-course-final-grade">
-                                    Calcular e guardar classificação
-                                </button>
-
-                                <button
-                                    type="button"
-                                    id="cancel-course-final-edit"
-                                    hidden
-                                >
-                                    Cancelar edição
-                                </button>
-
-                                <p id="course-final-calculation-message"></p>
-
-                                <div id="course-final-preview" class="course-final-preview" aria-live="polite">
-
-                                    <span class="dashboard-card-label">PRÉ-VISUALIZAÇÃO DO CÁLCULO</span>
-
-                                    <div class="course-preview-results">
-
-                                        <div>
-                                            <small>Classificação Interna Final (CIF)</small>
-                                            <strong id="course-preview-cif">--</strong>
-                                        </div>
-
-                                        <div>
-                                            <small>Classificação Final da Disciplina (CFD)</small>
-                                            <strong id="course-preview-cfd">--</strong>
-                                        </div>
-
-                                    </div>
-
-                                    <p id="course-preview-detail">
-                                        Preenche as classificações anuais para visualizar o cálculo.
-                                    </p>
-
-                                </div>
-
-                            </div>
-
-                            <div class="academic-section-heading">
-                                <div>
-                                    <h3>Disciplinas registadas</h3>
-                                    <p>Classificações utilizadas no cálculo da média do curso.</p>
-                                </div>
-                            </div>
-
-                            <div id="course-final-grade-list">
-                                <p>Ainda não existem classificações finais registadas.</p>
-                            </div>
-
-                            <div class="course-final-breakdown">
-
-                                <div class="academic-section-heading">
-                                    <div>
-                                        <span class="dashboard-card-label">COMPOSIÇÃO DA CFC</span>
-                                        <h3>Contributo de cada disciplina</h3>
-                                        <p>Consulta os pesos utilizados no cálculo da classificação final.</p>
-                                    </div>
-                                </div>
-
-                                <div id="course-final-breakdown-list">
-                                    <p>Adiciona classificações finais para consultar a composição.</p>
-                                </div>
-
-                                <p id="course-final-breakdown-description"></p>
-
-                            </div>
-
-                            <div class="academic-history-total">
-                                <div>
-                                    <span class="dashboard-card-label">CFC ESTIMADA</span>
-                                    <h3 id="course-final-average">--</h3>
-                                    <p id="course-final-description">
-                                        Regista as classificações finais das disciplinas.
-                                    </p>
-                                </div>
-                            </div>
-
-                        </div>
-
-
-
-                        <!-- INDICADORES PRINCIPAIS -->
-
-                        <div class="academic-overview-grid">
-
-                            <div class="card academic-overview-card">
-                                <span class="dashboard-card-label">MÉDIA GERAL</span>
-                                <h3 id="global-average">--</h3>
-                                <small id="average-description">Todas as avaliações</small>
-                            </div>
-
-                            <div class="card academic-overview-card">
-                                <span class="dashboard-card-label">AVALIAÇÕES</span>
-                                <h3 id="academic-grade-count">0</h3>
-                                <small>Classificações registadas</small>
-                            </div>
-
-                            <div class="card academic-overview-card">
-                                <span class="dashboard-card-label">DISCIPLINAS</span>
-                                <h3 id="academic-subject-count">0</h3>
-                                <small>Disciplinas avaliadas</small>
-                            </div>
-
-                        </div>
-
-                        <!-- OBJETIVO ACADÉMICO -->
-
-                        <div class="card academic-target-card">
-
-                            <div class="academic-section-heading">
-                                <div>
-                                    <span class="dashboard-card-label">OBJETIVO PESSOAL</span>
-                                    <h3>Objetivo académico</h3>
-                                    <p>Acompanha a tua meta de média.</p>
-                                </div>
-
-                                <button type="button" id="edit-academic-target">
-                                    Definir objetivo
-                                </button>
-                            </div>
-
-                            <div id="academic-target-content">
-                                <strong id="academic-target-value">Ainda sem objetivo definido</strong>
-                                <p id="academic-target-description">
-                                    Define uma média que pretendes alcançar.
-                                </p>
-                            </div>
-
-                            <!-- EDITOR DO OBJETIVO ACADÉMICO -->
-                            <div id="academic-target-editor" class="academic-target-editor" hidden>
-
-                                <label for="academic-target-input">
-                                    Média pretendida (0–20)
-                                </label>
-
-                                <input
-                                    type="number"
-                                    id="academic-target-input"
-                                    min="0"
-                                    max="20"
-                                    step="0.1"
-                                    placeholder="Ex.: 16.5"
-                                >
-
-                                <div class="academic-target-actions">
-                                    <button type="button" id="save-academic-target">
-                                        Guardar objetivo
-                                    </button>
-
-                                    <button type="button" id="cancel-academic-target">
-                                        Cancelar
-                                    </button>
-                                </div>
-
-                                <p id="academic-target-message"></p>
-
-                            </div>
-
-                        </div>
-
-                        <!-- ANÁLISE POR DISCIPLINA -->
-
-                        <div class="card academic-subjects-card">
-
-                            <div class="academic-section-heading">
-                                <div>
-                                    <span class="dashboard-card-label">ANÁLISE</span>
-                                    <h3>Desempenho por disciplina</h3>
-                                    <p>Compara os teus resultados nas diferentes disciplinas.</p>
-                                </div>
-                            </div>
-
-                            <div id="academic-subject-statistics">
-                                <p>Ainda não existem classificações.</p>
-                            </div>
-
-                        </div>
-
-                        <!-- EVOLUÇÃO -->
-
-                        <div class="card academic-evolution-card">
-
-                            <div class="academic-section-heading">
-                                <div>
-                                    <span class="dashboard-card-label">EVOLUÇÃO</span>
-                                    <h3>Histórico académico</h3>
-                                    <p>Acompanha a evolução das tuas classificações.</p>
-                                </div>
-                            </div>
-
-                            <div id="academic-evolution-chart">
-                                <p>Adiciona classificações para acompanhar a tua evolução.</p>
-                            </div>
-
-                        </div>
-
-                        <!-- ADICIONAR CLASSIFICAÇÃO -->
-
-                        <div class="card academic-add-card">
-
-                            <div class="academic-section-heading">
-                                <div>
-                                    <span class="dashboard-card-label">NOVA AVALIAÇÃO</span>
-                                    <h3>Adicionar classificação</h3>
-                                    <p>Regista uma nova avaliação.</p>
-                                </div>
-                            </div>
-
-                            <div class="grade-form">
-
-                                <input
-                                    type="text"
-                                    id="subject-name"
-                                    placeholder="Disciplina"
-                                >
-
-                                <select id="subject-school-year">
-                                    <option value="10">10.º ano</option>
-                                    <option value="11">11.º ano</option>
-                                    <option value="12" selected>12.º ano</option>
-                                </select>
-
-                                <input
-                                    type="number"
-                                    id="subject-grade"
-                                    placeholder="Nota (0-20)"
-                                    min="0"
-                                    max="20"
-                                    step="0.1"
-                                >
-
-                                <input
-                                    type="number"
-                                    id="subject-weight"
-                                    placeholder="Peso (%)"
-                                    min="1"
-                                    max="100"
-                                    value="100"
-                                >
-
-                                <select id="subject-period">
-
-                                    <option value="1.ª Intercalar — 1.º Semestre">
-                                        1.ª Intercalar — 1.º Semestre
-                                    </option>
-
-                                    <option value="2.ª Intercalar — 1.º Semestre">
-                                        2.ª Intercalar — 1.º Semestre
-                                    </option>
-
-                                    <option value="1.ª Intercalar — 2.º Semestre">
-                                        1.ª Intercalar — 2.º Semestre
-                                    </option>
-
-                                    <option value="2.ª Intercalar — 2.º Semestre">
-                                        2.ª Intercalar — 2.º Semestre
-                                    </option>
-
-                                </select>
-
-                                <button type="button" id="add-grade">
-                                    Adicionar classificação
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                        <!-- CLASSIFICAÇÕES REGISTADAS -->
-
-                        <div class="card academic-grades-card">
-
-                            <div class="academic-section-heading">
-                                <div>
-                                    <span class="dashboard-card-label">REGISTO ACADÉMICO</span>
-                                    <h3>As minhas avaliações</h3>
-                                    <p>Consulta e gere as tuas classificações.</p>
-                                </div>
-                            </div>
-
-                            <div class="academic-filter">
-                                
-
-                                <label for="period-filter">Filtrar por período</label>
-                                <label for="school-year-filter">Filtrar por ano</label>
-                                <select id="school-year-filter">
-                                    <option value="Todos">Todos os anos</option>
-                                    <option value="10">10.º ano</option>
-                                    <option value="11">11.º ano</option>
-                                    <option value="12">12.º ano</option>
-                                </select>
-
-                                <select id="period-filter">
-
-                                    <option value="Todos">Todas as avaliações</option>
-
-                                    <option value="1.ª Intercalar — 1.º Semestre">
-                                        1.ª Intercalar — 1.º Semestre
-                                    </option>
-
-                                    <option value="2.ª Intercalar — 1.º Semestre">
-                                        2.ª Intercalar — 1.º Semestre
-                                    </option>
-
-                                    <option value="1.ª Intercalar — 2.º Semestre">
-                                        1.ª Intercalar — 2.º Semestre
-                                    </option>
-
-                                    <option value="2.ª Intercalar — 2.º Semestre">
-                                        2.ª Intercalar — 2.º Semestre
-                                    </option>
-
-                                </select>
-
-                            </div>
-
-                            <div id="grade-list">
-                                <p>Ainda não existem classificações.</p>
-                            </div>
-
-                        </div>
-
-                    </section>
-
-
-
-
-                    <!-- CALENDÁRIO -->
-
-                    
-
-                    <!-- CALENDÁRIO ORDO 2.0 -->
-
-                    <section class="page calendar-page" id="calendario">
-
-                        <div class="calendar-heading">
-                            <div>
-                                <span class="dashboard-eyebrow">PLANEAMENTO</span>
-                                <h2>O teu calendário.</h2>
-                                <p>Organiza os teus eventos e acompanha os teus prazos.</p>
-                            </div>
-
-                            <button type="button" id="calendar-today-button">
-                                Hoje
-                            </button>
-                        </div>
-
-                        <!-- CALENDÁRIO PRINCIPAL -->
-
-                        <div class="card calendar-main-card">
-
-                            <div class="calendar-toolbar">
-
-                                <div class="calendar-month-navigation">
-
-                                    <button type="button" id="calendar-prev-month"
-                                        aria-label="Mês anterior">
-                                        ‹
-                                    </button>
-
-                                    <h3 id="calendar-month-label">Mês 2026</h3>
-
-                                    <button type="button" id="calendar-next-month"
-                                        aria-label="Mês seguinte">
-                                        ›
-                                    </button>
-
-                                </div>
-
-                                <button type="button" id="calendar-add-event">
-                                    + Novo evento
-                                </button>
-
-                            </div>
-
-                            <!-- DIAS DA SEMANA -->
-
-                            <div class="calendar-weekdays">
-                                <span>Seg</span>
-                                <span>Ter</span>
-                                <span>Qua</span>
-                                <span>Qui</span>
-                                <span>Sex</span>
-                                <span>Sáb</span>
-                                <span>Dom</span>
-                            </div>
-
-                            <!-- DIAS DO MÊS GERADOS PELO JAVASCRIPT -->
-
-                            <div id="calendar-days" class="calendar-days"></div>
-
-                            <!-- LEGENDA -->
-
-                            <div class="calendar-legend">
-
-                                <span>
-                                    <i class="legend-dot event-test"></i>
-                                    Teste
-                                </span>
-
-                                <span>
-                                    <i class="legend-dot event-work"></i>
-                                    Trabalho
-                                </span>
-
-                                <span>
-                                    <i class="legend-dot event-presentation"></i>
-                                    Apresentação
-                                </span>
-
-                                <span>
-                                    <i class="legend-dot event-other"></i>
-                                    Outro
-                                </span>
-
-                                <span>
-                                    <i class="legend-dot task-indicator"></i>
-                                    Tarefa
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                    <div class="calendar-side-column">
-
-                        <!-- AGENDA DO DIA SELECIONADO -->
-
-                        <div class="card calendar-agenda-card">
-
-                            <div class="calendar-agenda-heading">
-
-                                <div>
-                                    <span class="dashboard-card-label">AGENDA DIÁRIA</span>
-                                    <h3 id="calendar-selected-date">Hoje</h3>
-                                </div>
-
-                                <span id="calendar-day-count">0 elementos</span>
-
-                            </div>
-
-                            <div id="event-list">
-                                <p>Ainda não existem eventos para este dia.</p>
-                            </div>
-
-                        </div>
-
-                        <!-- PRÓXIMOS EVENTOS -->
-
-                        <div class="card calendar-upcoming-card">
-
-                            <div class="calendar-agenda-heading">
-                                <div>
-                                    <span class="dashboard-card-label">O QUE SE APROXIMA</span>
-                                    <h3>Próximos eventos</h3>
-                                </div>
-
-                                <span id="calendar-upcoming-count">0 eventos</span>
-                            </div>
-
-                            <div id="calendar-upcoming-list">
-                                <p>Não existem próximos eventos.</p>
-                            </div>
-
-                        </div>
-                        
-                </div>
-
-                        <!-- FORMULÁRIO ORIGINAL DE EVENTOS
-                            Mantido para preservar a integração com o app.js -->
-
-                        <div class="card calendar-event-form">
-
-                            <h3>Adicionar evento</h3>
-
-                            <div class="grade-form">
-
-                                <input
-                                    type="text"
-                                    id="event-name"
-                                    placeholder="Ex.: Teste de Matemática"
-                                >
-
-                                <input
-                                    type="date"
-                                    id="event-date"
-                                >
-
-                                <select id="event-type">
-                                    <option value="Teste">Teste</option>
-                                    <option value="Trabalho">Trabalho</option>
-                                    <option value="Apresentação">Apresentação</option>
-                                    <option value="Outro">Outro</option>
-                                </select>
-
-                                <button id="add-event" type="button">
-                                    Adicionar evento
-                                </button>
-
-                            </div>
-
-                        </div>
-
-                    </section>
-
-
-
-
-                    <!-- TAREFAS -->
-
-                    <section class="page" id="tarefas">
-
-                        <h2>Tarefas</h2>
-                        <p>Organiza os teus trabalhos e acompanha o que tens por fazer.</p>
-
-
-                        <div class="card">
-
-                            <h2>Adicionar tarefa</h2>
-
-                            <div class="grade-form">
-
-                                <input
-                                    type="text"
-                                    id="task-name"
-                                    placeholder="Nome da tarefa"
-                                >
-
-                                <input
-                                    type="date"
-                                    id="task-date"
-                                >
-
-                                <select id="task-priority">
-
-                                    <option value="Baixa">Prioridade baixa</option>
-
-                                    <option value="Média" selected>
-                                        Prioridade média
-                                    </option>
-
-                                    <option value="Alta">Prioridade alta</option>
-
-                                </select>
-
-                                <button id="add-task">Adicionar tarefa</button>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="card">
-
-                            <h2>As minhas tarefas</h2>
-
-                            <select id="task-filter">
-                                <option value="Todas">Todas as tarefas</option>
-                                <option value="Pendentes">Pendentes</option>
-                                <option value="Concluídas">Concluídas</option>
-                            </select>
-
-                            <div id="task-list">
-                                <p>Ainda não existem tarefas.</p>
-                            </div>
-
-                        </div>
-
-                    </section>
-
-
-
-                    <!-- PERFIL -->
-
-                    <section class="page" id="perfil">
-
-                        <h2>O meu perfil</h2>
-                        <p>Gere as tuas informações pessoais.</p>
-
-
-                        <!-- IDENTIDADE -->
-
-                        <div class="profile-header">
-
-                            <div class="profile-avatar-container">
-
-                                <div id="profile-avatar">M</div>
-
-                                <img
-                                    id="profile-avatar-image"
-                                    alt="Fotografia de perfil"
-                                    hidden
-                                >
-
-                            </div>
-
-
-                            <label
-                                for="profile-avatar-input"
-                                class="avatar-upload-button"
-                            >
-                                Alterar fotografia
-                            </label>
-
-
-                            <input
-                                type="file"
-                                id="profile-avatar-input"
-                                accept="image/png, image/jpeg, image/webp"
-                                hidden
-                            >
-
-
-                            <div class="profile-identity">
-
-                                <h2 id="profile-display-name">Aluno</h2>
-
-                                <p id="profile-display-username">@utilizador</p>
-
-                                <p id="profile-email"></p>
-
-                                <p id="profile-created-at"></p>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- INFORMAÇÕES PESSOAIS -->
-
-                        <div class="profile-card">
-
-                            <h3>Informações pessoais</h3>
-
-                            <label for="profile-name">Nome completo</label>
-                            <input
-                                type="text"
-                                id="profile-name"
-                                placeholder="O teu nome"
-                            >
-
-                            <label for="profile-username">Nome de utilizador</label>
-                            <input
-                                type="text"
-                                id="profile-username"
-                                placeholder="Ex: michel09"
-                            >
-
-                            <label for="profile-school">Escola</label>
-                            <input
-                                type="text"
-                                id="profile-school"
-                                placeholder="Nome da escola"
-                            >
-
-                            <label for="profile-year">Ano de escolaridade</label>
-
-                            <select id="profile-year">
-                                <option value="">Seleciona o ano</option>
-                                <option value="10.º ano">10.º ano</option>
-                                <option value="11.º ano">11.º ano</option>
-                                <option value="12.º ano">12.º ano</option>
-                            </select>
-
-                            <label for="profile-course">Curso</label>
-
-                            <input
-                                type="text"
-                                id="profile-course"
-                                placeholder="Ex: Ciências e Tecnologias"
-                            >
-
-                            <button id="save-profile" type="button">
-                                Guardar perfil
-                            </button>
-
-                            <p id="profile-message"></p>
-
-                        </div>
-
-
-                        <!-- NOVO CARTÃO: APARÊNCIA -->
-
-                        <div class="profile-card appearance-card">
-
-                            <div class="appearance-heading">
-                                <div>
-                                    <h2>Aparência</h2>
-                                    <p>Personaliza o aspeto do teu espaço ORDO.</p>
-                                </div>
-                            </div>
-
-                            <div class="appearance-group">
-                                <label>Tema da aplicação</label>
-
-                                <div class="appearance-theme-options">
-
-                                    <button type="button"
-                                        class="appearance-theme-option active"
-                                        data-theme-choice="light">
-                                        <span class="theme-preview light-preview"></span>
-                                        <span>Claro</span>
-                                    </button>
-
-                                    <button type="button"
-                                        class="appearance-theme-option"
-                                        data-theme-choice="dark">
-                                        <span class="theme-preview dark-preview"></span>
-                                        <span>Escuro</span>
-                                    </button>
-
-                                </div>
-                            </div>
-
-                            <div class="appearance-group">
-                                <label>Cor de destaque</label>
-
-                                <div class="appearance-palette-grid">
-
-                                    <button type="button" class="appearance-palette active" data-palette="brown">
-                                        <span style="--palette-color:#705137"></span>
-                                        <small>Original</small>
-                                    </button>
-
-                                    <button type="button" class="appearance-palette" data-palette="sage">
-                                        <span style="--palette-color:#55745A"></span>
-                                        <small>Nature</small>
-                                    </button>
-
-                                    <button type="button" class="appearance-palette" data-palette="blue">
-                                        <span style="--palette-color:#52738D"></span>
-                                        <small>Ocean</small>
-                                    </button>
-
-                                    <button type="button" class="appearance-palette" data-palette="terracotta">
-                                        <span style="--palette-color:#A7654D"></span>
-                                        <small>Earth</small>
-                                    </button>
-
-                                    <button type="button" class="appearance-palette" data-palette="wine">
-                                        <span style="--palette-color:#80566C"></span>
-                                        <small>Elegant</small>
-                                    </button>
-
-                                </div>
-                            </div>
-
-                            <p class="appearance-message" id="appearance-message">
-                                As tuas preferências serão guardadas na tua conta.
-                            </p>
-
-                        </div>
-
-                        <!-- TUTORIAL E AJUDA -->
-
-                        <div class="profile-card onboarding-settings-card">
-
-                            <div>
-                                <h3>Ajuda e introdução</h3>
-                                <p>
-                                    Descobre as funcionalidades do ORDO ou volta a explorar
-                                    o tutorial inicial.
-                                </p>
-                            </div>
-
-                            <button
-                                type="button"
-                                id="replay-onboarding"
-                            >
-                                Repetir tutorial
-                            </button>
-
-                        </div>
-
-                        <!-- SEGURANÇA -->
-
-                        <div class="profile-card">
-
-                            <h3>Segurança da conta</h3>
-
-                            <label for="new-password">Nova palavra-passe</label>
-
-                            <input
-                                type="password"
-                                id="new-password"
-                                placeholder="Introduz a nova palavra-passe"
-                                autocomplete="new-password"
-                            >
-
-                            <label for="confirm-password">
-                                Confirmar palavra-passe
-                            </label>
-
-                            <input
-                                type="password"
-                                id="confirm-password"
-                                placeholder="Repete a nova palavra-passe"
-                                autocomplete="new-password"
-                            >
-
-                            <button id="change-password" type="button">
-                                Alterar palavra-passe
-                            </button>
-
-                            <button id="profile-logout-button" type="button">
-                                Terminar sessão
-                            </button>
-
-                            <p id="password-message"></p>
-
-                        </div>
-
-                    </section>
-
-
-
-                    <!-- OBJETIVOS -->
-
-                    <section class="page" id="objetivos">
-
-                        <h2>Objetivos</h2>
-                        <p>Define metas e acompanha a tua evolução ao longo do ano letivo.</p>
-
-
-                        <div class="card">
-
-                            <h2>Criar objetivo</h2>
-
-                            <div class="grade-form">
-
-                                <input
-                                    type="text"
-                                    id="goal-name"
-                                    placeholder="Ex.: Ter 18 a Matemática"
-                                >
-
-                                <select id="goal-category">
-                                    <option value="Académico">Académico</option>
-                                    <option value="Estudo">Estudo</option>
-                                    <option value="Pessoal">Pessoal</option>
-                                </select>
-
-                                <input
-                                    type="date"
-                                    id="goal-date"
-                                >
-
-                                <button id="add-goal">Criar objetivo</button>
-
-                            </div>
-
-                        </div>
-
-
-                        <div class="card">
-
-                            <h2>O meu progresso</h2>
-
-                            <div class="goal-progress-info">
-
-                                <span id="goal-progress-text">0% concluído</span>
-
-                                <span id="goal-count">0/0 objetivos</span>
-
-                            </div>
-
-                            <div class="goal-progress-bar">
-                                <div id="goal-progress-fill"></div>
-                            </div>
-
-                        </div>
-
-
-                        <div class="card">
-
-                            <h2>Os meus objetivos</h2>
-
-                            <div id="goal-list">
-                                <p>Ainda não criaste objetivos.</p>
-                            </div>
-
-                        </div>
-
-                    </section>
-
-
-
-                    <!-- HORÁRIO -->
-
-                    <section class="page" id="horario">
-
-                        <h2>Horário semanal</h2>
-                        <p>Organiza as tuas aulas ao longo da semana.</p>
-
-
-                        <div class="card">
-
-                            <h2>Adicionar aula</h2>
-
-                            <div class="grade-form">
-
-                                <input
-                                    type="text"
-                                    id="schedule-subject"
-                                    placeholder="Disciplina"
-                                >
-
-                                <select id="schedule-day">
-
-                                    <option value="Segunda-feira">Segunda-feira</option>
-                                    <option value="Terça-feira">Terça-feira</option>
-                                    <option value="Quarta-feira">Quarta-feira</option>
-                                    <option value="Quinta-feira">Quinta-feira</option>
-                                    <option value="Sexta-feira">Sexta-feira</option>
-                                    <option value="Sábado">Sábado</option>
-
-                                </select>
-
-                                <input
-                                    type="time"
-                                    id="schedule-start"
-                                >
-
-                                <input
-                                    type="time"
-                                    id="schedule-end"
-                                >
-
-                                <input
-                                    type="text"
-                                    id="schedule-room"
-                                    placeholder="Sala (opcional)"
-                                >
-
-                                <button id="add-lesson">Adicionar aula</button>
-
-
-                                <button type="button" id="cancel-edit-lesson" hidden>
-                                    Cancelar edição
-                                </button>
-
-
-                            </div>
-
-                        </div>
-
-                        <!-- PAINEL INTELIGENTE DO HORÁRIO -->
-
-                        <div class="schedule-insights-grid">
-
-                            <!-- AULA ATUAL -->
-
-                            <div class="card schedule-insight-card">
-                                <span class="dashboard-card-label">AGORA</span>
-                                <h3>Aula atual</h3>
-
-                                <div id="schedule-current-lesson">
-                                    <strong>Sem aulas neste momento</strong>
-                                    <small>As tuas aulas aparecerão aqui.</small>
-                                </div>
-                            </div>
-
-                            <!-- PRÓXIMA AULA -->
-
-                            <div class="card schedule-insight-card">
-                                <span class="dashboard-card-label">A SEGUIR</span>
-                                <h3>Próxima aula</h3>
-
-                                <div id="schedule-next-lesson">
-                                    <strong>Sem próximas aulas</strong>
-                                    <small>Não existem aulas agendadas.</small>
-                                </div>
-                            </div>
-
-                            <!-- HORAS SEMANAIS -->
-
-                            <div class="card schedule-insight-card">
-                                <span class="dashboard-card-label">CARGA HORÁRIA</span>
-                                <h3>Horas semanais</h3>
-
-                                <strong class="schedule-insight-number"
-                                        id="schedule-weekly-hours">0 h</strong>
-
-                                <small>Tempo total de aulas registadas.</small>
-                            </div>
-
-                            <!-- DISCIPLINAS -->
-
-                            <div class="card schedule-insight-card">
-                                <span class="dashboard-card-label">DIVERSIDADE</span>
-                                <h3>Disciplinas</h3>
-
-                                <strong class="schedule-insight-number"
-                                        id="schedule-subject-count">0</strong>
-
-                                <small>Disciplinas diferentes.</small>
-                            </div>
-
-                        </div>
-
-                        <!-- DISTRIBUIÇÃO SEMANAL -->
-
-                        <div class="card schedule-statistics-card">
-
-                            <div class="schedule-heading">
-                                <span class="dashboard-card-label">ANÁLISE SEMANAL</span>
-                                <h2>Distribuição das aulas</h2>
-                                <p>Como está distribuída a tua carga horária.</p>
-                            </div>
-
-                            <div id="schedule-subject-stats"></div>
-
-                            <div class="schedule-busiest-days">
-                                <div>
-                                    <small>Dia mais ocupado</small>
-                                    <strong id="schedule-busiest-day">—</strong>
-                                </div>
-
-                                <div>
-                                    <small>Dia mais leve</small>
-                                    <strong id="schedule-lightest-day">—</strong>
-                                </div>
-                            </div>
-
-                        </div>
-
-                        
-                        <div class="card schedule-main-card">
-
-                            <div class="schedule-heading">
-                                <div>
-                                    <span class="dashboard-card-label">ORGANIZAÇÃO SEMANAL</span>
-                                    <h2>O meu horário</h2>
-                                    <p>Visualiza e gere as tuas aulas ao longo da semana.</p>
-                                </div>
-                            </div>
-
-                            <div id="schedule-list" class="schedule-week-grid"></div>
-
-                        </div>
-
-
-                    </section>
-
-
-
-                    <!-- ESTUDO -->
-
-                    <section class="page" id="estudo">
-
-                        <h2>Estudo</h2>
-                        <p>Regista as tuas sessões e acompanha o tempo dedicado a cada disciplina.</p>
-
-
-                        <!-- TEMPORIZADOR -->
-
-                        <div class="card">
-
-                            <h2>Temporizador de estudo</h2>
-
-                            <input
-                                type="text"
-                                id="study-subject"
-                                placeholder="Disciplina que vais estudar"
-                            >
-
-                            <div id="study-timer">00:00:00</div>
-
-                            <div class="study-controls">
-
-                                <button id="study-start">Começar</button>
-
-                                <button id="study-pause" disabled>
-                                    Pausar
-                                </button>
-
-                                <button id="study-finish" disabled>
-                                    Terminar sessão
-                                </button>
-
-                            </div>
-
-                            <p id="study-status">Pronto para começar.</p>
-
-                        </div>
-
-
-                        <!-- ESTATÍSTICAS -->
-
-                        <div class="card">
-
-                            <h2>Estatísticas</h2>
-
-                            <div class="study-statistics">
-
-                                <div>
-                                    <strong id="study-total-hours">0 h</strong>
-                                    <small>Tempo total</small>
-                                </div>
-
-                                <div>
-                                    <strong id="study-session-count">0</strong>
-                                    <small>Sessões concluídas</small>
-                                </div>
-
-                            </div>
-
-                        </div>
-
-
-                        <!-- HISTÓRICO -->
-
-                        <div class="card">
-
-                            <h2>Histórico de estudo</h2>
-
-                            <div id="study-history">
-                                <p>Ainda não existem sessões registadas.</p>
-                            </div>
-
-                        </div>
-
-                    </section>
-
-
-                </main>
-
-            </div>
-
-
-
-            <!-- QUICK ADD -->
-
-            <div class="quick-add-container">
-
-                <div class="quick-add-menu" id="quick-add-menu" hidden>
-
-                    <button type="button" data-quick-add="grade">
-                        <span>▤</span> Nova classificação
-                    </button>
-
-                    <button type="button" data-quick-add="event">
-                        <span>▦</span> Novo evento
-                    </button>
-
-                    <button type="button" data-quick-add="task">
-                        <span>✓</span> Nova tarefa
-                    </button>
-
-                    <button type="button" data-quick-add="goal">
-                        <span>◎</span> Novo objetivo
-                    </button>
-
-                    <button type="button" data-quick-add="study">
-                        <span>◷</span> Sessão de estudo
-                    </button>
-
-                </div>
-
-                <button
-                    type="button"
-                    class="quick-add-button"
-                    id="quick-add-button"
-                    aria-label="Criar novo elemento"
-                    aria-expanded="false"
-                >
-                    +
-                </button>
-
-            </div>
-
-
-            <!-- JANELA DE CRIAÇÃO -->
-
-            <div class="quick-add-overlay" id="quick-add-overlay" hidden>
-
-                <div class="quick-add-modal">
-
-                    <div class="quick-add-modal-header">
-
-                        <div>
-                            <span class="dashboard-card-label">CRIAÇÃO RÁPIDA</span>
-                            <h2 id="quick-add-title">Novo elemento</h2>
-                        </div>
-
-                        <button
-                            type="button"
-                            id="quick-add-close"
-                            aria-label="Fechar"
-                        >
-                            ×
-                        </button>
-
+                <!-- NOTAS E MÉDIAS -->
+                <section class="page" id="notas">
+                    <h2>Notas e Médias</h2>
+                    <p>Gestão das tuas classificações académicas.</p>
+
+                    <div class="card average-card">
+                        <h2>Média ponderada</h2>
+                        <p id="global-average">--</p>
+                        <span id="average-description">Todas as avaliações</span>
                     </div>
 
-                    <form id="quick-add-form">
+                    <div class="card">
+                        <h2>Adicionar classificação</h2>
+                        <div class="grade-form">
+                            <input type="text" id="subject-name" placeholder="Disciplina">
+                            <input type="number" id="subject-grade" placeholder="Nota (0-20)" min="0" max="20" step="0.1">
+                            <input type="number" id="subject-weight" placeholder="Peso (%)" min="1" max="100" value="100">
 
-                        <div id="quick-add-fields"></div>
+                            <select id="subject-school-year" aria-label="Ano escolar">
+                                <option value="10">10.º ano</option>
+                                <option value="11">11.º ano</option>
+                                <option value="12" selected>12.º ano</option>
+                            </select>
 
-                        <div class="quick-add-form-actions">
+                            <select id="subject-period">
+                                <option value="1.ª Intercalar — 1.º Semestre">1.ª Intercalar — 1.º Semestre</option>
+                                <option value="2.ª Intercalar — 1.º Semestre">2.ª Intercalar — 1.º Semestre</option>
+                                <option value="1.ª Intercalar — 2.º Semestre">1.ª Intercalar — 2.º Semestre</option>
+                                <option value="2.ª Intercalar — 2.º Semestre">2.ª Intercalar — 2.º Semestre</option>
+                            </select>
 
-                            <button type="button" id="quick-add-cancel">
-                                Cancelar
-                            </button>
+                            <button id="add-grade" type="button">Adicionar</button>
+                        </div>
+                    </div>
 
-                            <button type="submit">
-                                Guardar
-                            </button>
+                    <div class="card">
+                        <h2>Filtrar classificações</h2>
+                        <select id="period-filter">
+                            <option value="Todos">Todas as avaliações</option>
+                            <option value="1.ª Intercalar — 1.º Semestre">1.ª Intercalar — 1.º Semestre</option>
+                            <option value="2.ª Intercalar — 1.º Semestre">2.ª Intercalar — 1.º Semestre</option>
+                            <option value="1.ª Intercalar — 2.º Semestre">1.ª Intercalar — 2.º Semestre</option>
+                            <option value="2.ª Intercalar — 2.º Semestre">2.ª Intercalar — 2.º Semestre</option>
+                        </select>
+                    </div>
 
+                    <div class="card">
+                        <h2>As minhas classificações</h2>
+                        <div id="grade-list"><p>Ainda não existem classificações.</p></div>
+                    </div>
+
+                    <!-- CLASSIFICAÇÕES FINAIS CFD / CIF -->
+                    <div class="card course-final-card">
+                        <h2>Classificações finais</h2>
+                        <p>Calcula e acompanha as classificações finais das tuas disciplinas.</p>
+
+                        <div class="course-final-average-display">
+                            <h3>Média final do curso (CFC)</h3>
+                            <p id="course-final-average">--</p>
+                            <small id="course-final-description">
+                                Regista as classificações finais das disciplinas.
+                            </small>
                         </div>
 
-                    </form>
+                        <div class="grade-form">
+                            <input type="text" id="course-final-subject" placeholder="Disciplina">
 
-                </div>
+                            <select id="course-final-duration" aria-label="Duração da disciplina">
+                                <option value="trienal">Trienal (10.º–12.º)</option>
+                                <option value="bienal">Bienal (2 anos)</option>
+                                <option value="anual">Anual (1 ano)</option>
+                            </select>
 
-            </div>
+                            <select id="course-final-year" aria-label="Ano de conclusão">
+                                <option value="10">10.º ano</option>
+                                <option value="11">11.º ano</option>
+                                <option value="12" selected>12.º ano</option>
+                            </select>
 
+                            <input type="number" id="course-grade-10" placeholder="Nota do 10.º ano" min="0" max="20" step="1">
+                            <input type="number" id="course-grade-11" placeholder="Nota do 11.º ano" min="0" max="20" step="1">
+                            <input type="number" id="course-grade-12" placeholder="Nota do 12.º ano" min="0" max="20" step="1">
 
+                            <label for="course-has-exam">
+                                <input type="checkbox" id="course-has-exam">
+                                Inclui exame nacional
+                            </label>
 
+                            <div id="course-exam-container" hidden>
+                                <input type="number" id="course-exam-grade" placeholder="Nota do exame" min="0" max="20" step="1">
+                            </div>
 
+                            <button type="button" id="add-course-final-grade">
+                                Calcular e guardar classificação
+                            </button>
 
+                            <button type="button" id="cancel-course-final-edit" hidden>
+                                Cancelar edição
+                            </button>
+                        </div>
 
+                        <div class="course-final-preview">
 
-            <!-- =====================================
-                NAVEGAÇÃO MOBILE
-            ====================================== -->
+                            <div>
+                                <span>Classificação interna (CIF)</span>
+                                <strong id="course-preview-cif">--</strong>
+                            </div>
 
-            
-            <nav class="mobile-navigation">
+                            <div>
+                                <span>Classificação final (CFD)</span>
+                                <strong id="course-preview-cfd">--</strong>
+                            </div>
 
-                <a href="#dashboard" class="ordo-nav-link active">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>
-                    </svg>
-                    <small>Início</small>
-                </a>
+                            <p id="course-preview-detail">
+                                Introduz as classificações anuais para iniciar o cálculo.
+                            </p>
+                        </div>
+                        <p id="course-final-message" role="status" aria-live="polite"></p>
 
-                <a href="#notas" class="ordo-nav-link">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
-                        <path d="M14 3v5h5M8 12h8M8 16h8"/>
-                    </svg>
-                    <small>Notas</small>
-                </a>
+                        <div id="course-final-grade-list">
+                            <p>Ainda não existem classificações finais registadas.</p>
+                        </div>
+                    </div>
+                </section>
 
-                <a href="#calendario" class="ordo-nav-link">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <rect x="3" y="5" width="18" height="16" rx="2"/>
-                        <path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/>
-                    </svg>
-                    <small>Agenda</small>
-                </a>
+                <!-- CALENDÁRIO -->
+                <section class="page calendar-page" id="calendario">
+                    <div class="calendar-heading">
+                        <div>
+                            <span class="dashboard-eyebrow">PLANEAMENTO</span>
+                            <h2>O teu calendário.</h2>
+                            <p>Organiza os teus eventos e acompanha os teus prazos.</p>
+                        </div>
+                        <button type="button" id="calendar-today-button">Hoje</button>
+                    </div>
 
-                <a href="#tarefas" class="ordo-nav-link">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <path d="m5 12 4 4L19 6"/>
-                        <path d="M19 12v7H5V5h10"/>
-                    </svg>
-                    <small>Tarefas</small>
-                </a>
+                    <div class="card calendar-main-card">
+                        <div class="calendar-toolbar">
+                            <div class="calendar-month-navigation">
+                                <button type="button" id="calendar-prev-month" aria-label="Mês anterior">‹</button>
+                                <h3 id="calendar-month-label">Mês 2026</h3>
+                                <button type="button" id="calendar-next-month" aria-label="Mês seguinte">›</button>
+                            </div>
+                            <button type="button" id="calendar-add-event">+ Novo evento</button>
+                        </div>
 
-                <a href="#perfil" class="sidebar-profile-link">
-                    <svg viewBox="0 0 24 24" aria-hidden="true">
-                        <circle cx="12" cy="8" r="4"/>
-                        <path d="M4 21a8 8 0 0 1 16 0"/>
-                    </svg>
-                    <small>Perfil</small>
-                </a>
+                        <div class="calendar-weekdays">
+                            <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span>
+                        </div>
 
-            </nav>
+                        <div id="calendar-days" class="calendar-days"></div>
 
+                        <div class="calendar-legend">
+                            <span><i class="legend-dot event-test"></i>Teste</span>
+                            <span><i class="legend-dot event-work"></i>Trabalho</span>
+                            <span><i class="legend-dot event-presentation"></i>Apresentação</span>
+                            <span><i class="legend-dot event-other"></i>Outro</span>
+                            <span><i class="legend-dot task-indicator"></i>Tarefa</span>
+                        </div>
+                    </div>
 
+                    <div class="card calendar-agenda-card">
+                        <div class="calendar-agenda-heading">
+                            <div>
+                                <span class="dashboard-card-label">AGENDA DIÁRIA</span>
+                                <h3 id="calendar-selected-date">Hoje</h3>
+                            </div>
+                            <span id="calendar-day-count">0 elementos</span>
+                        </div>
+                        <div id="event-list"><p>Ainda não existem eventos para este dia.</p></div>
+                    </div>
+
+                    <div class="card calendar-event-form">
+                        <h3>Adicionar evento</h3>
+                        <div class="grade-form">
+                            <input type="text" id="event-name" placeholder="Ex.: Teste de Matemática">
+                            <input type="date" id="event-date">
+                            <select id="event-type">
+                                <option value="Teste">Teste</option>
+                                <option value="Trabalho">Trabalho</option>
+                                <option value="Apresentação">Apresentação</option>
+                                <option value="Outro">Outro</option>
+                            </select>
+                            <button id="add-event" type="button">Adicionar evento</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TAREFAS -->
+                <section class="page" id="tarefas">
+                    <h2>Tarefas</h2>
+                    <p>Organiza os teus trabalhos e acompanha o que tens por fazer.</p>
+
+                    <div class="card">
+                        <h2>Adicionar tarefa</h2>
+                        <div class="grade-form">
+                            <input type="text" id="task-name" placeholder="Nome da tarefa">
+                            <input type="date" id="task-date">
+                            <select id="task-priority">
+                                <option value="Baixa">Prioridade baixa</option>
+                                <option value="Média" selected>Prioridade média</option>
+                                <option value="Alta">Prioridade alta</option>
+                            </select>
+                            <button id="add-task" type="button">Adicionar tarefa</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>As minhas tarefas</h2>
+                        <select id="task-filter">
+                            <option value="Todas">Todas as tarefas</option>
+                            <option value="Pendentes">Pendentes</option>
+                            <option value="Concluídas">Concluídas</option>
+                        </select>
+                        <div id="task-list"><p>Ainda não existem tarefas.</p></div>
+                    </div>
+                </section>
+
+                <!-- PERFIL -->
+                <section class="page" id="perfil">
+                    <h2>O meu perfil</h2>
+                    <p>Gere as tuas informações pessoais.</p>
+
+                    <div class="profile-header">
+                        <div class="profile-avatar-container">
+                            <div id="profile-avatar">M</div>
+                            <img id="profile-avatar-image" alt="Fotografia de perfil" hidden>
+                        </div>
+
+                        <label for="profile-avatar-input" class="avatar-upload-button">Alterar fotografia</label>
+                        <input type="file" id="profile-avatar-input" accept="image/png, image/jpeg, image/webp" hidden>
+
+                        <div class="profile-identity">
+                            <h2 id="profile-display-name">Aluno</h2>
+                            <p id="profile-display-username">@utilizador</p>
+                            <p id="profile-email"></p>
+                            <p id="profile-created-at"></p>
+                        </div>
+                    </div>
+
+                    <div class="profile-card">
+                        <h3>Informações pessoais</h3>
+
+                        <label for="profile-name">Nome completo</label>
+                        <input type="text" id="profile-name" placeholder="O teu nome">
+
+                        <label for="profile-username">Nome de utilizador</label>
+                        <input type="text" id="profile-username" placeholder="Ex: michel09">
+
+                        <label for="profile-school">Escola</label>
+                        <input type="text" id="profile-school" placeholder="Nome da escola">
+
+                        <label for="profile-year">Ano de escolaridade</label>
+                        <select id="profile-year">
+                            <option value="">Seleciona o ano</option>
+                            <option value="10.º ano">10.º ano</option>
+                            <option value="11.º ano">11.º ano</option>
+                            <option value="12.º ano">12.º ano</option>
+                        </select>
+
+                        <label for="profile-course">Curso</label>
+                        <input type="text" id="profile-course" placeholder="Ex: Ciências e Tecnologias">
+
+                        <button id="save-profile" type="button">Guardar perfil</button>
+                        <p id="profile-message"></p>
+                    </div>
+
+                    <div class="profile-card">
+                        <h3>Segurança da conta</h3>
+
+                        <label for="new-password">Nova palavra-passe</label>
+                        <input type="password" id="new-password" placeholder="Introduz a nova palavra-passe" autocomplete="new-password">
+
+                        <label for="confirm-password">Confirmar palavra-passe</label>
+                        <input type="password" id="confirm-password" placeholder="Repete a nova palavra-passe" autocomplete="new-password">
+
+                        <button id="change-password" type="button">Alterar palavra-passe</button>
+                        <button id="profile-logout-button" type="button">Terminar sessão</button>
+                        <p id="password-message"></p>
+                    </div>
+                </section>
+
+                <!-- OBJETIVOS -->
+                <section class="page" id="objetivos">
+                    <h2>Objetivos</h2>
+                    <p>Define metas e acompanha a tua evolução ao longo do ano letivo.</p>
+
+                    <div class="card">
+                        <h2>Criar objetivo</h2>
+                        <div class="grade-form">
+                            <input type="text" id="goal-name" placeholder="Ex.: Ter 18 a Matemática">
+                            <select id="goal-category">
+                                <option value="Académico">Académico</option>
+                                <option value="Estudo">Estudo</option>
+                                <option value="Pessoal">Pessoal</option>
+                            </select>
+                            <input type="date" id="goal-date">
+                            <button id="add-goal">Criar objetivo</button>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>O meu progresso</h2>
+                        <div class="goal-progress-info">
+                            <span id="goal-progress-text">0% concluído</span>
+                            <span id="goal-count">0/0 objetivos</span>
+                        </div>
+                        <div class="goal-progress-bar"><div id="goal-progress-fill"></div></div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Os meus objetivos</h2>
+                        <div id="goal-list"><p>Ainda não criaste objetivos.</p></div>
+                    </div>
+                </section>
+
+                <!-- HORÁRIO -->
+                <section class="page" id="horario">
+                    <div class="schedule-heading">
+                        <div>
+                            <span class="dashboard-eyebrow">ORGANIZAÇÃO ACADÉMICA</span>
+                            <h2>O teu horário</h2>
+                            <p>Consulta as aulas da semana e acompanha a tua rotina escolar.</p>
+                        </div>
+                    </div>
+
+                    <div class="schedule-insights-grid">
+                        <div class="card schedule-insight-card">
+                            <span class="dashboard-card-label">A DECORRER</span>
+                            <h3>Aula atual</h3>
+                            <div id="schedule-current-lesson">
+                                <strong>Sem aula neste momento</strong>
+                                <small>Consulta a próxima aula.</small>
+                            </div>
+                        </div>
+
+                        <div class="card schedule-insight-card">
+                            <span class="dashboard-card-label">A SEGUIR</span>
+                            <h3>Próxima aula</h3>
+                            <div id="schedule-next-lesson"><strong>Sem próximas aulas</strong></div>
+                        </div>
+
+                        <div class="card schedule-insight-card">
+                            <span class="dashboard-card-label">CARGA SEMANAL</span>
+                            <h3>Horas de aulas</h3>
+                            <strong class="schedule-insight-number" id="schedule-weekly-hours">0 h</strong>
+                            <small>Tempo total de aulas por semana</small>
+                        </div>
+
+                        <div class="card schedule-insight-card">
+                            <span class="dashboard-card-label">DIVERSIDADE</span>
+                            <h3>Disciplinas</h3>
+                            <strong class="schedule-insight-number" id="schedule-subject-count">0</strong>
+                            <small>Disciplinas diferentes</small>
+                        </div>
+                    </div>
+
+                    <div class="card schedule-main-card">
+                        <div class="schedule-heading">
+                            <div>
+                                <h2>Horário semanal</h2>
+                                <p>As tuas aulas organizadas por dia.</p>
+                            </div>
+                        </div>
+                        <div id="schedule-list" class="schedule-week-grid"></div>
+                    </div>
+
+                    <div class="card schedule-statistics-card">
+                        <div class="schedule-heading">
+                            <span class="dashboard-card-label">ANÁLISE DA SEMANA</span>
+                            <h2>Distribuição por disciplina</h2>
+                            <p>Vê como o teu tempo letivo está distribuído.</p>
+                        </div>
+                        <div id="schedule-subject-stats"></div>
+                        <div class="schedule-busiest-days">
+                            <div><small>Dia mais ocupado</small><strong id="schedule-busiest-day">—</strong></div>
+                            <div><small>Dia mais leve</small><strong id="schedule-lightest-day">—</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="card schedule-add-card">
+                        <div class="schedule-heading">
+                            <h2>Adicionar aula</h2>
+                            <p>Regista uma nova aula no teu horário.</p>
+                        </div>
+                        <div class="grade-form">
+                            <input type="text" id="schedule-subject" placeholder="Disciplina">
+                            <select id="schedule-day">
+                                <option value="Segunda-feira">Segunda-feira</option>
+                                <option value="Terça-feira">Terça-feira</option>
+                                <option value="Quarta-feira">Quarta-feira</option>
+                                <option value="Quinta-feira">Quinta-feira</option>
+                                <option value="Sexta-feira">Sexta-feira</option>
+                                <option value="Sábado">Sábado</option>
+                            </select>
+                            <input type="time" id="schedule-start">
+                            <input type="time" id="schedule-end">
+                            <input type="text" id="schedule-room" placeholder="Sala (opcional)">
+                            <button id="add-lesson" type="button">Adicionar aula</button>
+                            <button id="cancel-edit-lesson" type="button" hidden>Cancelar edição</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ORDO AI — ASSISTENTE ACADÉMICO -->
+                <section class="page ordo-ai-page" id="ordo-ai">
+
+                    <div class="ordo-ai-hero">
+                        <div class="ordo-ai-hero-copy">
+                            <span class="ordo-ai-eyebrow">
+                                <span class="ordo-ai-spark">✳</span>
+                                O TEU ASSISTENTE ACADÉMICO
+                            </span>
+
+                            <h2>Estuda com intenção.<br><span>Organiza com inteligência.</span></h2>
+
+                            <p>
+                                Um espaço inteligente para compreenderes a tua rotina,
+                                identificares prioridades e organizares o teu percurso
+                                académico de forma mais consciente.
+                            </p>
+
+                            <div class="ordo-ai-hero-note">
+                                <span class="ordo-ai-live-dot"></span>
+                                <span>Tu decides. O ORDO AI analisa, recomenda e ajuda-te a evoluir.</span>
+                            </div>
+                        </div>
+
+                        <div class="ordo-ai-orbit" aria-hidden="true">
+                            <div class="ordo-ai-orbit-ring ordo-ai-ring-one"></div>
+                            <div class="ordo-ai-orbit-ring ordo-ai-ring-two"></div>
+                            <div class="ordo-ai-orbit-core">O<span>✳</span></div>
+                            <i class="ordo-ai-orbit-node node-one"></i>
+                            <i class="ordo-ai-orbit-node node-two"></i>
+                            <i class="ordo-ai-orbit-node node-three"></i>
+                        </div>
+                    </div>
+
+                    <div class="ordo-ai-section-heading">
+                        <div>
+                            <span class="dashboard-eyebrow">CENTRO DE COMANDO</span>
+                            <h3>Em que queres evoluir?</h3>
+                            <p>Escolhe uma área e deixa o ORDO ajudar-te a encontrar o próximo passo.</p>
+                        </div>
+                        <span class="ordo-ai-coming-soon">EM DESENVOLVIMENTO</span>
+                    </div>
+
+                    <div class="ordo-ai-action-grid">
+                        <article class="card ordo-ai-action-card" data-ordo-ai-action="plan" tabindex="0" role="button" aria-label="Planear a minha semana">
+                            <div class="ordo-ai-action-icon icon-plan">▦</div>
+                            <span class="ordo-ai-card-kicker">01 · ORGANIZAÇÃO</span>
+                            <h4>Planear a minha semana</h4>
+                            <p>Organizar aulas, tarefas, avaliações e sessões de estudo num plano semanal equilibrado.</p>
+                            <span class="ordo-ai-card-footer">Planeamento inteligente <b>↗</b></span>
+                        </article>
+
+                        <article class="card ordo-ai-action-card" data-ordo-ai-action="priorities" tabindex="0" role="button" aria-label="Definir prioridades">
+                            <div class="ordo-ai-action-icon icon-focus">◎</div>
+                            <span class="ordo-ai-card-kicker">02 · PRIORIDADES</span>
+                            <h4>Definir prioridades</h4>
+                            <p>Identificar tarefas urgentes, avaliações próximas e aquilo que merece a tua atenção primeiro.</p>
+                            <span class="ordo-ai-card-footer">Gestão de prioridades <b>↗</b></span>
+                        </article>
+
+                        <article class="card ordo-ai-action-card" data-ordo-ai-action="grades" tabindex="0" role="button" aria-label="Analisar as minhas notas">
+                            <div class="ordo-ai-action-icon icon-grades">↗</div>
+                            <span class="ordo-ai-card-kicker">03 · DESEMPENHO</span>
+                            <h4>Analisar as minhas notas</h4>
+                            <p>Acompanhar a evolução por disciplina, compreender os resultados e identificar oportunidades de melhoria.</p>
+                            <span class="ordo-ai-card-footer">Análise académica <b>↗</b></span>
+                        </article>
+
+                        <article class="card ordo-ai-action-card" data-ordo-ai-action="study" tabindex="0" role="button" aria-label="Ajudar-me a estudar">
+                            <div class="ordo-ai-action-icon icon-study">✳</div>
+                            <span class="ordo-ai-card-kicker">04 · APRENDIZAGEM</span>
+                            <h4>Ajudar-me a estudar</h4>
+                            <p>Organizar revisões, praticar conteúdos e encontrar estratégias de aprendizagem adequadas às tuas necessidades.</p>
+                            <span class="ordo-ai-card-footer">Apoio ao estudo <b>↗</b></span>
+                        </article>
+                    </div>
+
+                    <div id="ordo-ai-results" class="ordo-ai-results" hidden aria-live="polite" aria-atomic="false">
+                        <div class="ordo-ai-results-heading">
+                            <span class="dashboard-eyebrow">ORDO INTELLIGENCE</span>
+                            <h3 id="ordo-ai-results-title">A tua análise académica</h3>
+                            <p id="ordo-ai-results-description">Aqui serão apresentadas as recomendações do ORDO AI.</p>
+                        </div>
+                        <div id="ordo-ai-results-content"></div>
+                    </div>
+
+                    <div class="ordo-ai-workspace-grid">
+                        <div class="card ordo-ai-chat-card">
+                            <div class="ordo-ai-chat-heading">
+                                <div class="ordo-ai-chat-avatar">O<span>✳</span></div>
+                                <div>
+                                    <span class="ordo-ai-card-kicker">ORDO INTELLIGENCE</span>
+                                    <h3>Vamos trabalhar nisso.</h3>
+                                    <p>O teu espaço de conversa com o ORDO AI.</p>
+                                </div>
+                                <span class="ordo-ai-chat-status">EM PREPARAÇÃO</span>
+                            </div>
+
+                            <div class="ordo-ai-chat-preview">
+                                <div class="ordo-ai-message ordo-ai-message-assistant">
+                                    <span class="ordo-ai-message-avatar">O</span>
+                                    <div>
+                                        <small>ORDO AI</small>
+                                        <p>Olá! Estou a ser preparado para te ajudar a compreender a tua rotina, organizar o estudo e trabalhar nos teus objetivos académicos.</p>
+                                    </div>
+                                </div>
+
+                                <div class="ordo-ai-message ordo-ai-message-user">
+                                    <div>
+                                        <small>EXEMPLO DE PEDIDO</small>
+                                        <p>Ajuda-me a organizar a próxima semana.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="ordo-ai-composer">
+                                <input type="text" placeholder="A conversa estará disponível numa próxima atualização..." disabled aria-label="Mensagem para o ORDO AI">
+                                <button type="button" disabled aria-label="Enviar mensagem">↑</button>
+                            </div>
+
+                            <p class="ordo-ai-disabled-note">
+                                A conversa ainda não está ativa. Entretanto, podes utilizar as funcionalidades de análise
+                                que estão a ser desenvolvidas.
+                            </p>
+                        </div>
+
+                        <aside class="card ordo-ai-principles-card">
+                            <span class="dashboard-eyebrow">COMO FUNCIONA</span>
+                            <h3>Tu manténs o controlo.</h3>
+                            <p>
+                                O ORDO AI utiliza os dados académicos relevantes para compreender o teu contexto
+                                e apresentar recomendações úteis.
+                            </p>
+
+                            <div class="ordo-ai-principle">
+                                <span>01</span>
+                                <div>
+                                    <strong>Analisa</strong>
+                                    <small>Consulta a informação necessária para compreender a tua situação académica.</small>
+                                </div>
+                            </div>
+
+                            <div class="ordo-ai-principle">
+                                <span>02</span>
+                                <div>
+                                    <strong>Recomenda</strong>
+                                    <small>Identifica prioridades e apresenta sugestões acompanhadas de uma explicação.</small>
+                                </div>
+                            </div>
+
+                            <div class="ordo-ai-principle">
+                                <span>03</span>
+                                <div>
+                                    <strong>Tu aprovas</strong>
+                                    <small>Podes rever, editar ou rejeitar propostas antes de qualquer alteração ser guardada.</small>
+                                </div>
+                            </div>
+
+                            <div class="ordo-ai-privacy-note">
+                                <span>⌑</span>
+                                <p>
+                                    <strong>Privacidade e controlo</strong>
+                                    Os teus dados académicos devem permanecer associados à tua própria conta.
+                                    As recomendações não dão autorização automática para alterar os teus registos.
+                                </p>
+                            </div>
+                        </aside>
+                    </div>
+                </section>
+                <!-- FIM ORDO AI -->
+
+                <!-- ESTUDO -->
+                <section class="page" id="estudo">
+                    <h2>Estudo</h2>
+                    <p>Regista as tuas sessões e acompanha o tempo dedicado a cada disciplina.</p>
+
+                    <div class="card">
+                        <h2>Temporizador de estudo</h2>
+                        <input type="text" id="study-subject" placeholder="Disciplina que vais estudar">
+                        <div id="study-timer">00:00:00</div>
+
+                        <div class="study-controls">
+                            <button id="study-start">Começar</button>
+                            <button id="study-pause" disabled> Pausar </button>
+                            <button id="study-finish" disabled>Terminar sessão</button>
+                        </div>
+
+                        <p id="study-status">Pronto para começar.</p>
+                    </div>
+
+                    <div class="card">
+                        <h2>Estatísticas</h2>
+                        <div class="study-statistics">
+                            <div><strong id="study-total-hours">0 h</strong><small>Tempo total</small></div>
+                            <div><strong id="study-session-count">0</strong><small>Sessões concluídas</small></div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h2>Histórico de estudo</h2>
+                        <div id="study-history"><p>Ainda não existem sessões registadas.</p></div>
+                    </div>
+                </section>
+
+            </main>
         </div>
 
+        <!-- QUICK ADD -->
+        <div class="quick-add-container">
+            <div class="quick-add-menu" id="quick-add-menu" hidden>
+                <button type="button" data-quick-add="grade"><span>▤</span> Nova classificação</button>
+                <button type="button" data-quick-add="event"><span>▦</span> Novo evento</button>
+                <button type="button" data-quick-add="task"><span>✓</span> Nova tarefa</button>
+                <button type="button" data-quick-add="goal"><span>◎</span> Novo objetivo</button>
+                <button type="button" data-quick-add="study"><span>◷</span> Sessão de estudo</button>
+                <button type="button" data-quick-add="ai"><span>✦</span> ORDO AI</button>
+            </div>
 
-        <!-- =========================================
-            SCRIPTS
-        ========================================== -->
+            <button type="button" class="quick-add-button" id="quick-add-button" aria-label="Criar novo elemento" aria-expanded="false">+</button>
+        </div>
 
-        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-        <script src="./js/supabase.js"></script>
-        <script src="./js/auth.js"></script>
-        <script src="./js/app.js"></script>
+        <!-- JANELA DE CRIAÇÃO -->
+        <div class="quick-add-overlay" id="quick-add-overlay" hidden>
+            <div class="quick-add-modal">
+                <div class="quick-add-modal-header">
+                    <div>
+                        <span class="dashboard-card-label">CRIAÇÃO RÁPIDA</span>
+                        <h2 id="quick-add-title">Novo elemento</h2>
+                    </div>
+                    <button type="button" id="quick-add-close" aria-label="Fechar">×</button>
+                </div>
 
-    </body>
-    </html>
+                <form id="quick-add-form">
+                    <div id="quick-add-fields"></div>
+                    <div class="quick-add-form-actions">
+                        <button type="button" id="quick-add-cancel">Cancelar</button>
+                        <button type="submit">Guardar</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- NAVEGAÇÃO MOBILE -->
+        <nav class="mobile-navigation">
+            <a href="#dashboard" class="ordo-nav-link active">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>
+                </svg>
+                <small>Início</small>
+            </a>
+
+            <a href="#notas" class="ordo-nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M6 3h9l4 4v14H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/>
+                    <path d="M14 3v5h5M8 12h8M8 16h8"/>
+                </svg>
+                <small>Notas</small>
+            </a>
+
+            <a href="#calendario" class="ordo-nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="5" width="18" height="16" rx="2"/>
+                    <path d="M16 3v4M8 3v4M3 10h18M8 14h2M14 14h2M8 17h2"/>
+                </svg>
+                <small>Agenda</small>
+            </a>
+
+            <a href="#tarefas" class="ordo-nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m5 12 4 4L19 6"/>
+                    <path d="M19 12v7H5V5h10"/>
+                </svg>
+                <small>Tarefas</small>
+            </a>
+
+            <a href="#objetivos" class="ordo-nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="12" r="8"/>
+                    <circle cx="12" cy="12" r="3"/>
+                    <path d="M12 2v2M22 12h-2"/>
+                </svg>
+                <small>Objetivos</small>
+            </a>
+
+            <a href="#horario" class="ordo-nav-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="17" rx="2"/>
+                    <path d="M8 2v4M16 2v4M3 9h18M8 13h3M8 17h3M15 13h2M15 17h2"/>
+                </svg>
+                <small>Horário</small>
+            </a>
+
+            <a href="#ordo-ai" class="ordo-nav-link ordo-ai-mobile-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M12 2.8 14.1 9l6.1 2.1-6.1 2.1-2.1 6.1-2.1-6.1L3.8 11.1 9.9 9z"/>
+                    <path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/>
+                </svg>
+                <small>AI</small>
+            </a>
+
+            <a href="#perfil" class="sidebar-profile-link">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="12" cy="8" r="4"/>
+                    <path d="M4 21a8 8 0 0 1 16 0"/>
+                </svg>
+                <small>Perfil</small>
+            </a>
+        </nav>
+
+    </div>
+
+    <!-- SCRIPTS -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="./js/supabase.js"></script>
+    <script src="./js/auth.js"></script>
+    <script src="./js/app.js"></script>
+    <script src="./js/ordo-ai.js"></script>
+
+</body>
+</html>

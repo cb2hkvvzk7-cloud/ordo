@@ -193,23 +193,15 @@ function syncSidebarProfile(name, avatarUrl = null) {
 
 let onboardingUserId = null;
 let onboardingCurrentStep = -1;
+let onboardingShownThisSession = false;
 
 const onboardingSteps = [
-    {
-        label: "PASSO 1 — DASHBOARD",
-        title: "Tudo começa aqui.",
-        description: "No Dashboard tens uma visão geral da tua vida académica: próximas avaliações, tarefas pendentes, objetivos e tempo de estudo."
-    },
-    {
-        label: "PASSO 2 — CALENDÁRIO",
-        title: "Organiza o teu tempo.",
-        description: "No Calendário podes acompanhar testes, trabalhos e outros acontecimentos. Seleciona um dia para consultar a respetiva agenda."
-    },
-    {
-        label: "PASSO 3 — QUICK ADD",
-        title: "Regista tudo rapidamente.",
-        description: "Utiliza o botão + para adicionar notas, tarefas, eventos, objetivos ou sessões de estudo sem teres de percorrer vários menus."
-    }
+    { label: "PASSO 1 — DASHBOARD", title: "A tua visão geral.", description: "O Dashboard reúne os indicadores principais: média, próximas avaliações, tarefas, objetivos e tempo de estudo. É o ponto de partida para perceberes o que merece a tua atenção." },
+    { label: "PASSO 2 — NOTAS", title: "Acompanha a tua evolução.", description: "Regista as classificações, define os respetivos pesos e acompanha a evolução por ano letivo e período. Assim consegues perceber onde estás e o que ainda podes melhorar." },
+    { label: "PASSO 3 — CALENDÁRIO", title: "Não percas datas importantes.", description: "Adiciona testes, entregas e outros eventos. Seleciona um dia para consultares a agenda e planeares melhor a semana." },
+    { label: "PASSO 4 — TAREFAS E OBJETIVOS", title: "Transforma planos em ações.", description: "Organiza trabalhos por prioridade e prazo, acompanha o que já concluíste e define objetivos académicos ou pessoais." },
+    { label: "PASSO 5 — HORÁRIO E ESTUDO", title: "Dá estrutura ao teu tempo.", description: "Regista as aulas no horário semanal e utiliza o espaço de estudo para acompanhar sessões, duração e histórico." },
+    { label: "PASSO 6 — QUICK ADD", title: "Regista sem perder tempo.", description: "O botão + permite criar rapidamente classificações, eventos, tarefas, objetivos e sessões de estudo a partir de qualquer página." }
 ];
 
 
@@ -281,6 +273,10 @@ function createOnboardingModal() {
         }
 
     });
+
+    overlay.addEventListener("keydown", event => {
+        if (event.key === "Escape") finishOnboarding();
+    });
 }
 
 
@@ -334,9 +330,9 @@ function renderOnboardingStep() {
 
     progress.style.display = "flex";
 
-    progress.querySelectorAll("span").forEach((item, index) => {
-        item.classList.toggle("active", index <= onboardingCurrentStep);
-    });
+    progress.innerHTML = onboardingSteps.map((_, index) =>
+        `<span class="${index <= onboardingCurrentStep ? "active" : ""}"></span>`
+    ).join("");
 
     const backButton = onboardingCurrentStep > 0
         ? `
@@ -377,6 +373,15 @@ function renderOnboardingStep() {
 
 // GUARDAR A CONCLUSÃO NO SUPABASE
 async function saveOnboardingCompletion() {
+
+    // Guarda localmente para o tutorial não voltar a aparecer se o perfil ainda não existir.
+    try {
+        if (onboardingUserId) {
+            localStorage.setItem(`ordo-onboarding-completed-${onboardingUserId}`, "true");
+        }
+    } catch (storageError) {
+        console.warn("Não foi possível guardar o estado local do tutorial:", storageError);
+    }
 
     try {
 
@@ -462,7 +467,15 @@ function initializeOnboarding(preferences, userId) {
     createOnboardingModal();
     addOnboardingReplayButton();
 
-    if (preferences?.onboardingCompleted !== true) {
+    let completedLocally = false;
+    try {
+        completedLocally = localStorage.getItem(`ordo-onboarding-completed-${userId}`) === "true";
+    } catch (storageError) {
+        console.warn("Não foi possível consultar o estado local do tutorial:", storageError);
+    }
+
+    if (preferences?.onboardingCompleted !== true && !completedLocally && !onboardingShownThisSession) {
+        onboardingShownThisSession = true;
         openOnboarding();
     }
 
@@ -470,285 +483,114 @@ function initializeOnboarding(preferences, userId) {
 
 
 
+/* =====================================
+   ORDO — PERSONALIZAÇÃO DA APARÊNCIA
+   Temas e paletas persistentes
+===================================== */
+
+const ordoAppearancePalettes = {
+    brown: { name: "Areia", swatch: "#A9825D", light: { primary: "#705137", hover: "#5D422D", accent: "#A9825D", bg: "#F1E9DF", surface: "#FAF6F0", surfaceAlt: "#EAE0D4", border: "#DED1C1", borderStrong: "#CDBBA5" }, dark: { primary: "#C6A17D", hover: "#D8B590", accent: "#B99068", bg: "#211C18", surface: "#2B241F", surfaceAlt: "#352C25", border: "#493B30", borderStrong: "#5B493A" } },
+    sage: { name: "Sálvia", swatch: "#78977C", light: { primary: "#55745A", hover: "#405D45", accent: "#78977C", bg: "#EAF0E8", surface: "#F7FAF5", surfaceAlt: "#DFE9DC", border: "#D1DDCE", borderStrong: "#B9CBB7" }, dark: { primary: "#A1C2A3", hover: "#B5D2B6", accent: "#91B394", bg: "#1B211C", surface: "#252D26", surfaceAlt: "#2E392F", border: "#3D4B3F", borderStrong: "#526654" } },
+    blue: { name: "Azul", swatch: "#7899B3", light: { primary: "#52738D", hover: "#3D5D76", accent: "#7899B3", bg: "#E9F0F5", surface: "#F6F9FC", surfaceAlt: "#DDE8F0", border: "#CFDDE8", borderStrong: "#B5C9D8" }, dark: { primary: "#9BBBD5", hover: "#B1CBE0", accent: "#91ADC1", bg: "#1A2026", surface: "#242D35", surfaceAlt: "#2D3943", border: "#3D4B57", borderStrong: "#526675" } },
+    terracotta: { name: "Terracota", swatch: "#C08066", light: { primary: "#A7654D", hover: "#8D503B", accent: "#C08066", bg: "#F4EBE6", surface: "#FCF7F3", surfaceAlt: "#EEDFD7", border: "#E2CFC4", borderStrong: "#D2B6A8" }, dark: { primary: "#D9A18A", hover: "#E5B49F", accent: "#C98F78", bg: "#241D1A", surface: "#302521", surfaceAlt: "#3B2D27", border: "#4E3A31", borderStrong: "#674B3D" } },
+    wine: { name: "Vinho", swatch: "#A4778D", light: { primary: "#80566C", hover: "#694356", accent: "#A4778D", bg: "#F1EAF0", surface: "#FAF6F9", surfaceAlt: "#E9DDE6", border: "#DCCBD7", borderStrong: "#C9B1C1" }, dark: { primary: "#C9A0B6", hover: "#DAB5C8", accent: "#B990A7", bg: "#231C22", surface: "#30252D", surfaceAlt: "#3B2D38", border: "#4D3A49", borderStrong: "#654B60" } }
+};
+
+let ordoCurrentAppearance = { theme: "light", accent: "brown" };
+let ordoAppearanceEventsBound = false;
+
+function applyAppearancePreferences(preferences = {}) {
+    const theme = ["light", "dark"].includes(preferences.theme) ? preferences.theme : "light";
+    const accent = ordoAppearancePalettes[preferences.accent] ? preferences.accent : "brown";
+    ordoCurrentAppearance = { theme, accent };
+    const root = document.documentElement;
+    const colors = ordoAppearancePalettes[accent][theme];
+    root.setAttribute("data-theme", theme);
+    Object.entries({
+        "--ordo-primary": colors.primary,
+        "--ordo-primary-hover": colors.hover,
+        "--ordo-accent": colors.accent,
+        "--ordo-bg": colors.bg,
+        "--ordo-surface": colors.surface,
+        "--ordo-surface-alt": colors.surfaceAlt,
+        "--ordo-border": colors.border,
+        "--ordo-border-strong": colors.borderStrong
+    }).forEach(([key, value]) => root.style.setProperty(key, value));
+    document.querySelectorAll("[data-theme-choice]").forEach(button => button.classList.toggle("active", button.dataset.themeChoice === theme));
+    document.querySelectorAll("[data-palette]").forEach(button => button.classList.toggle("active", button.dataset.palette === accent));
+}
+
+async function saveAppearancePreferences() {
+    const message = document.getElementById("appearance-message");
+    try {
+        const { data: { user }, error: userError } = await supabaseClient.auth.getUser();
+        if (userError) throw userError;
+        if (!user) throw new Error("Inicia sessão para guardar as preferências.");
+        const { data: profileData, error: profileError } = await supabaseClient.from("profiles").select("preferences").eq("user_id", user.id).single();
+        if (profileError) throw profileError;
+        const updatedPreferences = { ...(profileData.preferences || {}), ...ordoCurrentAppearance };
+        const { error } = await supabaseClient.from("profiles").update({ preferences: updatedPreferences }).eq("user_id", user.id);
+        if (error) throw error;
+        if (message) message.textContent = "Preferências guardadas com sucesso!";
+    } catch (error) {
+        console.error("Erro ao guardar aparência:", error);
+        if (message) message.textContent = error.message || "Não foi possível guardar as preferências.";
+    }
+}
+
+function createAppearanceSettings() {
+    const profileSection = document.getElementById("perfil");
+    if (!profileSection || document.getElementById("ordo-appearance-card")) return;
+    const card = document.createElement("div");
+    card.id = "ordo-appearance-card";
+    card.className = "profile-card appearance-card";
+    card.innerHTML = `
+        <div class="appearance-heading"><h3>Personalização</h3><p>Escolhe o tema e as cores do teu espaço ORDO.</p></div>
+        <div class="appearance-group"><label>Tema</label><div class="appearance-theme-options">
+            <button type="button" class="appearance-theme-option" data-theme-choice="light"><span class="theme-preview light-preview"></span><span>Claro</span></button>
+            <button type="button" class="appearance-theme-option" data-theme-choice="dark"><span class="theme-preview dark-preview"></span><span>Escuro</span></button>
+        </div></div>
+        <div class="appearance-group"><label>Paleta de cores</label><div class="appearance-palette-grid">
+            ${Object.entries(ordoAppearancePalettes).map(([key, palette]) => `<button type="button" class="appearance-palette" data-palette="${key}" style="--palette-color:${palette.swatch}"><span></span><small>${palette.name}</small></button>`).join("")}
+        </div></div>
+        <p id="appearance-message" class="appearance-message" role="status" aria-live="polite"></p>
+        <div class="appearance-onboarding-row"><div><strong>Queres rever o tutorial?</strong><p>Podes voltar a consultar a apresentação das principais funcionalidades.</p></div><button type="button" class="ordo-onboarding-replay" id="replay-onboarding">Ver tutorial</button></div>
+    `;
+    const securityCard = profileSection.querySelector("#profile-logout-button")?.closest(".profile-card");
+    if (securityCard) securityCard.insertAdjacentElement("afterend", card);
+    else profileSection.appendChild(card);
+
+    // O botão deve funcionar mesmo quando ainda não existe uma linha de perfil no Supabase.
+    addOnboardingReplayButton();
+}
+
+function bindAppearanceEvents() {
+    if (ordoAppearanceEventsBound) return;
+    ordoAppearanceEventsBound = true;
+    document.addEventListener("click", async event => {
+        const themeButton = event.target.closest("[data-theme-choice]");
+        const paletteButton = event.target.closest("[data-palette]");
+        if (themeButton) {
+            ordoCurrentAppearance.theme = themeButton.dataset.themeChoice;
+            applyAppearancePreferences(ordoCurrentAppearance);
+            await saveAppearancePreferences();
+        } else if (paletteButton) {
+            ordoCurrentAppearance.accent = paletteButton.dataset.palette;
+            applyAppearancePreferences(ordoCurrentAppearance);
+            await saveAppearancePreferences();
+        }
+    });
+}
+
+createAppearanceSettings();
+bindAppearanceEvents();
+
 // CARREGAR PERFIL DO ALUNO
 async function loadProfile(userId) {
 
 
-    /* =====================================
-    ORDO — PERSONALIZAÇÃO DA APARÊNCIA
-    ===================================== */
-
-    const defaultAppearance = {
-        theme: "light",
-        accent: "brown"
-    };
-
-    let currentAppearance = { ...defaultAppearance };
-
-    
-    const appearancePalettes = {
-        brown: {
-            light: {
-                primary: "#705137",
-                hover: "#5D422D",
-                accent: "#A9825D",
-                bg: "#F1E9DF",
-                surface: "#FAF6F0",
-                surfaceAlt: "#EAE0D4",
-                border: "#DED1C1",
-                borderStrong: "#CDBBA5"
-            },
-            dark: {
-                primary: "#C6A17D",
-                hover: "#D8B590",
-                accent: "#B99068",
-                bg: "#211C18",
-                surface: "#2B241F",
-                surfaceAlt: "#352C25",
-                border: "#493B30",
-                borderStrong: "#5B493A"
-            }
-        },
-
-        sage: {
-            light: {
-                primary: "#55745A",
-                hover: "#405D45",
-                accent: "#78977C",
-                bg: "#EAF0E8",
-                surface: "#F7FAF5",
-                surfaceAlt: "#DFE9DC",
-                border: "#D1DDCE",
-                borderStrong: "#B9CBB7"
-            },
-            dark: {
-                primary: "#A1C2A3",
-                hover: "#B5D2B6",
-                accent: "#91B394",
-                bg: "#1B211C",
-                surface: "#252D26",
-                surfaceAlt: "#2E392F",
-                border: "#3D4B3F",
-                borderStrong: "#526654"
-            }
-        },
-
-        blue: {
-            light: {
-                primary: "#52738D",
-                hover: "#3D5D76",
-                accent: "#7899B3",
-                bg: "#E9F0F5",
-                surface: "#F6F9FC",
-                surfaceAlt: "#DDE8F0",
-                border: "#CFDDE8",
-                borderStrong: "#B5C9D8"
-            },
-            dark: {
-                primary: "#9BBBD5",
-                hover: "#B1CBE0",
-                accent: "#91ADC1",
-                bg: "#1A2026",
-                surface: "#242D35",
-                surfaceAlt: "#2D3943",
-                border: "#3D4B57",
-                borderStrong: "#526675"
-            }
-        },
-
-        terracotta: {
-            light: {
-                primary: "#A7654D",
-                hover: "#8D503B",
-                accent: "#C08066",
-                bg: "#F4EBE6",
-                surface: "#FCF7F3",
-                surfaceAlt: "#EEDFD7",
-                border: "#E2CFC4",
-                borderStrong: "#D2B6A8"
-            },
-            dark: {
-                primary: "#D9A18A",
-                hover: "#E5B49F",
-                accent: "#C98F78",
-                bg: "#241D1A",
-                surface: "#302521",
-                surfaceAlt: "#3B2D27",
-                border: "#4E3A31",
-                borderStrong: "#674B3D"
-            }
-        },
-
-        wine: {
-            light: {
-                primary: "#80566C",
-                hover: "#694356",
-                accent: "#A4778D",
-                bg: "#F1EAF0",
-                surface: "#FAF6F9",
-                surfaceAlt: "#E9DDE6",
-                border: "#DCCBD7",
-                borderStrong: "#C9B1C1"
-            },
-            dark: {
-                primary: "#C9A0B6",
-                hover: "#DAB5C8",
-                accent: "#B990A7",
-                bg: "#231C22",
-                surface: "#30252D",
-                surfaceAlt: "#3B2D38",
-                border: "#4D3A49",
-                borderStrong: "#654B60"
-            }
-        }
-    };
-
-
-    // APLICAR TEMA E PALETA
-
-    function applyAppearancePreferences(preferences = {}) {
-
-        const theme = ["light", "dark"].includes(preferences.theme)
-            ? preferences.theme
-            : "light";
-
-        const accent = appearancePalettes[preferences.accent]
-            ? preferences.accent
-            : "brown";
-
-        currentAppearance = { theme, accent };
-
-        const root = document.documentElement;
-
-        root.setAttribute("data-theme", theme);
-
-        const colors = appearancePalettes[accent][theme];
-
-        root.style.setProperty("--ordo-primary", colors.primary);
-        root.style.setProperty("--ordo-primary-hover", colors.hover);
-        root.style.setProperty("--ordo-accent", colors.accent);
-
-        root.style.setProperty("--ordo-bg", colors.bg);
-        root.style.setProperty("--ordo-surface", colors.surface);
-        root.style.setProperty("--ordo-surface-alt", colors.surfaceAlt);
-        root.style.setProperty("--ordo-border", colors.border);
-        root.style.setProperty("--ordo-border-strong", colors.borderStrong);
-
-        document.querySelectorAll("[data-theme-choice]").forEach(button => {
-            button.classList.toggle(
-                "active",
-                button.dataset.themeChoice === theme
-            );
-        });
-
-        document.querySelectorAll("[data-palette]").forEach(button => {
-            button.classList.toggle(
-                "active",
-                button.dataset.palette === accent
-            );
-        });
-    }
-
-
-
-        
-    // GUARDAR PREFERÊNCIAS NO SUPABASE
-    async function saveAppearancePreferences() {
-
-        const message = document.getElementById("appearance-message");
-
-        try {
-
-            const { data: { user }, error: userError } =
-                await supabaseClient.auth.getUser();
-
-            if (userError) throw userError;
-
-            if (!user) {
-                if (message) {
-                    message.textContent = "Inicia sessão para guardar as preferências.";
-                }
-                return;
-            }
-
-            // OBTER AS PREFERÊNCIAS JÁ GUARDADAS
-            const { data: profileData, error: profileError } =
-                await supabaseClient
-                    .from("profiles")
-                    .select("preferences")
-                    .eq("user_id", user.id)
-                    .single();
-
-            if (profileError) throw profileError;
-
-            // PRESERVAR AS PREFERÊNCIAS EXISTENTES
-            const updatedPreferences = {
-                ...(profileData.preferences || {}),
-                ...currentAppearance
-            };
-
-            // ATUALIZAR SEM APAGAR OUTRAS DEFINIÇÕES
-            const { error } = await supabaseClient
-                .from("profiles")
-                .update({
-                    preferences: updatedPreferences
-                })
-                .eq("user_id", user.id);
-
-            if (error) throw error;
-
-            if (message) {
-                message.textContent = "Preferências guardadas com sucesso!";
-            }
-
-        } catch (error) {
-
-            console.error("Erro ao guardar aparência:", error);
-
-            if (message) {
-                message.textContent = "Não foi possível guardar as preferências.";
-            }
-
-        }
-
-    }
-
-
-
-    // ESCOLHER TEMA
-
-    document.querySelectorAll("[data-theme-choice]").forEach(button => {
-
-        button.addEventListener("click", async () => {
-
-            currentAppearance.theme = button.dataset.themeChoice;
-
-            applyAppearancePreferences(currentAppearance);
-
-            await saveAppearancePreferences();
-
-        });
-
-    });
-
-
-    // ESCOLHER PALETA
-
-    document.querySelectorAll("[data-palette]").forEach(button => {
-
-        button.addEventListener("click", async () => {
-
-            currentAppearance.accent = button.dataset.palette;
-
-            applyAppearancePreferences(currentAppearance);
-
-            await saveAppearancePreferences();
-
-        });
-
-    });
-
-
+    createAppearanceSettings();
+    bindAppearanceEvents();
 
     const { data, error } = await supabaseClient
         .from("profiles")
@@ -761,13 +603,17 @@ async function loadProfile(userId) {
         console.error("Erro ao carregar perfil:", error.message);
 
         // LIMPAR CAMPOS DO PERFIL
-        document.getElementById("profile-name").value = "";
-        document.getElementById("profile-username").value = "";
-        document.getElementById("profile-school").value = "";
-        document.getElementById("profile-year").value = "";
-        document.getElementById("profile-course").value = "";
+        if (document.getElementById("profile-name")) document.getElementById("profile-name").value = "";
+        if (document.getElementById("profile-username")) document.getElementById("profile-username").value = "";
+        if (document.getElementById("profile-school")) document.getElementById("profile-school").value = "";
+        if (document.getElementById("profile-year")) document.getElementById("profile-year").value = "";
+        if (document.getElementById("profile-course")) document.getElementById("profile-course").value = "";
 
         syncSidebarProfile("O teu perfil");
+
+        // Mesmo sem registo em profiles, o tutorial e o botão para o rever continuam disponíveis.
+        applyAppearancePreferences({});
+        initializeOnboarding({}, userId);
 
         return;
     }

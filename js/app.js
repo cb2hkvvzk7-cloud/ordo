@@ -741,8 +741,7 @@ function updateGrades() {
 
 periodFilter.addEventListener("change", updateGrades);
 
-schoolYearFilter.addEventListener("change", updateGrades);
-
+schoolYearFilter?.addEventListener("change", updateGrades);
 
 // =====================================
 // SISTEMA DE CALENDÁRIO ORDO 2.0
@@ -2430,6 +2429,8 @@ addLessonButton.addEventListener("click", async function() {
 // MOSTRAR HORÁRIO
 
 function updateSchedule() {
+    if (!scheduleList) return;
+
     scheduleList.innerHTML = "";
 
     weekDays.forEach((day, index) => {
@@ -2437,52 +2438,88 @@ function updateSchedule() {
             .filter(lesson => lesson.day === day)
             .sort((a, b) => a.start.localeCompare(b.start));
 
-        const dayContainer = document.createElement("div");
-        dayContainer.className = "schedule-day";
+        const dayColumn = document.createElement("div");
+        dayColumn.className = "schedule-day-column";
 
-        const currentDayIndex = new Date().getDay() - 1;
+        const todayIndex = new Date().getDay() - 1;
+        if (index === todayIndex) {
+            dayColumn.classList.add("schedule-today");
+        }
 
-        if (index === currentDayIndex) {
-            dayContainer.classList.add("schedule-today");
-        }   
+        const heading = document.createElement("div");
+        heading.className = "schedule-day-heading";
 
-        const heading = document.createElement("h3");
-        heading.textContent = day;
-        dayContainer.appendChild(heading);
+        const dayName = document.createElement("span");
+        dayName.textContent = day;
+
+        const count = document.createElement("small");
+        count.textContent = dayLessons.length === 1
+            ? "1 aula"
+            : `${dayLessons.length} aulas`;
+
+        heading.append(dayName, count);
+        dayColumn.appendChild(heading);
+
+        const lessonList = document.createElement("div");
+        lessonList.className = "schedule-day-lessons";
 
         if (dayLessons.length === 0) {
             const empty = document.createElement("p");
-            empty.textContent = "Sem aulas registadas.";
+            empty.textContent = "Sem aulas";
             empty.className = "schedule-empty";
-            dayContainer.appendChild(empty);
+            lessonList.appendChild(empty);
         }
 
         dayLessons.forEach(lesson => {
-            const item = document.createElement("div");
-            item.className = "schedule-lesson";
-
-            const information = document.createElement("div");
-            information.className = "schedule-information";
-
-            const title = document.createElement("strong");
-            title.textContent = lesson.subject;
+            const lessonCard = document.createElement("div");
+            lessonCard.className = "schedule-lesson-card";
 
             const time = document.createElement("span");
+            time.className = "schedule-lesson-time";
             time.textContent = `${lesson.start} – ${lesson.end}`;
 
+            const subject = document.createElement("strong");
+            subject.className = "schedule-lesson-subject";
+            subject.textContent = lesson.subject;
+
             const room = document.createElement("small");
+            room.className = "schedule-lesson-room";
             room.textContent = lesson.room
-                ? `Sala: ${lesson.room}`
+                ? `Sala ${lesson.room}`
                 : "Sala não indicada";
 
-            information.append(title, time, room);
+            const actions = document.createElement("div");
+            actions.className = "schedule-lesson-actions";
+
+            const editButton = document.createElement("button");
+            editButton.type = "button";
+            editButton.textContent = "Editar";
+            editButton.className = "schedule-edit-button";
+            editButton.addEventListener("click", function() {
+                editingLessonId = lesson.id;
+                scheduleSubject.value = lesson.subject;
+                scheduleDay.value = lesson.day;
+                scheduleStart.value = lesson.start;
+                scheduleEnd.value = lesson.end;
+                scheduleRoom.value = lesson.room || "";
+                addLessonButton.textContent = "Guardar alterações";
+
+                if (cancelEditLessonButton) {
+                    cancelEditLessonButton.hidden = false;
+                }
+
+                document.getElementById("schedule-subject")?.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+                scheduleSubject.focus();
+            });
 
             const deleteButton = document.createElement("button");
+            deleteButton.type = "button";
             deleteButton.textContent = "Apagar";
-            deleteButton.className = "delete-task";
-
-           deleteButton.addEventListener("click", async function() {
-
+            deleteButton.className = "schedule-delete-button";
+            deleteButton.addEventListener("click", async function() {
                 if (!confirm(`Apagar a aula de ${lesson.subject}?`)) return;
 
                 const { error } = await supabaseClient
@@ -2496,17 +2533,21 @@ function updateSchedule() {
                     return;
                 }
 
-                lessons = lessons.filter(item => item.id !== lesson.id);
-
+                lessons = lessons.filter(item => String(item.id) !== String(lesson.id));
+                if (String(editingLessonId) === String(lesson.id)) {
+                    resetLessonForm();
+                }
                 updateSchedule();
                 updateDashboard();
             });
 
-            item.append(information, deleteButton);
-            dayContainer.appendChild(item);
+            actions.append(editButton, deleteButton);
+            lessonCard.append(time, subject, room, actions);
+            lessonList.appendChild(lessonCard);
         });
 
-        scheduleList.appendChild(dayContainer);
+        dayColumn.appendChild(lessonList);
+        scheduleList.appendChild(dayColumn);
     });
 
     updateScheduleInsights();
@@ -3888,10 +3929,13 @@ if (studyState && studyState.running) {
 }
 
 
+
+
 /* =====================================
    ORDO — QUICK ADD
 ===================================== */
 
+// ELEMENTOS
 const quickAddButton = document.getElementById("quick-add-button");
 const quickAddMenu = document.getElementById("quick-add-menu");
 const quickAddOverlay = document.getElementById("quick-add-overlay");
@@ -3901,59 +3945,60 @@ const quickAddForm = document.getElementById("quick-add-form");
 const quickAddTitle = document.getElementById("quick-add-title");
 const quickAddFields = document.getElementById("quick-add-fields");
 
-
 // ABRIR E FECHAR O MENU
-
 function toggleQuickAddMenu() {
+    if (!quickAddMenu || !quickAddButton) return;
 
     const isOpen = !quickAddMenu.hidden;
 
     quickAddMenu.hidden = isOpen;
     quickAddButton.classList.toggle("is-open", !isOpen);
     quickAddButton.setAttribute("aria-expanded", String(!isOpen));
-
 }
 
 function closeQuickAddMenu() {
+    if (!quickAddMenu || !quickAddButton) return;
 
     quickAddMenu.hidden = true;
     quickAddButton.classList.remove("is-open");
     quickAddButton.setAttribute("aria-expanded", "false");
-
 }
 
-quickAddButton.addEventListener("click", toggleQuickAddMenu);
-
+// APENAS UM EVENTO PARA ABRIR O MENU
+quickAddButton?.addEventListener("click", function(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    toggleQuickAddMenu();
+});
 
 // FECHAR A JANELA
-
 function closeQuickAddModal() {
+    if (!quickAddOverlay || !quickAddForm || !quickAddFields) return;
 
     quickAddOverlay.hidden = true;
     quickAddForm.reset();
     quickAddFields.innerHTML = "";
-
 }
 
-quickAddClose.addEventListener("click", closeQuickAddModal);
-quickAddCancel.addEventListener("click", closeQuickAddModal);
+quickAddClose?.addEventListener("click", closeQuickAddModal);
+quickAddCancel?.addEventListener("click", closeQuickAddModal);
 
-quickAddOverlay.addEventListener("click", function(event) {
-
+quickAddOverlay?.addEventListener("click", function(event) {
     if (event.target === quickAddOverlay) {
         closeQuickAddModal();
     }
-
 });
 
+// FECHAR COM ESCAPE
 document.addEventListener("keydown", function(event) {
-
     if (event.key === "Escape") {
         closeQuickAddMenu();
         closeQuickAddModal();
     }
-
 });
+
+
+
 
 
 // DATA DE HOJE
@@ -4125,6 +4170,17 @@ quickAddMenu.querySelectorAll("[data-quick-add]").forEach(button => {
             }
 
             document.getElementById("study-subject")?.focus();
+
+            return;
+        }
+
+        // ABRIR O ORDO AI
+        if (type === "ai") {
+            closeQuickAddMenu();
+
+            if (typeof navigateToSection === "function") {
+                navigateToSection("ordo-ai");
+            }
 
             return;
         }
@@ -4504,7 +4560,8 @@ const addCourseFinalGradeButton = document.getElementById("add-course-final-grad
 const courseFinalGradeList = document.getElementById("course-final-grade-list");
 const courseFinalAverage = document.getElementById("course-final-average");
 const courseFinalDescription = document.getElementById("course-final-description");
-const courseFinalMessage = document.getElementById("course-final-calculation-message");
+const courseFinalMessage = document.getElementById("course-final-message");
+
 
 const courseFinalForm = document.querySelector(".course-final-form");
 
@@ -5014,9 +5071,6 @@ function updateCourseFinalGrades() {
 
             updateCourseGradeFields();
 
-            courseFinalYear.value = String(subject.school_year);
-            courseFinalDuration.value = subject.subject_duration;
-
             const annualGrades = subject.annual_grades || {};
 
             courseGrade10.value = annualGrades["10"] ?? "";
@@ -5134,11 +5188,6 @@ courseFinalDuration.addEventListener("change", function() {
     updateCourseFinalPreview();
 });
 
-courseFinalYear.addEventListener("change", function() {
-    updateCourseGradeFields();
-    updateCourseFinalPreview();
-});
-
 [
     courseGrade10,
     courseGrade11,
@@ -5153,24 +5202,20 @@ courseHasExam.addEventListener("change", function() {
     updateCourseFinalPreview();
 });
 
-courseHasExam.addEventListener("change", function() {
-
-    courseExamContainer.hidden = !courseHasExam.checked;
-
-});
-
-
-// Botão de cancelar edição.
 const cancelCourseFinalEditButton =
     document.getElementById("cancel-course-final-edit");
 
-cancelCourseFinalEditButton.hidden = true;
+if (cancelCourseFinalEditButton) {
 
-cancelCourseFinalEditButton.addEventListener("click", () => {
-    resetCourseFinalForm();
-    updateCourseFinalPreview();
     cancelCourseFinalEditButton.hidden = true;
-});
+
+    cancelCourseFinalEditButton.addEventListener("click", () => {
+        resetCourseFinalForm();
+        updateCourseFinalPreview();
+        cancelCourseFinalEditButton.hidden = true;
+    });
+
+}
 
 
 // =====================================

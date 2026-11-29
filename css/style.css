@@ -284,6 +284,7 @@ button {
 #subject-grade,
 #subject-weight,
 #subject-period,
+#subject-school-year,
 #period-filter,
 #task-filter,
 #task-name,
@@ -336,6 +337,7 @@ button {
 #subject-grade:focus,
 #subject-weight:focus,
 #subject-period:focus,
+#subject-school-year:focus,
 #period-filter:focus,
 #task-filter:focus,
 #task-name:focus,
@@ -1315,4 +1317,43 @@ body:not(.authenticated) .dashboard {
 
 .sidebar-avatar span[hidden] {
     display: none;
+}
+
+
+/* ORDO — autenticação e orientação inicial */
+.auth-help-text {
+    max-width: 360px;
+    margin: 14px auto 0;
+    color: var(--ordo-text-secondary);
+    font-size: 12px;
+    line-height: 1.65;
+    text-align: center;
+}
+
+#auth-message {
+    min-height: 18px;
+}
+
+#subject-school-year {
+    min-width: 135px;
+}
+
+/* =====================================
+   ORDO — QUICK ADD FIX
+===================================== */
+
+/* Garantir que o atributo hidden é respeitado */
+.quick-add-menu[hidden],
+.quick-add-overlay[hidden] {
+    display: none !important;
+}
+
+/* Apresentar o menu quando aberto */
+.quick-add-menu:not([hidden]) {
+    display: block;
+}
+
+/* Apresentar a janela quando aberta */
+.quick-add-overlay:not([hidden]) {
+    display: flex;
 }

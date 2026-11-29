@@ -827,215 +827,6 @@
     position: fixed;
     inset: 0;
     z-index: 10000;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    background: rgba(25, 20, 16, 0.55);
-    backdrop-filter: blur(7px);
-    -webkit-backdrop-filter: blur(7px);
-}
-
-.ordo-onboarding-overlay[hidden] {
-    display: none !important;
-}
-
-/* JANELA PRINCIPAL */
-
-.ordo-onboarding-modal {
-    width: 100%;
-    max-width: 480px;
-    padding: 38px;
-    background: var(--ordo-surface);
-    color: var(--ordo-text);
-    border: 1px solid var(--ordo-border);
-    border-radius: 22px;
-    box-shadow: var(--ordo-shadow-lg);
-    animation: onboardingAppear 0.25s ease;
-}
-
-@keyframes onboardingAppear {
-    from {
-        opacity: 0;
-        transform: translateY(12px) scale(0.98);
-    }
-
-    to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-    }
-}
-
-/* IDENTIFICAÇÃO DA ETAPA */
-
-.ordo-onboarding-label {
-    margin-bottom: 22px;
-    color: var(--ordo-primary);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
-}
-
-/* TÍTULO E DESCRIÇÃO */
-
-.ordo-onboarding-modal h2 {
-    margin: 0 0 14px;
-    color: var(--ordo-text);
-    font-size: 29px;
-    font-weight: 750;
-    line-height: 1.2;
-    letter-spacing: -0.8px;
-}
-
-.ordo-onboarding-modal p {
-    margin: 0;
-    color: var(--ordo-text-secondary);
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-/* PROGRESSO */
-
-.ordo-onboarding-progress {
-    display: flex;
-    gap: 8px;
-    margin-top: 30px;
-}
-
-.ordo-onboarding-progress span {
-    flex: 1;
-    height: 4px;
-    border-radius: 10px;
-    background: var(--ordo-border);
-    transition: background 0.2s ease;
-}
-
-.ordo-onboarding-progress span.active {
-    background: var(--ordo-primary);
-}
-
-/* BOTÕES */
-
-.ordo-onboarding-actions {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    margin-top: 34px;
-}
-
-.ordo-onboarding-actions button,
-.ordo-onboarding-replay-card button {
-    min-height: 42px;
-    padding: 0 17px;
-    border-radius: 10px;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 650;
-    cursor: pointer;
-    transition: 0.2s ease;
-}
-
-.ordo-onboarding-primary,
-.ordo-onboarding-replay-card button {
-    background: var(--ordo-primary);
-    color: white;
-    border: 1px solid var(--ordo-primary);
-}
-
-.ordo-onboarding-primary:hover,
-.ordo-onboarding-replay-card button:hover {
-    background: var(--ordo-primary-hover);
-    border-color: var(--ordo-primary-hover);
-}
-
-.ordo-onboarding-secondary {
-    background: var(--ordo-surface-alt);
-    color: var(--ordo-text);
-    border: 1px solid var(--ordo-border);
-}
-
-.ordo-onboarding-secondary:hover {
-    border-color: var(--ordo-primary);
-}
-
-.ordo-onboarding-skip {
-    padding: 0 5px !important;
-    background: transparent;
-    color: var(--ordo-text-secondary);
-    border: none;
-}
-
-.ordo-onboarding-skip:hover {
-    color: var(--ordo-text);
-}
-
-/* CARTÃO PARA REPETIR O TUTORIAL */
-
-.ordo-onboarding-replay-card {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-    margin-top: 20px;
-    padding: 24px;
-    background: var(--ordo-surface);
-    border: 1px solid var(--ordo-border);
-    border-radius: 16px;
-}
-
-.ordo-onboarding-replay-card h3 {
-    margin: 0;
-    color: var(--ordo-text);
-    font-size: 16px;
-}
-
-.ordo-onboarding-replay-card p {
-    margin: 0;
-    color: var(--ordo-text-secondary);
-    font-size: 13px;
-    line-height: 1.6;
-}
-
-/* RESPONSIVIDADE */
-
-@media (max-width: 600px) {
-    .ordo-onboarding-modal {
-        padding: 26px 22px;
-        border-radius: 18px;
-    }
-
-    .ordo-onboarding-modal h2 {
-        font-size: 25px;
-    }
-
-    .ordo-onboarding-actions {
-        align-items: stretch;
-        flex-direction: column-reverse;
-    }
-
-    .ordo-onboarding-actions > div {
-        justify-content: flex-end;
-    }
-
-    .ordo-onboarding-actions button {
-        min-height: 44px;
-    }
-
-    .ordo-onboarding-skip {
-        align-self: flex-start;
-    }
-}
-
-
-/* =====================================
-   ORDO — SISTEMA DE ONBOARDING
-===================================== */
-
-.ordo-onboarding-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 10000;
 
     display: flex;
     align-items: center;
@@ -2688,5 +2479,163 @@
 
     .course-breakdown-contribution {
         grid-column: 2;
+    }
+}
+
+/* =====================================
+   ORDO — HORÁRIO (LAYOUT ANTERIOR)
+   Mantém o formato simples por dia, com cartões de aula.
+===================================== */
+
+#schedule-list {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+#schedule-list .schedule-day {
+    margin-top: 18px;
+    padding: 0 0 18px;
+    color: var(--ordo-text);
+    border-bottom: 1px solid var(--ordo-border);
+}
+
+#schedule-list .schedule-day:last-child {
+    border-bottom: 0;
+}
+
+#schedule-list .schedule-day h3 {
+    margin: 0 0 13px;
+    color: var(--ordo-primary);
+    font-size: 15px;
+    font-weight: 750;
+    letter-spacing: -0.2px;
+}
+
+#schedule-list .schedule-day.schedule-today h3 {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#schedule-list .schedule-day.schedule-today h3::after {
+    content: "HOJE";
+    padding: 3px 7px;
+    background: var(--ordo-surface-alt);
+    color: var(--ordo-primary);
+    border-radius: 20px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+}
+
+#schedule-list .schedule-empty {
+    margin: 0;
+    color: var(--ordo-text-secondary);
+    font-size: 12px;
+}
+
+#schedule-list .schedule-lesson {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin: 0 0 9px;
+    padding: 14px 16px;
+    background: var(--ordo-surface);
+    color: var(--ordo-text);
+    border: 1px solid var(--ordo-border);
+    border-left: 3px solid var(--ordo-primary);
+    border-radius: 12px;
+    transition: border-color 180ms ease, transform 180ms ease;
+}
+
+#schedule-list .schedule-lesson:hover {
+    border-color: var(--ordo-primary);
+    transform: translateY(-1px);
+}
+
+#schedule-list .schedule-information {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#schedule-list .schedule-information strong {
+    color: var(--ordo-text);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+#schedule-list .schedule-information span {
+    color: var(--ordo-primary);
+    font-size: 12px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+#schedule-list .schedule-information small {
+    color: var(--ordo-text-secondary);
+    font-size: 11px;
+}
+
+#schedule-list .schedule-lesson .delete-task {
+    flex-shrink: 0;
+    padding: 8px 11px;
+    border: 1px solid color-mix(in srgb, var(--ordo-danger) 28%, var(--ordo-border));
+    border-radius: 9px;
+    font-size: 11px;
+}
+
+@media (max-width: 600px) {
+    #schedule-list .schedule-lesson {
+        align-items: flex-start;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    #schedule-list .schedule-lesson .delete-task {
+        padding: 7px 9px;
+    }
+}
+
+/* =====================================
+   ORDO — NAVEGAÇÃO MOBILE COM 7 SECÇÕES
+===================================== */
+
+@media (max-width: 768px) {
+    .mobile-navigation {
+        justify-content: space-between;
+        gap: 2px;
+        padding: 8px 5px calc(8px + env(safe-area-inset-bottom));
+        min-height: 72px;
+        overflow-x: auto;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+    }
+
+    .mobile-navigation::-webkit-scrollbar {
+        display: none;
+    }
+
+    .mobile-navigation .ordo-nav-link,
+    .mobile-navigation .sidebar-profile-link {
+        flex: 1 0 0;
+        min-width: 0;
+        padding: 3px 1px;
+        gap: 4px;
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+    .mobile-navigation a svg {
+        width: 19px;
+        height: 19px;
+    }
+
+    .mobile-navigation a small {
+        font-size: 9px;
+        letter-spacing: -0.15px;
     }
 }

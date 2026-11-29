@@ -589,3 +589,90 @@
     font-size: 13px;
     color: var(--ordo-text-secondary);
 }
+
+
+/* =====================================
+   ORDO — TUTORIAL DE BOAS-VINDAS
+===================================== */
+.ordo-onboarding-overlay[hidden] { display: none !important; }
+.ordo-onboarding-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    display: grid;
+    place-items: center;
+    padding: 22px;
+    background: rgba(24, 20, 17, .62);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+    animation: ordo-overlay-in .22s ease both;
+}
+.ordo-onboarding-modal {
+    width: min(100%, 560px);
+    padding: clamp(26px, 5vw, 42px);
+    color: var(--ordo-text);
+    background: var(--ordo-surface);
+    border: 1px solid var(--ordo-border);
+    border-radius: 24px;
+    box-shadow: 0 28px 90px rgba(0,0,0,.24);
+    animation: ordo-modal-in .28s ease both;
+}
+.ordo-onboarding-label {
+    margin-bottom: 14px;
+    color: var(--ordo-primary);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+.ordo-onboarding-modal h2 {
+    margin: 0 0 12px;
+    color: var(--ordo-text);
+    font-size: clamp(25px, 4vw, 34px);
+    line-height: 1.15;
+    letter-spacing: -1px;
+}
+.ordo-onboarding-modal > p {
+    margin: 0;
+    color: var(--ordo-text-secondary);
+    font-size: 14px;
+    line-height: 1.8;
+}
+.ordo-onboarding-progress { display: flex; gap: 7px; margin: 28px 0 26px; }
+.ordo-onboarding-progress span { height: 5px; flex: 1; border-radius: 20px; background: var(--ordo-border); transition: background .2s ease; }
+.ordo-onboarding-progress span.active { background: var(--ordo-primary); }
+.ordo-onboarding-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 30px; }
+.ordo-onboarding-actions button, .ordo-onboarding-replay {
+    min-height: 42px; padding: 10px 17px; border-radius: 11px; border: 1px solid var(--ordo-border);
+    font: 700 13px var(--ordo-font); cursor: pointer; transition: .18s ease;
+}
+.ordo-onboarding-primary { color: #fff; background: var(--ordo-primary); border-color: var(--ordo-primary) !important; }
+.ordo-onboarding-primary:hover { background: var(--ordo-primary-hover); }
+.ordo-onboarding-secondary { color: var(--ordo-text); background: var(--ordo-surface-alt); }
+.ordo-onboarding-skip { color: var(--ordo-text-secondary); background: transparent; border-color: transparent !important; }
+.ordo-onboarding-actions button:hover, .ordo-onboarding-replay:hover { transform: translateY(-1px); }
+
+/* =====================================
+   ORDO — PAINEL DE APARÊNCIA
+===================================== */
+.appearance-card { gap: 22px; }
+.appearance-heading h3 { margin: 0 0 6px; color: var(--ordo-text); font-size: 18px; }
+.appearance-heading p, .appearance-onboarding-row p { margin: 0; color: var(--ordo-text-secondary); font-size: 13px; line-height: 1.6; }
+.appearance-group > label { font-size: 13px; }
+.appearance-theme-option, .appearance-palette { min-height: 48px; transition: border-color .18s ease, background .18s ease, transform .18s ease; }
+.appearance-theme-option:hover, .appearance-palette:hover { transform: translateY(-1px); border-color: var(--ordo-border-strong); }
+.appearance-theme-option.active, .appearance-palette.active { border: 2px solid var(--ordo-primary); background: var(--ordo-surface-alt); }
+.appearance-palette > span { flex: 0 0 22px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.08); }
+.appearance-onboarding-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding-top: 18px; border-top: 1px solid var(--ordo-border); }
+.appearance-onboarding-row strong { display: block; margin-bottom: 4px; color: var(--ordo-text); font-size: 13px; }
+.ordo-onboarding-replay { flex: 0 0 auto; color: var(--ordo-primary); background: var(--ordo-surface-alt); border-color: var(--ordo-border); }
+.appearance-message { min-height: 18px; }
+@keyframes ordo-overlay-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes ordo-modal-in { from { opacity: 0; transform: translateY(12px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 560px) {
+    .ordo-onboarding-overlay { padding: 14px; }
+    .ordo-onboarding-modal { padding: 25px 21px; border-radius: 19px; }
+    .ordo-onboarding-actions { align-items: stretch; }
+    .ordo-onboarding-actions > div { display: flex; }
+    .ordo-onboarding-actions button { padding-inline: 12px; }
+    .appearance-onboarding-row { align-items: flex-start; flex-direction: column; }
+}
