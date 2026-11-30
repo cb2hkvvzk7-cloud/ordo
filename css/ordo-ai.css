@@ -402,3 +402,570 @@
         transition: none;
     }
 }
+
+
+/* =========================================
+   ORDO AI 1.3 — DISPONIBILIDADE DE ESTUDO
+========================================= */
+
+.ordo-ai-availability {
+    padding: clamp(20px, 3vw, 30px);
+    border: 1px solid var(--border-color, rgba(255,255,255,.08));
+    border-radius: 20px;
+    background: var(--ai-panel);
+}
+
+.ordo-ai-availability > .ordo-ai-section-heading {
+    margin-bottom: 24px;
+}
+
+/* Lista dos dias */
+
+.ordo-ai-availability-days {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.ordo-ai-availability-day {
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid var(--border-color, rgba(255,255,255,.08));
+    border-radius: 14px;
+    background: rgba(255,255,255,.025);
+    transition: border-color .2s ease, background .2s ease;
+}
+
+.ordo-ai-availability-day:focus-within {
+    border-color: rgba(217,154,104,.35);
+}
+
+.ordo-ai-availability-day > label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.ordo-ai-availability-day > label strong {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.ordo-ai-availability-day input[type="checkbox"] {
+    width: 17px;
+    height: 17px;
+    flex: 0 0 17px;
+    accent-color: var(--ai-accent);
+    cursor: pointer;
+}
+
+/* Intervalos horários */
+
+.availability-periods {
+    display: grid;
+    gap: 9px;
+}
+
+.availability-period {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+}
+
+.availability-period span {
+    color: var(--ai-muted);
+    font-size: 10px;
+}
+
+.availability-period input[type="time"] {
+    width: 100%;
+    min-width: 0;
+    padding: 9px 7px;
+    border: 1px solid var(--border-color, rgba(255,255,255,.1));
+    border-radius: 9px;
+    background: rgba(0,0,0,.13);
+    color: var(--ai-ink);
+    font: inherit;
+    font-size: 11px;
+    color-scheme: dark;
+}
+
+.availability-period input:focus,
+.ordo-ai-availability-preferences select:focus {
+    outline: 2px solid rgba(217,154,104,.4);
+    outline-offset: 2px;
+}
+
+/* Botão para adicionar intervalos */
+
+.availability-add-period {
+    margin-top: 12px;
+    padding: 7px 10px;
+    border: 1px solid rgba(217,154,104,.18);
+    border-radius: 8px;
+    background: rgba(217,154,104,.06);
+    color: var(--ai-accent);
+    font: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s ease;
+}
+
+.availability-add-period:hover {
+    background: rgba(217,154,104,.13);
+}
+
+/* Preferências */
+
+.ordo-ai-availability-preferences {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+    margin-top: 24px;
+    padding-top: 22px;
+    border-top: 1px solid var(--border-color, rgba(255,255,255,.08));
+}
+
+.ordo-ai-availability-preferences label {
+    align-self: end;
+    color: var(--ai-muted);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.ordo-ai-availability-preferences select {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    border: 1px solid var(--border-color, rgba(255,255,255,.1));
+    border-radius: 10px;
+    background: var(--card-bg, #171c19);
+    color: var(--ai-ink);
+    font: inherit;
+    font-size: 12px;
+}
+
+/* Guardar disponibilidade */
+
+.ordo-ai-availability-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+#save-study-availability {
+    padding: 12px 18px;
+    border: 1px solid rgba(217,154,104,.3);
+    border-radius: 10px;
+    background: rgba(217,154,104,.13);
+    color: #e0b58f;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease;
+}
+
+#save-study-availability:hover {
+    background: rgba(217,154,104,.22);
+    transform: translateY(-1px);
+}
+
+#study-availability-message {
+    margin: 0;
+    color: var(--ai-muted);
+    font-size: 11px;
+}
+
+/* Responsividade */
+
+@media (max-width: 760px) {
+    .ordo-ai-availability {
+        padding: 18px;
+    }
+
+    .ordo-ai-availability-days {
+        grid-template-columns: 1fr;
+    }
+
+    .ordo-ai-availability-day {
+        padding: 14px;
+    }
+
+    .ordo-ai-availability-preferences {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .ordo-ai-availability-preferences select {
+        margin-bottom: 8px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ordo-ai-availability-day,
+    .availability-add-period,
+    #save-study-availability {
+        transition: none;
+    }
+}
+
+.ordo-ai-plan-field select {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 9px;
+    border: 1px solid var(--border-color, rgba(255,255,255,.1));
+    border-radius: 9px;
+    background: var(--card-bg, #171c19);
+    color: var(--ai-ink, #f1f5f2);
+    font: inherit;
+    font-size: 12px;
+    color-scheme: dark;
+}
+
+.ordo-ai-plan-field input:focus,
+.ordo-ai-plan-field select:focus {
+    outline: 2px solid rgba(217,154,104,.4);
+    outline-offset: 2px;
+}
+
+.ordo-ai-plan-remove,
+.ordo-ai-plan-save,
+.ordo-ai-plan-regenerate {
+    width: fit-content;
+    padding: 10px 14px;
+    border: 1px solid rgba(217,154,104,.25);
+    border-radius: 9px;
+    background: rgba(217,154,104,.09);
+    color: var(--ai-accent, #e0b58f);
+    font: inherit;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.ordo-ai-plan-remove:hover,
+.ordo-ai-plan-regenerate:hover {
+    background: rgba(217,154,104,.16);
+}
+
+.ordo-ai-plan-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.ordo-ai-plan-save {
+    background: rgba(217,154,104,.2);
+}
+
+.ordo-ai-plan-save:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+@media (max-width: 760px) {
+    .ordo-ai-plan-fields {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .ordo-ai-plan-fields {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* =========================================
+   ORDO AI 1.3 — BOTÕES DO PLANO DE ESTUDO
+========================================= */
+
+.ordo-ai-plan-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.ordo-ai-plan-save,
+.ordo-ai-plan-regenerate,
+.ordo-ai-plan-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 11px 17px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+/* Ação principal */
+.ordo-ai-plan-save {
+    background: #B9784D;
+    color: #17120F;
+    border: 1px solid #B9784D;
+    box-shadow: 0 4px 14px rgba(185,120,77,.16);
+}
+
+.ordo-ai-plan-save:hover:not(:disabled) {
+    background: #CC8B5F;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(185,120,77,.23);
+}
+
+/* Ação secundária */
+.ordo-ai-plan-regenerate {
+    background: rgba(217,154,104,.07);
+    color: #D9A078;
+    border: 1px solid rgba(217,154,104,.3);
+}
+
+.ordo-ai-plan-regenerate:hover {
+    background: rgba(217,154,104,.15);
+    border-color: #B9784D;
+    transform: translateY(-2px);
+}
+
+/* Remover sessão */
+.ordo-ai-plan-remove {
+    background: rgba(190,85,78,.09);
+    color: #E69B91;
+    border: 1px solid rgba(190,85,78,.25);
+}
+
+.ordo-ai-plan-remove:hover {
+    background: rgba(190,85,78,.18);
+    border-color: rgba(190,85,78,.5);
+}
+
+/* Estado de gravação */
+.ordo-ai-plan-save:disabled {
+    opacity: .65;
+    cursor: wait;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Foco por teclado */
+.ordo-ai-plan-save:focus-visible,
+.ordo-ai-plan-regenerate:focus-visible,
+.ordo-ai-plan-remove:focus-visible {
+    outline: 2px solid #D9A078;
+    outline-offset: 3px;
+}
+
+/* Telemóveis */
+@media (max-width: 520px) {
+    .ordo-ai-plan-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ordo-ai-plan-actions button {
+        width: 100%;
+    }
+
+    .ordo-ai-plan-remove {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ordo-ai-plan-save,
+    .ordo-ai-plan-regenerate,
+    .ordo-ai-plan-remove {
+        transition: none;
+    }
+}
+
+
+/* =========================================
+   ORDO AI 1.3 — BOTÕES DO PLANO DE ESTUDO
+========================================= */
+
+.ordo-ai-plan-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.ordo-ai-plan-save,
+.ordo-ai-plan-regenerate,
+.ordo-ai-plan-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 43px;
+    padding: 11px 17px;
+    border-radius: 10px;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: all .2s ease;
+}
+
+/* Ação principal */
+.ordo-ai-plan-save {
+    background: #B9784D;
+    color: #17120F;
+    border: 1px solid #B9784D;
+    box-shadow: 0 4px 14px rgba(185,120,77,.16);
+}
+
+.ordo-ai-plan-save:hover:not(:disabled) {
+    background: #CC8B5F;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(185,120,77,.23);
+}
+
+/* Ação secundária */
+.ordo-ai-plan-regenerate {
+    background: rgba(217,154,104,.07);
+    color: #D9A078;
+    border: 1px solid rgba(217,154,104,.3);
+}
+
+.ordo-ai-plan-regenerate:hover {
+    background: rgba(217,154,104,.15);
+    border-color: #B9784D;
+    transform: translateY(-2px);
+}
+
+/* Remover sessão */
+.ordo-ai-plan-remove {
+    background: rgba(190,85,78,.09);
+    color: #E69B91;
+    border: 1px solid rgba(190,85,78,.25);
+}
+
+.ordo-ai-plan-remove:hover {
+    background: rgba(190,85,78,.18);
+    border-color: rgba(190,85,78,.5);
+}
+
+/* Estado de gravação */
+.ordo-ai-plan-save:disabled {
+    opacity: .65;
+    cursor: wait;
+    transform: none;
+    box-shadow: none;
+}
+
+/* Foco por teclado */
+.ordo-ai-plan-save:focus-visible,
+.ordo-ai-plan-regenerate:focus-visible,
+.ordo-ai-plan-remove:focus-visible {
+    outline: 2px solid #D9A078;
+    outline-offset: 3px;
+}
+
+/* Telemóveis */
+@media (max-width: 520px) {
+    .ordo-ai-plan-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ordo-ai-plan-actions button {
+        width: 100%;
+    }
+
+    .ordo-ai-plan-remove {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ordo-ai-plan-save,
+    .ordo-ai-plan-regenerate,
+    .ordo-ai-plan-remove {
+        transition: none;
+    }
+}
+
+
+/* =========================================
+   ORDO AI — CAMPOS DO PLANO DE ESTUDO
+========================================= */
+
+/* Organização dos campos */
+.ordo-ai-plan-fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ordo-ai-plan-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 0;
+    color: #665548 !important;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+/* Inputs e seletores */
+.ordo-ai-plan-field input,
+.ordo-ai-plan-field select {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 43px;
+    padding: 10px 12px;
+    background: #f8f2e9 !important;
+    color: #30271f !important;
+    border: 1px solid #d8c2ad !important;
+    border-radius: 9px;
+    font-family: inherit;
+    font-size: 13px;
+    color-scheme: light;
+    outline: none;
+    transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+/* Destaque ao selecionar */
+.ordo-ai-plan-field input:focus,
+.ordo-ai-plan-field select:focus {
+    border-color: #b9784d !important;
+    box-shadow: 0 0 0 3px rgba(185, 120, 77, .13);
+}
+
+/* Opções dos seletores */
+.ordo-ai-plan-field select option {
+    background: #f8f2e9;
+    color: #30271f;
+}
+
+/* Cartões das sessões */
+.ordo-ai-plan-session {
+    padding: 18px;
+    border: 1px solid rgba(185, 120, 77, .16);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .16);
+}
+
+/* Ecrãs pequenos */
+@media (max-width: 520px) {
+    .ordo-ai-plan-fields {
+        grid-template-columns: 1fr;
+    }
+}
