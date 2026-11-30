@@ -969,3 +969,61 @@
         grid-template-columns: 1fr;
     }
 }
+
+
+/* =========================================
+   ORDO AI 1.4 — REORGANIZAÇÃO DO PLANO
+========================================= */
+.ordo-ai-action-card[data-ordo-ai-action="reorganize"] .ordo-ai-action-icon {
+    color: #a9c8a4;
+    background: rgba(169, 200, 164, .11);
+}
+.ordo-ai-action-card[data-ordo-ai-action="reorganize"]:hover {
+    border-color: rgba(169, 200, 164, .38);
+}
+.ordo-ai-plan-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 16px;
+}
+.ordo-ai-plan-save,
+.ordo-ai-plan-regenerate {
+    min-height: 40px;
+    padding: 10px 15px;
+    border-radius: 9px;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: background .2s ease, transform .2s ease, border-color .2s ease;
+}
+.ordo-ai-plan-save {
+    border: 1px solid #b9784d;
+    background: #b9784d;
+    color: #17120f;
+}
+.ordo-ai-plan-save:hover:not(:disabled) {
+    background: #cf9165;
+    transform: translateY(-1px);
+}
+.ordo-ai-plan-regenerate {
+    border: 1px solid rgba(217,154,104,.35);
+    background: rgba(217,154,104,.08);
+    color: var(--ai-accent, #d99a68);
+}
+.ordo-ai-plan-regenerate:hover {
+    background: rgba(217,154,104,.16);
+}
+.ordo-ai-plan-save:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+@media (max-width: 520px) {
+    .ordo-ai-plan-actions {
+        flex-direction: column;
+    }
+    .ordo-ai-plan-actions button {
+        width: 100%;
+    }
+}

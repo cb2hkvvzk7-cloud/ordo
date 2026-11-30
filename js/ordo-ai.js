@@ -1580,6 +1580,309 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
+
+    // =====================================
+    // 7. REORGANIZAÇÃO DE SESSÕES — V1.4
+    // =====================================
+
+    let proposedReorganization = [];
+    let isSavingReorganization = false;
+
+    function getIntervalsForDate(dateKey, data) {
+        const date = parseDate(dateKey);
+        if (!date) return [];
+
+        const dayLabels = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
+        const dayName = dayLabels[date.getDay()];
+        const normalize = value => String(value || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLowerCase()
+            .replace(/[-\s]?feira$/, "")
+            .trim();
+
+        const lessonsForDay = data.lessons.filter(
+            lesson => normalize(lesson.day) === normalize(dayName)
+        );
+        return getLessonIntervalsForDate(lessonsForDay);
+    }
+
+    function addOccupiedInterval(map, dateKey, start, end) {
+        if (!map.has(dateKey)) map.set(dateKey, []);
+        map.get(dateKey).push({ start, end });
+        map.get(dateKey).sort((a, b) => a.start - b.start);
+    }
+
+    async function generateReorganizationProposal() {
+        showResults(
+            "A analisar sessões por reorganizar",
+            "O ORDO está a procurar novos horários sem alterar os teus registos."
+        );
+        const loading = addSection("A verificar o plano guardado");
+        loading.appendChild(createElement("p", "ordo-ai-empty", "A consultar sessões pendentes, disponibilidade, aulas e compromissos..."));
+
+        try {
+            const { data: plans, error } = await supabaseClient
+                .from("study_plans")
+                .select("id, subject, session_date, start_time, duration_minutes, status, notes")
+                .eq("status", "planned")
+                .order("session_date", { ascending: true })
+                .order("start_time", { ascending: true });
+
+            if (error) throw error;
+
+            const todayKey = localDateKey(today());
+            const overdue = (plans || []).filter(
+                session => session.session_date < todayKey
+            );
+
+            if (!overdue.length) {
+                showResults(
+                    "O teu plano está atualizado",
+                    "Não encontrei sessões planeadas com datas anteriores a hoje. As sessões de hoje e futuras foram preservadas."
+                );
+                return;
+            }
+
+            const { data: availability, error: availabilityError } = await supabaseClient
+                .from("study_availability")
+                .select("id, day_of_week, start_time, end_time")
+                .order("day_of_week", { ascending: true })
+                .order("start_time", { ascending: true });
+
+            if (availabilityError) throw availabilityError;
+            savedAvailabilityRecords = availability || [];
+
+            if (!savedAvailabilityRecords.length) {
+                showResults("Falta definir disponibilidade", "Para reorganizar as sessões, primeiro guarda os teus períodos disponíveis na secção 'A minha disponibilidade'.");
+                return;
+            }
+
+            const studentData = getStudentData();
+            const eventDates = new Set(
+                studentData.events.map(event => event.date).filter(Boolean)
+            );
+            const occupiedByDate = new Map();
+
+            // Reservar as aulas e as sessões futuras já existentes.
+            for (let offset = 1; offset <= 21; offset++) {
+                const date = addDays(today(), offset);
+                const dateKey = localDateKey(date);
+                getIntervalsForDate(dateKey, studentData).forEach(interval => {
+                    addOccupiedInterval(occupiedByDate, dateKey, interval.start, interval.end);
+                });
+            }
+
+            (plans || []).filter(session => session.session_date >= todayKey).forEach(session => {
+                const start = timeToMinutes(String(session.start_time).slice(0, 5));
+                const duration = Number(session.duration_minutes);
+                if (start !== null && Number.isFinite(duration) && duration > 0) {
+                    addOccupiedInterval(
+                        occupiedByDate,
+                        session.session_date,
+                        start,
+                        start + duration
+                    );
+                }
+            });
+
+            proposedReorganization = [];
+            const orderedOverdue = [...overdue].sort(
+                (a, b) => a.session_date.localeCompare(b.session_date) ||
+                    String(a.start_time).localeCompare(String(b.start_time))
+            );
+
+            for (const session of orderedOverdue) {
+                const duration = Number(session.duration_minutes);
+                const originalStart = timeToMinutes(String(session.start_time).slice(0, 5));
+
+                if (!Number.isFinite(duration) || duration < 5 || duration > 240 || originalStart === null) {
+                    continue;
+                }
+
+                let destination = null;
+
+                for (let offset = 1; offset <= 21 && !destination; offset++) {
+                    const date = addDays(today(), offset);
+                    const dateKey = localDateKey(date);
+
+                    // Os eventos não têm hora definida; o dia inteiro fica reservado.
+                    if (eventDates.has(dateKey)) continue;
+
+                    const dayAvailability = savedAvailabilityRecords
+                        .filter(record => Number(record.day_of_week) === date.getDay())
+                        .map(record => ({
+                            start: timeToMinutes(String(record.start_time).slice(0, 5)),
+                            end: timeToMinutes(String(record.end_time).slice(0, 5))
+                        }))
+                        .filter(slot => slot.start !== null && slot.end !== null && slot.end > slot.start)
+                        .sort((a, b) => a.start - b.start);
+
+                    for (const slot of dayAvailability) {
+                        const busy = occupiedByDate.get(dateKey) || [];
+                        const freeSlots = subtractBusyIntervals(slot.start, slot.end, busy);
+                        const fittingSlot = freeSlots.find(
+                            free => free.end - free.start >= duration
+                        );
+
+                        if (fittingSlot) {
+                            destination = {
+                                session_date: dateKey,
+                                start_time: minutesToTime(fittingSlot.start)
+                            };
+                            addOccupiedInterval(
+                                occupiedByDate,
+                                dateKey,
+                                fittingSlot.start,
+                                fittingSlot.start + duration
+                            );
+                            break;
+                        }
+                    }
+                }
+
+                if (destination) {
+                    proposedReorganization.push({
+                        id: session.id,
+                        subject: session.subject,
+                        oldDate: session.session_date,
+                        oldTime: String(session.start_time).slice(0, 5),
+                        duration_minutes: duration,
+                        newDate: destination.session_date,
+                        newTime: destination.start_time
+                    });
+                }
+            }
+
+            showResults(
+                "Proposta de reorganização",
+                "Revê as alterações antes de as confirmar. Nenhuma sessão foi modificada ainda."
+            );
+
+            const summary = addSection("Resultado da análise");
+            addItem(
+                summary,
+                `${overdue.length} sessão(ões) em atraso`,
+                `${proposedReorganization.length} encontraram um novo horário nos próximos 21 dias.`,
+                "Análise"
+            );
+
+            if (!proposedReorganization.length) {
+                addItem(
+                    summary,
+                    "Não foi encontrado um horário compatível",
+                    "Experimenta alargar a tua disponibilidade ou rever os horários das aulas e compromissos.",
+                    "Sem proposta"
+                );
+                return;
+            }
+
+            const listSection = addSection("Novos horários sugeridos");
+            proposedReorganization.forEach(item => {
+                addItem(
+                    listSection,
+                    item.subject || "Estudo geral",
+                    `${formatDate(item.oldDate)} às ${item.oldTime} → ${formatDate(item.newDate)} às ${item.newTime} · ${item.duration_minutes} min`,
+                    "Reagendada"
+                );
+            });
+
+            if (proposedReorganization.length < overdue.length) {
+                addItem(
+                    listSection,
+                    `${overdue.length - proposedReorganization.length} sessão(ões) sem novo horário`,
+                    "Estas sessões não serão alteradas. Podes tentar novamente depois de atualizar a disponibilidade.",
+                    "Por resolver"
+                );
+            }
+
+            const actions = createElement("div", "ordo-ai-plan-actions");
+            const confirmButton = createElement("button", "ordo-ai-plan-save", "Confirmar reorganização");
+            confirmButton.type = "button";
+            confirmButton.addEventListener("click", saveReorganization);
+            const cancelButton = createElement("button", "ordo-ai-plan-regenerate", "Cancelar");
+            cancelButton.type = "button";
+            cancelButton.addEventListener("click", () => {
+                proposedReorganization = [];
+                showResults("Reorganização cancelada", "O teu plano guardado não foi alterado.");
+            });
+            actions.append(confirmButton, cancelButton);
+            resultsContent.appendChild(actions);
+        } catch (error) {
+            console.error("ORDO AI 1.4: erro ao preparar reorganização:", error);
+            showResults(
+                "Não foi possível reorganizar o plano",
+                error.message || "Verifica a ligação ao Supabase e tenta novamente."
+            );
+        }
+    }
+
+    async function saveReorganization(event) {
+        if (isSavingReorganization || !proposedReorganization.length) return;
+
+        const button = event.currentTarget;
+        isSavingReorganization = true;
+        button.disabled = true;
+        button.textContent = "A atualizar...";
+
+        const updated = [];
+
+        try {
+            for (const item of proposedReorganization) {
+                const { data, error } = await supabaseClient
+                    .from("study_plans")
+                    .update({
+                        session_date: item.newDate,
+                        start_time: item.newTime
+                    })
+                    .eq("id", item.id)
+                    .eq("status", "planned")
+                    .select("id")
+                    .maybeSingle();
+
+                if (error) throw error;
+                if (!data) {
+                    throw new Error("Uma sessão já não está pendente ou não pode ser atualizada. Atualiza a análise antes de tentar novamente.");
+                }
+
+                updated.push(item);
+            }
+
+            proposedReorganization = [];
+            showResults(
+                "Plano reorganizado",
+                `${updated.length} sessão(ões) foram atualizadas. As restantes sessões do teu plano foram preservadas.`
+            );
+            const section = addSection("Alterações guardadas");
+            addItem(section, `${updated.length} sessão(ões) reagendadas`, "Podes consultar os novos horários no teu plano de estudo.", "Concluído");
+        } catch (error) {
+            console.error("ORDO AI 1.4: erro ao guardar reorganização:", error);
+
+            // Tentar repor os horários originais se uma atualização parcial falhar.
+            for (const item of updated.reverse()) {
+                const { error: rollbackError } = await supabaseClient
+                    .from("study_plans")
+                    .update({
+                        session_date: item.oldDate,
+                        start_time: item.oldTime
+                    })
+                    .eq("id", item.id)
+                    .eq("status", "planned");
+                if (rollbackError) {
+                    console.error("ORDO AI 1.4: não foi possível reverter uma alteração:", rollbackError);
+                }
+            }
+
+            showResults(
+                "Não foi possível guardar a reorganização",
+                `${error.message || "Ocorreu um erro ao atualizar o plano."} O ORDO tentou repor as alterações parciais. Confirma o plano antes de repetir.`
+            );
+        } finally {
+            isSavingReorganization = false;
+        }
+    }
+
+
     // =====================================
     // LIGAR CARTÕES ÀS FUNCIONALIDADES
     // =====================================
@@ -1604,6 +1907,10 @@ document.addEventListener("DOMContentLoaded", () => {
 
             case "study":
                 analyzeStudy();
+                break;
+
+            case "reorganize":
+                generateReorganizationProposal();
                 break;
 
             default:

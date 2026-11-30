@@ -176,7 +176,7 @@ addGradeButton.addEventListener("click", async function() {
             period: period,
             school_year: schoolYear
         })
-        .select("id, name, grade, weight, period")
+        .select("id, name, grade, weight, period, school_year")
         .single();
 
     if (error) {
@@ -3677,7 +3677,7 @@ importBackupFile.addEventListener("change", async function () {
             lessonsResult,
             sessionsResult
         ] = await Promise.all([
-            supabaseClient.from("grades").select("id, name, grade, weight, period"),
+            supabaseClient.from("grades").select("id, name, grade, weight, period, school_year"),
             supabaseClient.from("events").select("id, name, date, type"),
             supabaseClient.from("tasks").select("id, name, date, priority, completed"),
             supabaseClient.from("goals").select("id, name, category, date, completed"),
@@ -3796,7 +3796,7 @@ async function loadGradesFromSupabase() {
 
     const { data: cloudGrades, error } = await supabaseClient
         .from("grades")
-        .select("id, name, grade, weight, period")
+        .select("id, name, grade, weight, period, school_year")
         .order("id", { ascending: true });
 
     if (error) throw error;
@@ -3808,18 +3808,19 @@ async function loadGradesFromSupabase() {
         );
 
         if (importLocal) {
-            const localGrades = grades.map(({ name, grade, weight, period }) => ({
+            const localGrades = grades.map(({ name, grade, weight, period, school_year }) => ({
                 name,
                 grade,
                 weight,
-                period
+                period,
+                school_year: school_year ?? null
             }));
 
             const { data: importedGrades, error: importError } =
                 await supabaseClient
                     .from("grades")
                     .insert(localGrades)
-                    .select("id, name, grade, weight, period");
+                    .select("id, name, grade, weight, period, school_year");
 
             if (importError) throw importError;
 
