@@ -1,7 +1,7 @@
 
 // CONFIGURAÇÃO DO SUPABASE
-const SUPABASE_URL = "https://byipocvmuoussrviuosg.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_qz68107MZGTtTtP6J6Z6AA_poiFLdv-";
+const SUPABASE_URL = "https://orkhgboxjwjtyxnisgjk.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_iuPYIoyOp3sBQ5DKdJVi3Q_KeZIAHHF";
 
 // CRIAR LIGAÇÃO À BASE DE DADOS
 const supabaseClient = window.supabase.createClient(
@@ -19,12 +19,28 @@ async function testDatabaseConnection() {
         .limit(1);
 
     if (error) {
-        console.error("Erro na ligação à base de dados:", error.message);
+        console.error("Erro na ligação à base de dados:", error);
         return;
     }
 
     console.log("Base de dados ORDO acessível!", data);
 }
 
-testDatabaseConnection();
+// TESTAR TABELA DE DISPONIBILIDADE
+async function testStudyAvailability() {
+    const { data, error } = await supabaseClient
+        .from("study_availability")
+        .select("id, day_of_week, start_time, end_time")
+        .limit(1);
 
+    if (error) {
+        console.error("ERRO STUDY AVAILABILITY:", error);
+        return;
+    }
+
+    console.log("Tabela study_availability acessível!", data);
+}
+
+// EXECUTAR TESTES
+testDatabaseConnection();
+testStudyAvailability();

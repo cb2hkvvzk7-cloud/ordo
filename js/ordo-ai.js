@@ -854,6 +854,732 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
+
+    // =====================================
+    // 5. DISPONIBILIDADE DE ESTUDO
+    // =====================================
+
+    const availabilityDays = document.querySelectorAll(
+        ".ordo-ai-availability-day"
+    );
+
+    const saveAvailabilityButton = document.getElementById(
+        "save-study-availability"
+    );
+
+    const availabilityMessage = document.getElementById(
+        "study-availability-message"
+    );
+
+    let savedAvailabilityRecords = [];
+
+    function setAvailabilityMessage(message, isError = false) {
+        if (!availabilityMessage) return;
+
+        availabilityMessage.textContent = message;
+        availabilityMessage.style.color = isError
+            ? "#e58b82"
+            : "var(--ai-muted)";
+    }
+
+    function createAvailabilityPeriod(start = "", end = "", id = "") {
+        const period = document.createElement("div");
+        period.className = "availability-period";
+        period.dataset.recordId = id;
+
+        const startInput = document.createElement("input");
+        startInput.type = "time";
+        startInput.className = "availability-start";
+        startInput.value = start;
+        startInput.setAttribute("aria-label", "Hora de início");
+
+        const separator = document.createElement("span");
+        separator.textContent = "até";
+
+        const endInput = document.createElement("input");
+        endInput.type = "time";
+        endInput.className = "availability-end";
+        endInput.value = end;
+        endInput.setAttribute("aria-label", "Hora de fim");
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "availability-remove-period";
+        removeButton.textContent = "×";
+        removeButton.setAttribute("aria-label", "Remover período");
+
+        removeButton.addEventListener("click", () => {
+            period.remove();
+        });
+
+        period.append(
+            startInput,
+            separator,
+            endInput,
+            removeButton
+        );
+
+        return period;
+    }
+
+    function updateAvailabilityDayState(dayElement) {
+        const enabled = dayElement.querySelector(
+            ".availability-enabled"
+        ).checked;
+
+        dayElement.querySelectorAll(
+            ".availability-start, .availability-end"
+        ).forEach(input => {
+            input.disabled = !enabled;
+        });
+
+        dayElement.querySelector(
+            ".availability-add-period"
+        ).disabled = !enabled;
+
+        dayElement.style.opacity = enabled ? "1" : "0.65";
+    }
+
+    function initializeAvailabilityControls() {
+        availabilityDays.forEach(dayElement => {
+            const checkbox = dayElement.querySelector(
+                ".availability-enabled"
+            );
+
+            const periodsContainer = dayElement.querySelector(
+                ".availability-periods"
+            );
+
+            const addButton = dayElement.querySelector(
+                ".availability-add-period"
+            );
+
+            // Preparar o período inicial
+            const initialPeriod = periodsContainer.querySelector(
+                ".availability-period"
+            );
+
+            if (initialPeriod && !initialPeriod.dataset.initialized) {
+                const start = initialPeriod.querySelector(
+                    ".availability-start"
+                );
+
+                const end = initialPeriod.querySelector(
+                    ".availability-end"
+                );
+
+                const replacement = createAvailabilityPeriod(
+                    start.value,
+                    end.value
+                );
+
+                initialPeriod.replaceWith(replacement);
+            }
+
+            checkbox.addEventListener("change", () => {
+                updateAvailabilityDayState(dayElement);
+            });
+
+            addButton.addEventListener("click", () => {
+                periodsContainer.appendChild(
+                    createAvailabilityPeriod()
+                );
+            });
+
+            updateAvailabilityDayState(dayElement);
+        });
+    }
+
+    async function loadStudyAvailability() {
+        try {
+            const { data, error } = await supabaseClient
+                .from("study_availability")
+                .select("id, day_of_week, start_time, end_time")
+                .order("day_of_week", { ascending: true })
+                .order("start_time", { ascending: true });
+
+            if (error) throw error;
+
+            savedAvailabilityRecords = data || [];
+
+            availabilityDays.forEach(dayElement => {
+                const dayNumber = Number(
+                    dayElement.dataset.availabilityDay
+                );
+
+                const checkbox = dayElement.querySelector(
+                    ".availability-enabled"
+                );
+
+                const periodsContainer = dayElement.querySelector(
+                    ".availability-periods"
+                );
+
+                const records = savedAvailabilityRecords.filter(
+                    record => record.day_of_week === dayNumber
+                );
+
+                periodsContainer.replaceChildren();
+
+                checkbox.checked = records.length > 0;
+
+                if (records.length > 0) {
+                    records.forEach(record => {
+                        periodsContainer.appendChild(
+                            createAvailabilityPeriod(
+                                String(record.start_time).slice(0, 5),
+                                String(record.end_time).slice(0, 5),
+                                record.id
+                            )
+                        );
+                    });
+                } else {
+                    periodsContainer.appendChild(
+                        createAvailabilityPeriod()
+                    );
+                }
+
+                updateAvailabilityDayState(dayElement);
+            });
+
+            setAvailabilityMessage(
+                "Disponibilidade sincronizada com a tua conta."
+            );
+
+        } catch (error) {
+            console.error(
+                "ORDO AI: erro ao carregar disponibilidade:",
+                error
+            );
+
+            setAvailabilityMessage(
+                "Não foi possível carregar a disponibilidade.",
+                true
+            );
+        }
+    }
+
+    function collectAvailability() {
+        const records = [];
+
+        for (const dayElement of availabilityDays) {
+            const enabled = dayElement.querySelector(
+                ".availability-enabled"
+            ).checked;
+
+            if (!enabled) continue;
+
+            const dayNumber = Number(
+                dayElement.dataset.availabilityDay
+            );
+
+            const periods = Array.from(
+                dayElement.querySelectorAll(".availability-period")
+            ).map(period => ({
+                element: period,
+                id: period.dataset.recordId || "",
+                start: period.querySelector(
+                    ".availability-start"
+                ).value,
+                end: period.querySelector(
+                    ".availability-end"
+                ).value
+            }));
+
+            if (periods.length === 0) {
+                throw new Error(
+                    "Adiciona pelo menos um horário aos dias selecionados."
+                );
+            }
+
+            for (const period of periods) {
+                if (!period.start || !period.end) {
+                    throw new Error(
+                        "Preenche o início e o fim de todos os períodos."
+                    );
+                }
+
+                if (period.start >= period.end) {
+                    throw new Error(
+                        "A hora de fim deve ser posterior à hora de início."
+                    );
+                }
+            }
+
+            const sortedPeriods = [...periods].sort(
+                (a, b) => a.start.localeCompare(b.start)
+            );
+
+            for (let i = 1; i < sortedPeriods.length; i++) {
+                if (
+                    sortedPeriods[i].start <
+                    sortedPeriods[i - 1].end
+                ) {
+                    throw new Error(
+                        "Existem períodos sobrepostos no mesmo dia."
+                    );
+                }
+            }
+
+            periods.forEach(period => {
+                records.push({
+                    id: period.id,
+                    day_of_week: dayNumber,
+                    start_time: period.start,
+                    end_time: period.end
+                });
+            });
+        }
+
+        return records;
+    }
+
+    async function saveStudyAvailability() {
+        if (!saveAvailabilityButton) return;
+
+        saveAvailabilityButton.disabled = true;
+        setAvailabilityMessage("A guardar disponibilidade...");
+
+        try {
+            const { data: userData, error: userError } =
+                await supabaseClient.auth.getUser();
+
+            if (userError) throw userError;
+
+            if (!userData.user) {
+                throw new Error(
+                    "Tens de iniciar sessão para guardar a disponibilidade."
+                );
+            }
+
+            const records = collectAvailability();
+
+            const currentIds = new Set(
+                records.filter(record => record.id)
+                    .map(record => record.id)
+            );
+
+            // Atualizar períodos que já existem
+            for (const record of records) {
+                const values = {
+                    day_of_week: record.day_of_week,
+                    start_time: record.start_time,
+                    end_time: record.end_time
+                };
+
+                if (record.id) {
+                    const { error } = await supabaseClient
+                        .from("study_availability")
+                        .update(values)
+                        .eq("id", record.id);
+
+                    if (error) throw error;
+                } else {
+                    // O user_id é preenchido pelo DEFAULT auth.uid()
+                    // e protegido pela política RLS.
+                    const { data, error } = await supabaseClient
+                        .from("study_availability")
+                        .insert(values)
+                        .select("id")
+                        .single();
+
+                    if (error) throw error;
+
+                    record.id = data.id;
+                    currentIds.add(data.id);
+                }
+            }
+
+            // Remover períodos que já não estão selecionados
+            const removedIds = savedAvailabilityRecords
+                .filter(record => !currentIds.has(record.id))
+                .map(record => record.id);
+
+            if (removedIds.length > 0) {
+                const { error } = await supabaseClient
+                    .from("study_availability")
+                    .delete()
+                    .in("id", removedIds);
+
+                if (error) throw error;
+            }
+
+            await loadStudyAvailability();
+
+            setAvailabilityMessage(
+                "A tua disponibilidade foi guardada com sucesso."
+            );
+
+        } catch (error) {
+            console.error(
+                "ORDO AI: erro ao guardar disponibilidade:",
+                error
+            );
+
+            setAvailabilityMessage(
+                error.message || "Não foi possível guardar as alterações.",
+                true
+            );
+
+        } finally {
+            saveAvailabilityButton.disabled = false;
+        }
+    }
+
+    if (availabilityDays.length > 0 && saveAvailabilityButton) {
+        initializeAvailabilityControls();
+
+        saveAvailabilityButton.addEventListener(
+            "click",
+            saveStudyAvailability
+        );
+
+        loadStudyAvailability();
+    }
+
+
+    // =====================================
+    // 6. GERADOR DE PLANO PERSONALIZADO — V1.3
+    // =====================================
+
+    let proposedStudyPlan = [];
+    let isSavingStudyPlan = false;
+
+    function timeToMinutes(value) {
+        if (!/^\d{2}:\d{2}$/.test(String(value || ""))) return null;
+        const [hours, minutes] = value.split(":").map(Number);
+        return hours * 60 + minutes;
+    }
+
+    function minutesToTime(value) {
+        const hours = Math.floor(value / 60);
+        const minutes = value % 60;
+        return `${String(hours).padStart(2, "0")}:${String(minutes).padStart(2, "0")}`;
+    }
+
+    function getSubjectPriorities(data) {
+        const grouped = new Map();
+
+        data.grades.forEach(grade => {
+            const name = String(grade.name || "").trim();
+            const value = Number(grade.grade);
+            const weight = Number(grade.weight);
+            if (!name || !Number.isFinite(value) || value < 0 || value > 20 || !Number.isFinite(weight) || weight <= 0) return;
+
+            const key = name.toLocaleLowerCase("pt-PT");
+            if (!grouped.has(key)) grouped.set(key, { name, total: 0, weight: 0 });
+            const item = grouped.get(key);
+            item.total += value * weight;
+            item.weight += weight;
+        });
+
+        return Array.from(grouped.values())
+            .map(item => ({ name: item.name, average: item.total / item.weight }))
+            .sort((a, b) => a.average - b.average);
+    }
+
+    function getLessonIntervalsForDate(lessonsForDay) {
+        return lessonsForDay
+            .map(lesson => ({ start: timeToMinutes(lesson.start), end: timeToMinutes(lesson.end) }))
+            .filter(item => item.start !== null && item.end !== null && item.end > item.start)
+            .sort((a, b) => a.start - b.start);
+    }
+
+    function subtractBusyIntervals(start, end, busyIntervals) {
+        let free = [{ start, end }];
+
+        busyIntervals.forEach(busy => {
+            const next = [];
+            free.forEach(slot => {
+                if (busy.end <= slot.start || busy.start >= slot.end) {
+                    next.push(slot);
+                    return;
+                }
+                if (busy.start > slot.start) next.push({ start: slot.start, end: busy.start });
+                if (busy.end < slot.end) next.push({ start: busy.end, end: slot.end });
+            });
+            free = next;
+        });
+
+        return free;
+    }
+
+    function getPreferredPlanSettings() {
+        const durationSelect = document.getElementById("preferred-study-duration");
+        const breakSelect = document.getElementById("preferred-study-break");
+        return {
+            duration: Math.max(5, Math.min(240, Number(durationSelect?.value) || 45)),
+            breakMinutes: Math.max(0, Number(breakSelect?.value) || 10)
+        };
+    }
+
+    function choosePlanSubject(subjects, index) {
+        if (!subjects.length) return "Estudo geral";
+        return subjects[index % subjects.length].name;
+    }
+
+    function createPersonalizedStudyPlan() {
+        const data = getStudentData();
+        const settings = getPreferredPlanSettings();
+        const subjects = getSubjectPriorities(data);
+        const plan = [];
+        const dayLabels = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
+        const normalizeDay = value => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[-\s]?feira$/, "").trim();
+
+        const eventsByDate = new Set(data.events.map(event => event.date).filter(Boolean));
+        const todayDate = today();
+        let subjectIndex = 0;
+
+        for (let offset = 0; offset < 7; offset++) {
+            const date = addDays(todayDate, offset);
+            const dateKey = localDateKey(date);
+            const dayNumber = date.getDay();
+
+            // Os eventos existentes só guardam a data, não a hora.
+            // Para evitar conflitos, não agendamos sessões nesses dias.
+            if (eventsByDate.has(dateKey)) continue;
+
+            const availability = savedAvailabilityRecords
+                .filter(record => Number(record.day_of_week) === dayNumber)
+                .map(record => ({ start: timeToMinutes(String(record.start_time).slice(0, 5)), end: timeToMinutes(String(record.end_time).slice(0, 5)) }))
+                .filter(slot => slot.start !== null && slot.end !== null && slot.end > slot.start)
+                .sort((a, b) => a.start - b.start);
+
+            if (!availability.length) continue;
+
+            const dayName = dayLabels[dayNumber];
+            const lessonsForDay = data.lessons.filter(lesson => normalizeDay(lesson.day) === normalizeDay(dayName));
+            const lessonIntervals = getLessonIntervalsForDate(lessonsForDay);
+            let sessionsToday = 0;
+
+            for (const availableSlot of availability) {
+                const freeSlots = subtractBusyIntervals(availableSlot.start, availableSlot.end, lessonIntervals);
+
+                for (const freeSlot of freeSlots) {
+                    let cursor = freeSlot.start;
+                    while (cursor + settings.duration <= freeSlot.end && sessionsToday < 2) {
+                        plan.push({
+                            subject: choosePlanSubject(subjects, subjectIndex),
+                            session_date: dateKey,
+                            start_time: minutesToTime(cursor),
+                            duration_minutes: settings.duration,
+                            notes: subjects.length
+                                ? `Sessão sugerida com prioridade às disciplinas com média mais baixa (${subjects[subjectIndex % subjects.length].average.toFixed(1)}/20).`
+                                : "Sessão geral de revisão; ainda não existem classificações suficientes para personalizar a disciplina."
+                        });
+                        subjectIndex++;
+                        sessionsToday++;
+                        cursor += settings.duration + settings.breakMinutes;
+                    }
+                    if (sessionsToday >= 2) break;
+                }
+                if (sessionsToday >= 2) break;
+            }
+        }
+
+        return plan;
+    }
+
+    function renderEditableStudyPlan(plan) {
+        const section = addSection("Plano de estudo proposto");
+        const intro = createElement("p", "ordo-ai-empty", "Revê as sessões sugeridas. Podes alterar a disciplina, a data, a hora e a duração, ou remover sessões. Nada será guardado sem a tua aprovação.");
+        section.appendChild(intro);
+
+        const list = createElement("div", "ordo-ai-plan-editor");
+        plan.forEach((session, index) => {
+            const card = createElement("article", "ordo-ai-result-item ordo-ai-plan-session");
+            const fields = createElement("div", "ordo-ai-plan-fields");
+
+            const subjectLabel = createElement("label", "ordo-ai-plan-field", "Disciplina");
+            const subjectInput = createElement("input", "ordo-ai-plan-subject");
+            subjectInput.type = "text";
+            subjectInput.maxLength = 80;
+            subjectInput.value = session.subject;
+            subjectLabel.appendChild(subjectInput);
+
+            const dateLabel = createElement("label", "ordo-ai-plan-field", "Data");
+            const dateInput = createElement("input", "ordo-ai-plan-date");
+            dateInput.type = "date";
+            dateInput.min = localDateKey(today());
+            dateInput.value = session.session_date;
+            dateLabel.appendChild(dateInput);
+
+            const timeLabel = createElement("label", "ordo-ai-plan-field", "Início");
+            const timeInput = createElement("input", "ordo-ai-plan-time");
+            timeInput.type = "time";
+            timeInput.value = session.start_time;
+            timeLabel.appendChild(timeInput);
+
+            const durationLabel = createElement("label", "ordo-ai-plan-field", "Duração");
+            const durationInput = document.createElement("select");
+            durationInput.className = "ordo-ai-plan-duration";
+            [25, 45, 60, 90, 120].forEach(value => {
+                const option = document.createElement("option");
+                option.value = String(value);
+                option.textContent = `${value} minutos`;
+                durationInput.appendChild(option);
+            });
+            durationInput.value = String(session.duration_minutes);
+            durationLabel.appendChild(durationInput);
+
+            const removeButton = createElement("button", "ordo-ai-plan-remove", "Remover sessão");
+            removeButton.type = "button";
+            removeButton.addEventListener("click", () => {
+                proposedStudyPlan.splice(index, 1);
+                renderStudyPlanEditorAgain();
+            });
+
+            fields.append(subjectLabel, dateLabel, timeLabel, durationLabel);
+            card.append(fields, removeButton);
+            list.appendChild(card);
+        });
+        section.appendChild(list);
+
+        const actions = createElement("div", "ordo-ai-plan-actions");
+        const saveButton = createElement("button", "ordo-ai-plan-save", "Aprovar e guardar plano");
+        saveButton.type = "button";
+        saveButton.addEventListener("click", saveProposedStudyPlan);
+        const regenerateButton = createElement("button", "ordo-ai-plan-regenerate", "Gerar novamente");
+        regenerateButton.type = "button";
+        regenerateButton.addEventListener("click", generatePersonalizedStudyPlan);
+        actions.append(saveButton, regenerateButton);
+        section.appendChild(actions);
+    }
+
+    function renderStudyPlanEditorAgain() {
+        resultsContent.replaceChildren();
+        if (!proposedStudyPlan.length) {
+            const section = addSection("Plano de estudo");
+            section.appendChild(createElement("p", "ordo-ai-empty", "Removeste todas as sessões. Podes gerar um novo plano quando quiseres."));
+            const regenerate = createElement("button", "ordo-ai-plan-regenerate", "Gerar novo plano");
+            regenerate.type = "button";
+            regenerate.addEventListener("click", generatePersonalizedStudyPlan);
+            section.appendChild(regenerate);
+            return;
+        }
+        renderEditableStudyPlan(proposedStudyPlan);
+    }
+
+    function readEditedStudyPlan() {
+        const cards = Array.from(resultsContent.querySelectorAll(".ordo-ai-plan-session"));
+        return cards.map(card => ({
+            subject: card.querySelector(".ordo-ai-plan-subject").value.trim(),
+            session_date: card.querySelector(".ordo-ai-plan-date").value,
+            start_time: card.querySelector(".ordo-ai-plan-time").value,
+            duration_minutes: Number(card.querySelector(".ordo-ai-plan-duration").value),
+            notes: "Plano de estudo aprovado pelo aluno."
+        }));
+    }
+
+    function validateEditedStudyPlan(plan) {
+        if (!plan.length) throw new Error("O plano não contém sessões para guardar.");
+        const todayKey = localDateKey(today());
+        const grouped = new Map();
+
+        plan.forEach(session => {
+            if (!session.subject) throw new Error("Indica uma disciplina em todas as sessões.");
+            if (!session.session_date || session.session_date < todayKey) throw new Error("Escolhe uma data válida, igual ou posterior a hoje.");
+            const start = timeToMinutes(session.start_time);
+            const duration = Number(session.duration_minutes);
+            if (start === null || !Number.isFinite(duration) || duration < 5 || duration > 240) throw new Error("Verifica as horas e a duração das sessões.");
+            const key = session.session_date;
+            if (!grouped.has(key)) grouped.set(key, []);
+            grouped.get(key).push({ start, end: start + duration });
+        });
+
+        for (const intervals of grouped.values()) {
+            intervals.sort((a, b) => a.start - b.start);
+            for (let index = 1; index < intervals.length; index++) {
+                if (intervals[index].start < intervals[index - 1].end) {
+                    throw new Error("Existem sessões sobrepostas no mesmo dia. Ajusta os horários antes de guardar.");
+                }
+            }
+        }
+    }
+
+    async function saveProposedStudyPlan(event) {
+        if (isSavingStudyPlan) return;
+        const button = event.currentTarget;
+        isSavingStudyPlan = true;
+        button.disabled = true;
+        button.textContent = "A guardar...";
+
+        try {
+            const { data: userData, error: userError } = await supabaseClient.auth.getUser();
+            if (userError) throw userError;
+            if (!userData.user) throw new Error("Tens de iniciar sessão para guardar o plano.");
+
+            const editedPlan = readEditedStudyPlan();
+            validateEditedStudyPlan(editedPlan);
+
+            const payload = editedPlan.map(session => ({
+                subject: session.subject,
+                session_date: session.session_date,
+                start_time: session.start_time,
+                duration_minutes: session.duration_minutes,
+                status: "planned",
+                notes: session.notes
+            }));
+
+            const { error } = await supabaseClient.from("study_plans").insert(payload);
+            if (error) throw error;
+
+            proposedStudyPlan = [];
+            showResults("Plano guardado", "As sessões foram adicionadas ao teu plano de estudo.");
+            const section = addSection("Plano aprovado");
+            addItem(section, `${editedPlan.length} sessões guardadas`, "Podes consultar e acompanhar estas sessões no teu plano de estudo.", "Guardado");
+        } catch (error) {
+            console.error("ORDO AI: erro ao guardar plano de estudo:", error);
+            showResults("Não foi possível guardar o plano", error.message || "Verifica a ligação ao Supabase e tenta novamente.");
+            button.disabled = false;
+            button.textContent = "Aprovar e guardar plano";
+        } finally {
+            isSavingStudyPlan = false;
+        }
+    }
+
+    async function generatePersonalizedStudyPlan() {
+        showResults("A preparar o teu plano", "A analisar a disponibilidade, as aulas, os compromissos e as classificações registadas.");
+        const loadingSection = addSection("A analisar os teus dados");
+        loadingSection.appendChild(createElement("p", "ordo-ai-empty", "A criar uma proposta para os próximos sete dias..."));
+
+        try {
+            const { data, error } = await supabaseClient
+                .from("study_availability")
+                .select("id, day_of_week, start_time, end_time")
+                .order("day_of_week", { ascending: true })
+                .order("start_time", { ascending: true });
+            if (error) throw error;
+            savedAvailabilityRecords = data || [];
+
+            if (!savedAvailabilityRecords.length) {
+                showResults("Ainda não tens disponibilidade", "Guarda primeiro os dias e horários em que podes estudar.");
+                const section = addSection("O que falta fazer");
+                addItem(section, "Definir disponibilidade", "Seleciona pelo menos um dia e um intervalo horário na secção 'A minha disponibilidade'.", "Passo necessário");
+                return;
+            }
+
+            proposedStudyPlan = createPersonalizedStudyPlan();
+            showResults("O teu plano de estudo", "Proposta personalizada para os próximos sete dias. Podes editar tudo antes de aprovar.");
+
+            if (!proposedStudyPlan.length) {
+                const section = addSection("Não foram encontrados horários suficientes");
+                section.appendChild(createElement("p", "ordo-ai-empty", "Não encontrei períodos livres com a duração escolhida. Experimenta reduzir a duração das sessões ou rever a tua disponibilidade."));
+                return;
+            }
+
+            const summary = addSection("Critérios utilizados");
+            addItem(summary, "Disponibilidade guardada", `${savedAvailabilityRecords.length} período(s) semanal(is) analisado(s).`, "Disponibilidade");
+            addItem(summary, "Aulas e compromissos", "As aulas foram excluídas dos períodos livres. Nos dias com eventos, não foram propostas sessões porque os eventos não têm hora registada.", "Conflitos evitados");
+            addItem(summary, "Escolha das disciplinas", "As disciplinas com médias mais baixas recebem prioridade. Se ainda não houver notas, o plano usa 'Estudo geral'.", "Personalização");
+            renderEditableStudyPlan(proposedStudyPlan);
+        } catch (error) {
+            console.error("ORDO AI: erro ao gerar plano:", error);
+            showResults("Não foi possível gerar o plano", error.message || "Verifica a ligação ao Supabase e tenta novamente.");
+        }
+    }
+
+
     // =====================================
     // LIGAR CARTÕES ÀS FUNCIONALIDADES
     // =====================================
@@ -861,6 +1587,10 @@ document.addEventListener("DOMContentLoaded", () => {
     function runAction(action) {
         switch (action) {
             case "plan":
+                generatePersonalizedStudyPlan();
+                break;
+
+            case "week":
                 analyzeWeek();
                 break;
 
@@ -896,6 +1626,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    console.log("ORDO AI 1.0 inicializado.");
+    console.log("ORDO AI 1.3 inicializado.");
 
 });

@@ -717,6 +717,160 @@
                         </article>
                     </div>
 
+
+                    <!-- DISPONIBILIDADE DE ESTUDO -->
+                    <div class="card ordo-ai-availability" id="ordo-ai-availability">
+
+                        <div class="ordo-ai-section-heading">
+                            <div>
+                                <span class="dashboard-eyebrow">PERSONALIZAÇÃO</span>
+                                <h3>A minha disponibilidade</h3>
+                                <p>Indica quando tens tempo para estudar. O ORDO terá isso em conta ao criar o teu plano.</p>
+                            </div>
+                        </div>
+
+                        <div class="ordo-ai-availability-days">
+
+                            <div class="ordo-ai-availability-day" data-availability-day="1">
+                                <label>
+                                    <input type="checkbox" class="availability-enabled">
+                                    <strong>Segunda-feira</strong>
+                                </label>
+                                <div class="availability-periods">
+                                    <div class="availability-period">
+                                        <input type="time" class="availability-start" aria-label="Início segunda-feira">
+                                        <span>até</span>
+                                        <input type="time" class="availability-end" aria-label="Fim segunda-feira">
+                                    </div>
+                                </div>
+                                <button type="button" class="availability-add-period">+ Adicionar período</button>
+                            </div>
+
+                            <div class="ordo-ai-availability-day" data-availability-day="2">
+                                <label>
+                                    <input type="checkbox" class="availability-enabled">
+                                    <strong>Terça-feira</strong>
+                                </label>
+                                <div class="availability-periods">
+                                    <div class="availability-period">
+                                        <input type="time" class="availability-start" aria-label="Início terça-feira">
+                                        <span>até</span>
+                                        <input type="time" class="availability-end" aria-label="Fim terça-feira">
+                                    </div>
+                                </div>
+                                <button type="button" class="availability-add-period">+ Adicionar período</button>
+                            </div>
+
+                            <div class="ordo-ai-availability-day" data-availability-day="3">
+                                <label>
+                                    <input type="checkbox" class="availability-enabled">
+                                    <strong>Quarta-feira</strong>
+                                </label>
+                                <div class="availability-periods">
+                                    <div class="availability-period">
+                                        <input type="time" class="availability-start" aria-label="Início quarta-feira">
+                                        <span>até</span>
+                                        <input type="time" class="availability-end" aria-label="Fim quarta-feira">
+                                    </div>
+                                </div>
+                                <button type="button" class="availability-add-period">+ Adicionar período</button>
+                            </div>
+
+                            <div class="ordo-ai-availability-day" data-availability-day="4">
+                                <label>
+                                    <input type="checkbox" class="availability-enabled">
+                                    <strong>Quinta-feira</strong>
+                                </label>
+                                <div class="availability-periods">
+                                    <div class="availability-period">
+                                        <input type="time" class="availability-start" aria-label="Início quinta-feira">
+                                        <span>até</span>
+                                        <input type="time" class="availability-end" aria-label="Fim quinta-feira">
+                                    </div>
+                                </div>
+                                <button type="button" class="availability-add-period">+ Adicionar período</button>
+                            </div>
+
+                            <div class="ordo-ai-availability-day" data-availability-day="5">
+                                <label>
+                                    <input type="checkbox" class="availability-enabled">
+                                    <strong>Sexta-feira</strong>
+                                </label>
+                                <div class="availability-periods">
+                                    <div class="availability-period">
+                                        <input type="time" class="availability-start" aria-label="Início sexta-feira">
+                                        <span>até</span>
+                                        <input type="time" class="availability-end" aria-label="Fim sexta-feira">
+                                    </div>
+                                </div>
+                                <button type="button" class="availability-add-period">+ Adicionar período</button>
+                            </div>
+
+                            <div class="ordo-ai-availability-day" data-availability-day="6">
+                                <label>
+                                    <input type="checkbox" class="availability-enabled">
+                                    <strong>Sábado</strong>
+                                </label>
+                                <div class="availability-periods">
+                                    <div class="availability-period">
+                                        <input type="time" class="availability-start" aria-label="Início sábado">
+                                        <span>até</span>
+                                        <input type="time" class="availability-end" aria-label="Fim sábado">
+                                    </div>
+                                </div>
+                                <button type="button" class="availability-add-period">+ Adicionar período</button>
+                            </div>
+
+                            <div class="ordo-ai-availability-day" data-availability-day="0">
+                                <label>
+                                    <input type="checkbox" class="availability-enabled">
+                                    <strong>Domingo</strong>
+                                </label>
+                                <div class="availability-periods">
+                                    <div class="availability-period">
+                                        <input type="time" class="availability-start" aria-label="Início domingo">
+                                        <span>até</span>
+                                        <input type="time" class="availability-end" aria-label="Fim domingo">
+                                    </div>
+                                </div>
+                                <button type="button" class="availability-add-period">+ Adicionar período</button>
+                            </div>
+
+                        </div>
+
+                        <div class="ordo-ai-availability-preferences">
+                            <label for="preferred-study-duration">
+                                Duração preferida de cada sessão
+                            </label>
+                            <select id="preferred-study-duration">
+                                <option value="25">25 minutos</option>
+                                <option value="45" selected>45 minutos</option>
+                                <option value="60">60 minutos</option>
+                                <option value="90">90 minutos</option>
+                            </select>
+
+                            <label for="preferred-study-break">
+                                Intervalo entre sessões
+                            </label>
+                            <select id="preferred-study-break">
+                                <option value="5">5 minutos</option>
+                                <option value="10" selected>10 minutos</option>
+                                <option value="15">15 minutos</option>
+                                <option value="20">20 minutos</option>
+                            </select>
+                        </div>
+
+                        <div class="ordo-ai-availability-actions">
+                            <button type="button" id="save-study-availability">
+                                Guardar disponibilidade
+                            </button>
+                            <p id="study-availability-message" role="status" aria-live="polite"></p>
+                        </div>
+
+                    </div>
+                    <!-- FIM DISPONIBILIDADE DE ESTUDO -->
+
+
                     <div id="ordo-ai-results" class="ordo-ai-results" hidden aria-live="polite" aria-atomic="false">
                         <div class="ordo-ai-results-heading">
                             <span class="dashboard-eyebrow">ORDO INTELLIGENCE</span>
