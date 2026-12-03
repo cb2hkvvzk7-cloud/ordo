@@ -1027,3 +1027,181 @@
         width: 100%;
     }
 }
+
+/* =========================================
+   ORDO AI — CORES ADAPTADAS AO MODO CLARO
+   Mantém integralmente a estrutura e os fundos originais.
+========================================= */
+html[data-theme="light"] .ordo-ai-page {
+    --ai-ink: #302820;
+    --ai-muted: #71665d;
+    --ai-panel: var(--card-bg, rgba(255,255,255,.035));
+    color: var(--ai-ink);
+}
+
+html[data-theme="light"] .ordo-ai-section-heading h3,
+html[data-theme="light"] .ordo-ai-action-card h4,
+html[data-theme="light"] .ordo-ai-chat-heading h3,
+html[data-theme="light"] .ordo-ai-principles-card > h3,
+html[data-theme="light"] .ordo-ai-principle strong,
+html[data-theme="light"] .ordo-ai-results-heading h3,
+html[data-theme="light"] .ordo-ai-result-item h4,
+html[data-theme="light"] .ordo-ai-availability-day > label strong,
+html[data-theme="light"] .ordo-ai-page .ordo-ai-result-section h4 {
+    color: #302820 !important;
+}
+
+html[data-theme="light"] .ordo-ai-section-heading p,
+html[data-theme="light"] .ordo-ai-action-card p,
+html[data-theme="light"] .ordo-ai-chat-heading p,
+html[data-theme="light"] .ordo-ai-message p,
+html[data-theme="light"] .ordo-ai-disabled-note,
+html[data-theme="light"] .ordo-ai-principles-card > p,
+html[data-theme="light"] .ordo-ai-principle small,
+html[data-theme="light"] .ordo-ai-privacy-note p,
+html[data-theme="light"] .ordo-ai-results-heading p,
+html[data-theme="light"] .ordo-ai-result-item p,
+html[data-theme="light"] .ordo-ai-empty-state,
+html[data-theme="light"] .ordo-ai-page .ordo-ai-empty,
+html[data-theme="light"] .ordo-ai-result-meta,
+html[data-theme="light"] .ordo-ai-card-footer {
+    color: #71665d !important;
+}
+
+html[data-theme="light"] .ordo-ai-card-footer,
+html[data-theme="light"] .ordo-ai-principle {
+    border-color: #e2d7ca !important;
+}
+
+html[data-theme="light"] .ordo-ai-card-footer b,
+html[data-theme="light"] .ordo-ai-principle > span,
+html[data-theme="light"] .ordo-ai-card-kicker,
+html[data-theme="light"] .ordo-ai-eyebrow {
+    color: #895536 !important;
+}
+
+html[data-theme="light"] .ordo-ai-coming-soon,
+html[data-theme="light"] .ordo-ai-chat-status,
+html[data-theme="light"] .ordo-ai-result-tag {
+    color: #75472c !important;
+    background: #f3e7dc !important;
+    border-color: #dfc5ae !important;
+}
+
+html[data-theme="light"] .ordo-ai-chat-preview {
+    background: #f5f0e9 !important;
+    border-color: #e2d7ca !important;
+}
+
+html[data-theme="light"] .ordo-ai-message > div {
+    background: #fffaf5 !important;
+    border-color: #e2d7ca !important;
+}
+
+html[data-theme="light"] .ordo-ai-message-user > div {
+    background: #f2e5d9 !important;
+}
+
+html[data-theme="light"] .ordo-ai-message small {
+    color: #895536 !important;
+}
+
+html[data-theme="light"] .ordo-ai-composer input,
+html[data-theme="light"] .ordo-ai-availability-preferences select,
+html[data-theme="light"] .availability-period input[type="time"],
+html[data-theme="light"] .ordo-ai-plan-field input,
+html[data-theme="light"] .ordo-ai-plan-field select {
+    color: #302820 !important;
+    background: #fffdf9 !important;
+    border-color: #d8c8b8 !important;
+    color-scheme: light;
+}
+
+html[data-theme="light"] .ordo-ai-composer input::placeholder {
+    color: #8a7d71 !important;
+}
+
+html[data-theme="light"] .ordo-ai-availability-preferences label,
+html[data-theme="light"] .ordo-ai-availability-day > label,
+html[data-theme="light"] .availability-period span,
+html[data-theme="light"] .ordo-ai-plan-field {
+    color: #51463c !important;
+}
+
+html[data-theme="light"] .availability-period,
+html[data-theme="light"] .ordo-ai-plan-session {
+    background: #f8f2eb !important;
+    border-color: #e2d2c2 !important;
+}
+
+html[data-theme="light"] .availability-add-period,
+html[data-theme="light"] #save-study-availability {
+    color: #75472c !important;
+    background: #f1e2d5 !important;
+    border-color: #d9b99e !important;
+}
+
+html[data-theme="light"] #study-availability-message {
+    color: #526b4b !important;
+}
+
+html[data-theme="light"] .ordo-ai-plan-regenerate {
+    color: #75472c !important;
+    background: #f5e9df !important;
+    border-color: #dfc5ae !important;
+}
+
+html[data-theme="light"] .ordo-ai-plan-remove {
+    color: #9a3f38 !important;
+    background: #f9e9e7 !important;
+    border-color: #e8c2bd !important;
+}
+
+html[data-theme="light"] .ordo-ai-plan-save {
+    color: #fffaf5 !important;
+    background: #895536 !important;
+    border-color: #895536 !important;
+}
+
+html[data-theme="light"] .ordo-ai-plan-field select option,
+html[data-theme="light"] .ordo-ai-availability-preferences select option {
+    color: #302820;
+    background: #fffdf9;
+}
+
+html[data-theme="light"] .ordo-ai-action-card[data-ordo-ai-action="reorganize"] .ordo-ai-action-icon {
+    color: #52734d !important;
+    background: #e8f0e5 !important;
+}
+
+html[data-theme="light"] .ordo-ai-action-card[data-ordo-ai-action="goals"] .ordo-ai-action-icon {
+    color: #895536 !important;
+    background: #f3e7dc !important;
+}
+
+@media (max-width: 760px) {
+    html[data-theme="light"] .ordo-ai-page {
+        color: #302820;
+    }
+}
+
+
+/* ORDO AI 1.6 — conversa ativa */
+.ordo-ai-chat-preview {
+    max-height: 390px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+}
+.ordo-ai-composer input { color: var(--ai-ink); }
+.ordo-ai-composer input:focus {
+    outline: 2px solid rgba(217,154,104,.35);
+    outline-offset: 1px;
+}
+.ordo-ai-composer button { cursor: pointer; transition: transform .18s ease, opacity .18s ease; }
+.ordo-ai-composer button:hover { transform: translateY(-1px); opacity: .85; }
+.ordo-ai-chat-status { color: #75b98a; letter-spacing: .08em; }
+.ordo-ai-message p { white-space: pre-line; overflow-wrap: anywhere; }
+@media (max-width: 600px) {
+    .ordo-ai-message { max-width: 100%; }
+    .ordo-ai-chat-preview { max-height: 340px; }
+}

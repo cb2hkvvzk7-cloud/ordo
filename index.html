@@ -897,34 +897,25 @@
                                     <h3>Vamos trabalhar nisso.</h3>
                                     <p>O teu espaço de conversa com o ORDO AI.</p>
                                 </div>
-                                <span class="ordo-ai-chat-status">EM PREPARAÇÃO</span>
+                                <span class="ordo-ai-chat-status">ATIVO · LOCAL</span>
                             </div>
 
-                            <div class="ordo-ai-chat-preview">
+                            <div class="ordo-ai-chat-preview" id="ordo-ai-chat-messages" role="log" aria-live="polite" aria-relevant="additions">
                                 <div class="ordo-ai-message ordo-ai-message-assistant">
                                     <span class="ordo-ai-message-avatar">O</span>
                                     <div>
                                         <small>ORDO AI</small>
-                                        <p>Olá! Estou a ser preparado para te ajudar a compreender a tua rotina, organizar o estudo e trabalhar nos teus objetivos académicos.</p>
-                                    </div>
-                                </div>
-
-                                <div class="ordo-ai-message ordo-ai-message-user">
-                                    <div>
-                                        <small>EXEMPLO DE PEDIDO</small>
-                                        <p>Ajuda-me a organizar a próxima semana.</p>
+                                        <p>Olá! Sou o assistente académico do ORDO. Posso consultar as tuas notas, tarefas, eventos, objetivos, horário e histórico de estudo. O que precisas de organizar?</p>
                                     </div>
                                 </div>
                             </div>
 
-                            <div class="ordo-ai-composer">
-                                <input type="text" placeholder="A conversa estará disponível numa próxima atualização..." disabled aria-label="Mensagem para o ORDO AI">
-                                <button type="button" disabled aria-label="Enviar mensagem">↑</button>
-                            </div>
-
-                            <p class="ordo-ai-disabled-note">
-                                A conversa ainda não está ativa. Entretanto, podes utilizar as funcionalidades de análise
-                                que estão a ser desenvolvidas.
+                            <form class="ordo-ai-composer" id="ordo-ai-chat-form">
+                                <input type="text" id="ordo-ai-chat-input" maxlength="500" placeholder="Escreve uma mensagem..." autocomplete="off" aria-label="Mensagem para o ORDO AI">
+                                <button type="submit" id="ordo-ai-chat-send" aria-label="Enviar mensagem">↑</button>
+                            </form>
+                            <p class="ordo-ai-disabled-note" id="ordo-ai-chat-note">
+                                Assistente local baseado nos dados que registaste. As respostas não alteram nem guardam automaticamente os teus registos.
                             </p>
                         </div>
 

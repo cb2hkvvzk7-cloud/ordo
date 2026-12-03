@@ -1883,6 +1883,395 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
 
+
+    // =====================================
+    // 6. OBJETIVOS E EVOLUÇÃO
+    // =====================================
+
+    function analyzeGoals() {
+        const data = getStudentData();
+
+        const validGoals = data.goals.filter(goal =>
+            goal && typeof goal.name === "string" && goal.name.trim()
+        );
+
+        const completedGoals = validGoals.filter(goal => goal.completed);
+        const activeGoals = validGoals.filter(goal => !goal.completed);
+
+        const overdueGoals = activeGoals
+            .filter(goal => {
+                const remainingDays = daysUntil(goal.date);
+                return remainingDays !== null && remainingDays < 0;
+            })
+            .sort((a, b) => a.date.localeCompare(b.date));
+
+        const upcomingGoals = activeGoals
+            .filter(goal => {
+                const remainingDays = daysUntil(goal.date);
+                return remainingDays !== null &&
+                    remainingDays >= 0 &&
+                    remainingDays <= 14;
+            })
+            .sort((a, b) => a.date.localeCompare(b.date));
+
+        const withoutDeadline = activeGoals.filter(goal => !goal.date);
+
+        const percentage = validGoals.length
+            ? Math.round((completedGoals.length / validGoals.length) * 100)
+            : 0;
+
+        showResults(
+            "Os teus objetivos e a tua evolução",
+            "Uma visão geral dos objetivos que definiste, dos que já concluíste e daqueles que precisam de atenção."
+        );
+
+        const overview = addSection("O teu progresso");
+
+        const summary = createElement("div", "ordo-ai-goal-summary");
+        const metrics = [
+            ["Total", validGoals.length],
+            ["Concluídos", completedGoals.length],
+            ["Por concluir", activeGoals.length],
+            ["Fora do prazo", overdueGoals.length]
+        ];
+
+        metrics.forEach(([label, value]) => {
+            const metric = createElement("div", "ordo-ai-goal-metric");
+            metric.append(
+                createElement("strong", "", value),
+                createElement("span", "", label)
+            );
+            summary.appendChild(metric);
+        });
+
+        overview.appendChild(summary);
+
+        const progress = createElement("div", "ordo-ai-goal-progress");
+        const progressHeading = createElement("div", "ordo-ai-goal-progress-heading");
+        progressHeading.append(
+            createElement("strong", "", `${percentage}% concluído`),
+            createElement("span", "", `${completedGoals.length}/${validGoals.length} objetivos`)
+        );
+
+        const track = createElement("div", "ordo-ai-goal-progress-track");
+        const fill = createElement("div", "ordo-ai-goal-progress-fill");
+        fill.style.width = `${percentage}%`;
+        track.appendChild(fill);
+        progress.append(progressHeading, track);
+        overview.appendChild(progress);
+
+        if (validGoals.length === 0) {
+            overview.appendChild(
+                createElement(
+                    "p",
+                    "ordo-ai-empty",
+                    "Ainda não definiste objetivos. Cria alguns na secção Objetivos para começares a acompanhar a tua evolução."
+                )
+            );
+            return;
+        }
+
+        // Recomendações baseadas apenas nos prazos e estados registados.
+        const recommendations = addSection("O que merece a tua atenção");
+
+        if (overdueGoals.length > 0) {
+            recommendations.appendChild(
+                createElement(
+                    "p",
+                    "ordo-ai-goal-advice is-warning",
+                    `Tens ${overdueGoals.length} objetivo(s) com o prazo ultrapassado. Revê se ainda são relevantes e decide qual deve ser o próximo passo.`
+                )
+            );
+        }
+
+        if (upcomingGoals.length > 0) {
+            recommendations.appendChild(
+                createElement(
+                    "p",
+                    "ordo-ai-goal-advice",
+                    `Tens ${upcomingGoals.length} objetivo(s) com prazo nos próximos 14 dias. Reserva algum tempo para os acompanhar.`
+                )
+            );
+        }
+
+        if (withoutDeadline.length > 0) {
+            recommendations.appendChild(
+                createElement(
+                    "p",
+                    "ordo-ai-goal-advice",
+                    `${withoutDeadline.length} objetivo(s) ainda não têm data-limite. Definir um prazo pode ajudar-te a transformá-los em passos mais concretos.`
+                )
+            );
+        }
+
+        if (
+            overdueGoals.length === 0 &&
+            upcomingGoals.length === 0 &&
+            withoutDeadline.length === 0 &&
+            activeGoals.length > 0
+        ) {
+            recommendations.appendChild(
+                createElement(
+                    "p",
+                    "ordo-ai-goal-advice",
+                    "Não tens objetivos atrasados nem prazos próximos. Continua a acompanhar os objetivos em aberto."
+                )
+            );
+        }
+
+        if (activeGoals.length === 0) {
+            recommendations.appendChild(
+                createElement(
+                    "p",
+                    "ordo-ai-goal-advice",
+                    "Todos os objetivos registados estão concluídos. Podes definir novos objetivos quando estiveres preparado."
+                )
+            );
+        }
+
+        const attentionGoals = [...overdueGoals, ...upcomingGoals]
+            .filter((goal, index, list) =>
+                list.findIndex(item => item.id === goal.id) === index
+            );
+
+        const attentionSection = addSection("Objetivos a acompanhar");
+
+        if (attentionGoals.length === 0) {
+            attentionSection.appendChild(
+                createElement(
+                    "p",
+                    "ordo-ai-empty",
+                    activeGoals.length
+                        ? "Não existem objetivos com prazos próximos ou ultrapassados."
+                        : "Não tens objetivos pendentes."
+                )
+            );
+        } else {
+            attentionGoals.slice(0, 8).forEach(goal => {
+                const remainingDays = daysUntil(goal.date);
+                let status;
+
+                if (remainingDays < 0) {
+                    status = `Prazo ultrapassado · ${formatDate(goal.date)}`;
+                } else if (remainingDays === 0) {
+                    status = "Prazo hoje";
+                } else {
+                    status = `Prazo daqui a ${remainingDays} dia(s) · ${formatDate(goal.date)}`;
+                }
+
+                addItem(
+                    attentionSection,
+                    goal.name,
+                    `${goal.category || "Sem categoria"} · ${status}`,
+                    remainingDays < 0 ? "A rever" : "Próximo"
+                );
+            });
+        }
+
+        const completedSection = addSection("Objetivos concluídos");
+
+        if (completedGoals.length === 0) {
+            completedSection.appendChild(
+                createElement(
+                    "p",
+                    "ordo-ai-empty",
+                    "Ainda não marcaste nenhum objetivo como concluído."
+                )
+            );
+        } else {
+            completedGoals.slice(0, 6).forEach(goal => {
+                addItem(
+                    completedSection,
+                    goal.name,
+                    goal.category || "Sem categoria",
+                    "Concluído"
+                );
+            });
+        }
+
+        const categories = {};
+        validGoals.forEach(goal => {
+            const category = String(goal.category || "Sem categoria").trim();
+            categories[category] = (categories[category] || 0) + 1;
+        });
+
+        const categorySection = addSection("Distribuição por categoria");
+        Object.entries(categories)
+            .sort((a, b) => b[1] - a[1])
+            .forEach(([category, count]) => {
+                addItem(
+                    categorySection,
+                    category,
+                    `${count} objetivo(s)`,
+                    "Categoria"
+                );
+            });
+    }
+
+
+
+
+    // =====================================
+    // 1.6 — CONVERSA ACADÉMICA LOCAL
+    // Motor baseado nos dados registados, sem serviços externos.
+    // =====================================
+
+    const chatForm = document.getElementById("ordo-ai-chat-form");
+    const chatInput = document.getElementById("ordo-ai-chat-input");
+    const chatMessages = document.getElementById("ordo-ai-chat-messages");
+    let lastChatIntent = "";
+    let lastChatSubject = "";
+
+    function normalizeChatText(value) {
+        return String(value || "")
+            .normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "")
+            .toLocaleLowerCase("pt-PT")
+            .trim();
+    }
+
+    function chatDateLabel(value) {
+        if (!value) return "Sem data definida";
+        const remaining = daysUntil(value);
+        if (remaining === null) return formatDate(value);
+        if (remaining < 0) return `Prazo ultrapassado (${formatDate(value)})`;
+        if (remaining === 0) return `Hoje (${formatDate(value)})`;
+        if (remaining === 1) return `Amanhã (${formatDate(value)})`;
+        return `Daqui a ${remaining} dias (${formatDate(value)})`;
+    }
+
+    function chatAddMessage(message, sender) {
+        if (!chatMessages) return;
+        const article = createElement("div", `ordo-ai-message ordo-ai-message-${sender}`);
+        if (sender === "assistant") {
+            article.appendChild(createElement("span", "ordo-ai-message-avatar", "O"));
+        }
+        const body = createElement("div", "");
+        body.appendChild(createElement("small", "", sender === "assistant" ? "ORDO AI" : "TU"));
+        body.appendChild(createElement("p", "", message));
+        article.appendChild(body);
+        chatMessages.appendChild(article);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function chatFormatList(items, emptyMessage, formatter) {
+        if (!items.length) return emptyMessage;
+        return items.slice(0, 7).map((item, index) => `${index + 1}. ${formatter(item)}`).join("\n");
+    }
+
+    function chatFindSubject(query, data) {
+        const subjects = [...new Set([
+            ...data.grades.map(item => item.name),
+            ...data.lessons.map(item => item.subject),
+            ...data.studySessions.map(item => item.subject)
+        ].filter(Boolean))];
+        const normalized = normalizeChatText(query);
+        return subjects.find(subject => normalized.includes(normalizeChatText(subject))) || "";
+    }
+
+    function chatReply(rawMessage) {
+        const query = normalizeChatText(rawMessage);
+        const data = getStudentData();
+        const subject = chatFindSubject(rawMessage, data) || lastChatSubject;
+        const asksGrades = /nota|notas|media|medias|classifica|classificacoes|avalia/.test(query);
+        const asksTasks = /tarefa|tarefas|trabalho|trabalhos|pendente|pendentes|entrega|entregas/.test(query);
+        const asksEvents = /teste|testes|evento|eventos|proximo|proximos|calendario|apresenta/.test(query);
+        const asksGoals = /objetivo|objetivos|meta|metas|progresso/.test(query);
+        const asksSchedule = /horario|aulas|aula|disciplinas|tempo livre|disponibilidade/.test(query);
+        const asksStudy = /estudei|estudo|estudar|sessao|sessoes|horas de estudo|tempo de estudo/.test(query);
+        const asksPriority = /prioridade|prioridades|urgente|organizar|organiza|comeco|comecar|fazer primeiro|ajuda/.test(query);
+
+        if (/^(ola|ola!|bom dia|boa tarde|boa noite|hey|hello)$/.test(query)) {
+            return "Olá! Posso consultar os dados que registaste no ORDO. Pergunta-me, por exemplo, quais são as tarefas pendentes, como estão as tuas notas ou o que tens nos próximos dias.";
+        }
+
+        if (asksGrades || (subject && /e .*\??$/.test(query) && lastChatIntent === "grades")) {
+            lastChatIntent = "grades";
+            if (subject) lastChatSubject = subject;
+            const selected = data.grades.filter(item => !subject || normalizeChatText(item.name) === normalizeChatText(subject));
+            if (!selected.length) return subject ? `Ainda não encontrei notas registadas para ${subject}.` : "Ainda não tens notas registadas no ORDO.";
+            const grouped = new Map();
+            selected.forEach(item => {
+                const key = item.name || "Sem disciplina";
+                if (!grouped.has(key)) grouped.set(key, []);
+                grouped.get(key).push(item);
+            });
+            const summaries = [...grouped.entries()].map(([name, records]) => {
+                const totalWeight = records.reduce((sum, item) => sum + (Number(item.weight) || 1), 0);
+                const average = totalWeight ? records.reduce((sum, item) => sum + (Number(item.grade) * (Number(item.weight) || 1)), 0) / totalWeight : 0;
+                return `${name}: ${average.toFixed(1).replace('.', ',')} valores (${records.length} registo(s))`;
+            });
+            return `${subject ? `Notas de ${subject}` : "Resumo das tuas notas"}:\n${summaries.join("\n")}\n\nAs médias são calculadas com os pesos que registaste.`;
+        }
+
+        if (asksTasks) {
+            lastChatIntent = "tasks";
+            const pending = data.tasks.filter(item => !item.completed).sort((a,b) => (daysUntil(a.date) ?? 9999) - (daysUntil(b.date) ?? 9999));
+            return `Tarefas por concluir:\n${chatFormatList(pending, "Não tens tarefas pendentes registadas.", item => `${item.name} — ${item.priority || "Prioridade não definida"} · ${chatDateLabel(item.date)}`)}`;
+        }
+
+        if (asksEvents) {
+            lastChatIntent = "events";
+            const upcoming = data.events.filter(item => daysUntil(item.date) !== null && daysUntil(item.date) >= 0).sort((a,b) => String(a.date).localeCompare(String(b.date)));
+            return `Próximos eventos:\n${chatFormatList(upcoming, "Não tens eventos futuros registados.", item => `${item.name} — ${item.type || "Evento"} · ${chatDateLabel(item.date)}`)}`;
+        }
+
+        if (asksGoals) {
+            lastChatIntent = "goals";
+            const completed = data.goals.filter(item => item.completed).length;
+            const pending = data.goals.filter(item => !item.completed);
+            return `Progresso dos teus objetivos: ${completed}/${data.goals.length} concluídos (${data.goals.length ? Math.round(completed / data.goals.length * 100) : 0}%).\n\nPor concluir:\n${chatFormatList(pending, "Todos os objetivos registados estão concluídos.", item => `${item.name} — ${item.category || "Sem categoria"} · ${chatDateLabel(item.date)}`)}`;
+        }
+
+        if (asksSchedule) {
+            lastChatIntent = "schedule";
+            const days = ["Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira", "Sábado"];
+            const lessons = data.lessons.slice().sort((a,b) => String(a.day).localeCompare(String(b.day), "pt-PT") || String(a.start).localeCompare(String(b.start)));
+            return `Aulas registadas no teu horário:\n${chatFormatList(lessons, "Ainda não tens aulas registadas no horário.", item => `${item.day || "Dia não definido"}: ${item.subject || "Disciplina"} · ${item.start || "?"}–${item.end || "?"}`)}\n\nPara identificar períodos livres com precisão, mantém também atualizada a tua disponibilidade de estudo.`;
+        }
+
+        if (asksStudy) {
+            lastChatIntent = "study";
+            const totalSeconds = data.studySessions.reduce((sum, item) => sum + (Number(item.duration) || 0), 0);
+            const hours = Math.floor(totalSeconds / 3600);
+            const minutes = Math.floor((totalSeconds % 3600) / 60);
+            const bySubject = new Map();
+            data.studySessions.forEach(item => bySubject.set(item.subject || "Estudo geral", (bySubject.get(item.subject || "Estudo geral") || 0) + (Number(item.duration) || 0)));
+            const details = [...bySubject.entries()].sort((a,b) => b[1] - a[1]).slice(0,5).map(([name, seconds]) => `${name}: ${Math.round(seconds / 60)} min`).join("\n");
+            return `Histórico de estudo registado: ${hours} h e ${minutes} min, distribuídos por ${data.studySessions.length} sessão(ões).${details ? `\n\nPor disciplina:\n${details}` : ""}`;
+        }
+
+        if (asksPriority) {
+            lastChatIntent = "priority";
+            const pending = data.tasks.filter(item => !item.completed).sort((a,b) => calculateTaskPriority(b) - calculateTaskPriority(a));
+            const events = data.events.filter(item => daysUntil(item.date) !== null && daysUntil(item.date) >= 0 && daysUntil(item.date) <= 7).sort((a,b) => String(a.date).localeCompare(String(b.date)));
+            let answer = `Para começares, eu olharia primeiro para:\n${chatFormatList(pending, "Não tens tarefas pendentes registadas.", item => `${item.name} — ${item.priority || "Prioridade normal"} · ${chatDateLabel(item.date)}`)}`;
+            if (events.length) answer += `\n\nCompromissos desta semana:\n${chatFormatList(events, "", item => `${item.name} · ${chatDateLabel(item.date)}`)}`;
+            return answer;
+        }
+
+        if (subject) {
+            lastChatSubject = subject;
+            return `Encontrei a disciplina ${subject}. Se quiseres, pergunta pelas tuas notas, sessões de estudo ou aulas dessa disciplina.`;
+        }
+
+        return "Consigo ajudar com os dados registados no ORDO: notas e médias, tarefas pendentes, testes e eventos, objetivos, horário e histórico de estudo. Experimenta fazer uma pergunta mais específica, por exemplo: «Quais são as minhas tarefas pendentes?»";
+    }
+
+    if (chatForm && chatInput && chatMessages) {
+        chatForm.addEventListener("submit", event => {
+            event.preventDefault();
+            const message = chatInput.value.trim();
+            if (!message) return;
+            chatAddMessage(message, "user");
+            chatInput.value = "";
+            chatInput.focus();
+            const reply = chatReply(message);
+            chatAddMessage(reply, "assistant");
+        });
+    }
+
+
     // =====================================
     // LIGAR CARTÕES ÀS FUNCIONALIDADES
     // =====================================
@@ -1913,6 +2302,10 @@ document.addEventListener("DOMContentLoaded", () => {
                 generateReorganizationProposal();
                 break;
 
+            case "goals":
+                analyzeGoals();
+                break;
+
             default:
                 console.warn("ORDO AI: ação desconhecida:", action);
         }
@@ -1933,6 +2326,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     });
 
-    console.log("ORDO AI 1.3 inicializado.");
+    console.log("ORDO AI 1.6 inicializado.");
 
 });
